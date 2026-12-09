@@ -93,6 +93,15 @@ tbody tr{cursor:pointer} tbody tr:hover{background:var(--bg2)}
   <div class="head">
     <div><h1>כל הדפים</h1><p class="sub">כל הדפים שמתארחים ב-pages.tripleboost.net, במקום אחד</p></div>
   </div>
+  <div class="card" id="connect" hidden style="padding:16px;margin-bottom:20px;border-color:var(--warn)">
+    <b style="font-weight:500">כדי שעריכה ומחיקה יעבדו, צריך לחבר את GitHub פעם אחת</b>
+    <p class="sub" style="margin:4px 0 12px">צור ב-GitHub טוקן מסוג Fine-grained רק למאגר tripleboost-pages, עם הרשאת Contents: Read and write, והדבק אותו כאן. הטוקן נשמר בשרת ולא מוצג שוב.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_…" style="flex:1;min-width:240px;border:1px solid var(--line2);border-radius:6px;padding:6px 10px;background:var(--bg);color:var(--fg)">
+      <button class="btn p" id="gh-save">חיבור</button>
+      <a class="btn" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">יצירת טוקן ב-GitHub</a>
+    </div>
+  </div>
   <div class="stats">
     <div class="card stat"><small>דפים</small><span class="v" id="s-all">0</span></div>
     <div class="card stat"><small>לקוחות</small><span class="v" id="s-clients">0</span></div>
@@ -211,6 +220,15 @@ $("c-yes").onclick = async () => {
     pages = pages.filter(p=>p.slug!==slug); closeConfirm(); closeDrawer(); buildChips(); refreshStats(); render(); toast("הדף נמחק");
   } catch (err) { toast("לא נמחק: " + err.message); }
   btn.disabled = false; btn.textContent = "מחיקה";
+};
+
+if (KEY) admin({op:"check"}).then(d => { $("connect").hidden = !!d.github; }).catch(err => toast("מפתח הניהול לא תקין"));
+$("gh-save").onclick = async () => {
+  const t = $("gh-token").value.trim(); if (!t) return;
+  const btn = $("gh-save"); btn.disabled = true;
+  try { await admin({op:"token", token:t}); $("gh-token").value = ""; $("connect").hidden = true; toast("GitHub מחובר"); }
+  catch (err) { toast("החיבור נכשל: " + err.message); }
+  btn.disabled = false;
 };
 
 $("rows").addEventListener("click", e => {
