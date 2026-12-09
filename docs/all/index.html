@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>כל הדפים | TripleBoost</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#fff;--bg2:#fafafa;--hover:#f2f2f2;--line:#eaeaea;--line2:#d4d4d4;--fg:#171717;--muted:#666;--faint:#8f8f8f;--inv:#fff;--blue:#0068d6;
+--ok-bg:#e8f7ec;--ok:#0f7b35;--warn-bg:#fff4dc;--warn:#9c5700;--bad-bg:#ffebeb;--bad:#c62a2f;--info-bg:#e9f2ff;--info:#0058b8;
+--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.06);--sans:"Rubik",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--bg2:#111;--hover:#1a1a1a;--line:#262626;--line2:#3a3a3a;--fg:#ededed;--muted:#a1a1a1;--faint:#7c7c7c;--inv:#0a0a0a;--blue:#52a8ff;
+--ok-bg:#0f2a19;--ok:#5fd48a;--warn-bg:#2e2108;--warn:#f5b444;--bad-bg:#2e1012;--bad:#ff6b6f;--info-bg:#0c2240;--info:#6db3ff;--shadow:0 0 0 1px #262626,0 8px 30px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a0a;--bg2:#111;--hover:#1a1a1a;--line:#262626;--line2:#3a3a3a;--fg:#ededed;--muted:#a1a1a1;--faint:#7c7c7c;--inv:#0a0a0a;--blue:#52a8ff;
+--ok-bg:#0f2a19;--ok:#5fd48a;--warn-bg:#2e2108;--warn:#f5b444;--bad-bg:#2e1012;--bad:#ff6b6f;--info-bg:#0c2240;--info:#6db3ff;--shadow:0 0 0 1px #262626,0 8px 30px rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg2);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.5}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 4px 18px;flex-wrap:wrap}
+.mark{width:26px;height:26px;border-radius:7px;background:var(--fg);color:var(--inv);display:grid;place-items:center;font-weight:600}
+.crumb{color:var(--muted)} .crumb b{color:var(--fg);font-weight:500}
+.icon-btn{margin-inline-start:auto;width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.icon-btn:hover{background:var(--hover)} .icon-btn svg{width:16px;height:16px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:4px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;min-width:0}
+.stat{padding:16px}.stat small{color:var(--muted);font-size:13px}
+.stat .v{display:block;font-family:var(--mono);font-size:26px;font-weight:500;margin-top:6px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.toolbar{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:6px;padding:5px 10px;background:var(--bg);min-width:240px;flex:1;max-width:340px}
+.search input{border:0;outline:0;background:none;width:100%}
+.search svg{width:15px;height:15px;color:var(--faint);flex:none}
+.chip{border:1px dashed var(--line2);background:var(--bg);border-radius:999px;padding:3px 11px;font-size:12.5px;color:var(--muted)}
+.chip[aria-pressed="true"]{border-style:solid;border-color:var(--fg);background:var(--fg);color:var(--inv)}
+table{width:100%;border-collapse:collapse}
+th{background:var(--bg2);color:var(--muted);font-size:12.5px;font-weight:400;text-align:start;padding:9px 16px;border-bottom:1px solid var(--line)}
+td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{cursor:pointer} tbody tr:hover{background:var(--bg2)}
+.name{display:flex;align-items:center;gap:10px}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:500;flex:none;background:var(--hover);border:1px solid var(--line)}
+.name small{display:block;color:var(--faint);font-size:12px}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 9px;font-size:12px;background:var(--hover);color:var(--muted)}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-new{background:var(--info-bg);color:var(--info)}.b-ok{background:var(--ok-bg);color:var(--ok)}.b-warn{background:var(--warn-bg);color:var(--warn)}
+.btn{border:1px solid var(--line2);background:var(--bg);border-radius:6px;padding:4px 10px;font-weight:500;font-size:13px}
+.btn:hover{background:var(--hover)}
+.foot{display:flex;justify-content:space-between;padding:10px 16px;color:var(--muted);font-size:13px}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+.toast{position:fixed;inset-block-end:20px;inset-inline-start:20px;background:var(--fg);color:var(--inv);padding:9px 14px;border-radius:8px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.18s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+@media (max-width:980px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.hide-sm{display:none}td,th{padding-inline:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="mark">T</span>
+    <span class="crumb">TripleBoost / <b>כל הדפים</b></span>
+    <button class="icon-btn" id="theme" aria-label="מצב כהה או בהיר"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+  </div>
+  <div class="head">
+    <div><h1>כל הדפים</h1><p class="sub">כל הדפים שמתארחים ב-pages.tripleboost.net, במקום אחד</p></div>
+  </div>
+  <div class="stats">
+    <div class="card stat"><small>דפים</small><span class="v" id="s-all">0</span></div>
+    <div class="card stat"><small>לקוחות</small><span class="v" id="s-clients">0</span></div>
+    <div class="card stat"><small>עודכנו ב-7 ימים</small><span class="v" id="s-week">0</span></div>
+    <div class="card stat"><small>הועברו מנטליפיי</small><span class="v" id="s-moved">0</span></div>
+  </div>
+  <div class="card">
+    <div class="toolbar">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="חיפוש לפי דף, לקוח או כתובת"></label>
+      <div id="chips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    </div>
+    <table>
+      <thead><tr><th>דף</th><th class="hide-sm">לקוח</th><th>סוג</th><th class="hide-sm">עודכן</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>אין דפים להצגה</div>
+    <div class="foot"><span id="count"></span><span class="mono">pages.tripleboost.net</span></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const BASE = location.origin;
+const TYPE_CLASS = {"אסטרטגיה":"b-new","דף נחיתה":"b-ok","בריף לצוות":"b-warn"};
+let pages = [], type = "הכל";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = d => d ? d.slice(8,10) + "." + d.slice(5,7) + "." + d.slice(0,4) : "";
+function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),1800); }
+function render(){
+  const q = $("q").value.trim().toLowerCase();
+  const list = pages.filter(p => (type==="הכל" || p.type===type) &&
+    (!q || [p.title,p.client,p.slug,p.from].join(" ").toLowerCase().includes(q)));
+  $("rows").innerHTML = list.map(p => `<tr data-slug="${esc(p.slug)}">
+    <td><div class="name"><span class="av">${esc((p.client||p.title||"?").trim()[0])}</span><div>${esc(p.title)}<small class="mono">/${esc(p.slug)}/</small></div></div></td>
+    <td class="hide-sm">${esc(p.client)}</td>
+    <td><span class="badge ${TYPE_CLASS[p.type]||""}">${esc(p.type||"אחר")}</span></td>
+    <td class="hide-sm mono">${fmt(p.updated)}</td>
+    <td style="text-align:end"><button class="btn" data-copy="${esc(p.slug)}">העתקת קישור</button></td></tr>`).join("");
+  $("empty").hidden = list.length > 0;
+  $("count").innerHTML = `<span class="mono">${list.length}</span> מתוך <span class="mono">${pages.length}</span> דפים`;
+}
+$("rows").addEventListener("click", e => {
+  const b = e.target.closest("[data-copy]");
+  if (b) { navigator.clipboard.writeText(`${BASE}/${b.dataset.copy}/`).then(()=>toast("הקישור הועתק")); return; }
+  const tr = e.target.closest("tr[data-slug]");
+  if (tr) window.open(`${BASE}/${tr.dataset.slug}/`, "_blank", "noopener");
+});
+$("q").addEventListener("input", render);
+$("theme").addEventListener("click", () => {
+  const dark = matchMedia("(prefers-color-scheme:dark)").matches;
+  const cur = document.documentElement.dataset.theme || (dark ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+});
+fetch("../pages.json", {cache:"no-store"}).then(r=>r.json()).then(d => {
+  pages = d.sort((a,b) => (b.updated||"").localeCompare(a.updated||""));
+  const types = ["הכל", ...new Set(pages.map(p=>p.type||"אחר"))];
+  $("chips").innerHTML = types.map(t=>`<button class="chip" aria-pressed="${t===type}">${esc(t)}</button>`).join("");
+  $("chips").onclick = e => { const c=e.target.closest(".chip"); if(!c) return; type=c.textContent;
+    [...$("chips").children].forEach(x=>x.setAttribute("aria-pressed", x===c)); render(); };
+  const week = Date.now() - 7*864e5;
+  $("s-all").textContent = pages.length;
+  $("s-clients").textContent = new Set(pages.map(p=>p.client).filter(Boolean)).size;
+  $("s-week").textContent = pages.filter(p => Date.parse(p.updated) >= week).length;
+  $("s-moved").textContent = pages.filter(p => p.from).length;
+  render();
+});
+</script>
+</body>
+</html>
