@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>נרשמתם · וובינר חי עם יולי לב</title>
+<meta name="theme-color" content="#101A24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4EFE6;--white:#FFFDF9;--ink:#101A24;--mute:#1F2933;--rule-soft:#CFC6B6;--hl:#038062;--hl-dark:#02664E;--serif:"Frank Ruhl Libre",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,p{margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.top{border-bottom:1px solid var(--ink);background:var(--paper)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{height:40px;width:auto}
+.top span{font:800 16px Assistant;color:var(--hl)}
+mark{color:#fff;background:var(--hl);padding:0 .16em .04em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero{padding:56px 0 64px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center}
+.grid>*{min-width:0}
+.ok{display:inline-flex;align-items:center;gap:10px;font:800 17px Assistant;color:var(--hl-dark);margin-bottom:18px}
+.ok i{width:28px;height:28px;background:var(--hl);display:grid;place-items:center}
+.ok svg{width:18px;height:18px;color:#fff}
+h1{font-size:clamp(40px,4.8vw,66px);line-height:.98;font-weight:800;letter-spacing:-.03em}
+.lead{font-size:clamp(20px,1.9vw,24px);margin-top:18px;max-width:34ch}
+.when{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin-top:30px;border:2px solid var(--ink);width:fit-content;max-width:100%}
+.when div{padding:12px 20px;border-inline-start:1px solid var(--ink)}
+.when div:first-child{border-inline-start:0;background:var(--ink);color:#fff}
+.when b{display:block;font:900 clamp(28px,3vw,40px)/1 var(--serif)}
+.when small{display:block;font-size:14px;font-weight:700;margin-top:4px}
+.photo{margin:0}
+.photo img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 20%}
+.photo figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+/* calendar */
+.cal{background:var(--white);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:56px 0}
+.cal h2{font-size:clamp(30px,3.6vw,46px);line-height:1.1;font-weight:800}
+.cal .sub{margin-top:8px;font-size:19px;color:var(--mute)}
+.calh{font-size:clamp(22px,2vw,27px);font-weight:800;margin-top:30px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;max-width:620px}
+.cb{display:flex;align-items:center;gap:14px;padding:14px 16px;border:2px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;font:800 20px/1.2 Assistant;transition:background .15s,transform .15s}
+.cb:hover{background:#EEF6F2}
+.cb:active{transform:translateY(1px)}
+.cb small{display:block;font-size:15px;font-weight:600;color:var(--mute);margin-top:2px}
+.cb svg{width:52px;height:52px;flex:none}
+.cb:focus-visible{outline:3px solid var(--hl);outline-offset:3px}
+/* steps */
+.steps{padding:64px 0;background:var(--white);border-top:1px solid var(--ink)}
+.steps h2{font-size:clamp(28px,3vw,40px);font-weight:800}
+.sl{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.sl li{padding:22px 22px 6px;border-inline-start:1px solid var(--rule-soft)}
+.sl li:first-child{border-inline-start:0;padding-inline-start:0}
+.sl .n{font:900 40px/1 var(--serif);color:var(--hl)}
+.sl b{display:block;font-size:22px;margin-top:10px;line-height:1.2}
+.sl span{display:block;font-size:17px;color:var(--mute);margin-top:4px}
+.count{display:flex;gap:0;margin-top:44px;border:1px solid var(--ink);width:fit-content;max-width:100%}
+.count div{padding:12px 18px;text-align:center;border-inline-start:1px solid var(--rule-soft);min-width:84px}
+.count div:first-child{border-inline-start:0}
+.count b{display:block;font:900 36px/1 var(--serif)}
+.count small{font-size:14px;font-weight:700}
+.count .lbl{background:var(--ink);color:#fff;display:flex;align-items:center;font:800 16px Assistant;padding:12px 18px}
+.wa{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-weight:800;color:var(--ink)}
+.wa a{color:var(--hl-dark);white-space:nowrap}
+footer{background:#0A1118;color:#9C958A;font-size:14px;padding:32px 0}
+footer b{color:#E1DBD0}
+@media (max-width:860px){
+  .grid{grid-template-columns:1fr;gap:28px}
+  .photo{max-width:none}
+}
+@media (max-width:767px){
+  body{font-size:18px}
+  .wrap{padding:0 18px}
+  .logo{height:30px}
+  .top span{font-size:14px}
+  .hero{padding:28px 0 44px}
+  .photo img{aspect-ratio:16/10;object-position:50% 18%}
+  .when{grid-template-columns:1fr 1fr 1fr;width:100%}
+  .when div{padding:10px 10px}
+  .when small{font-size:12px}
+  .cal{padding:40px 0}
+  .btns{grid-template-columns:1fr}
+  .cb{font-size:19px}
+  .steps{padding:44px 0}
+  .sl{grid-template-columns:1fr}
+  .sl li{border-inline-start:0;padding:18px 0 14px;border-bottom:1px solid var(--rule-soft);display:grid;grid-template-columns:52px 1fr;gap:0 12px}
+  .sl .n{grid-row:span 2;font-size:34px}
+  .sl b{margin:0}
+  .count div{min-width:0;flex:1;padding:10px 8px}
+  .count b{font-size:28px}
+  .count{width:100%;flex-wrap:wrap}
+  .count .lbl{width:100%;justify-content:center}
+}
+</style>
+<!-- Meta Pixel (Yuli Lev / VixiV) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','3652753841526984');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=3652753841526984&ev=PageView&noscript=1"></noscript>
+</head>
+<body>
+<header class="top"><div class="wrap"><img class="logo" src="../img/logo.webp" alt="יולי לב · VixiV" width="600" height="134"><span>נרשמתם לוובינר</span></div></header>
+
+<main>
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <p class="ok"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span id="hi">ההרשמה הצליחה</span></p>
+      <h1>נרשמתם.<br><mark>מחכה לכם ברביעי.</mark></h1>
+      <p class="lead">שמרתי לכם מקום בשידור החי. הקישור יגיע אליכם <b>בוואטסאפ ובמייל</b>, וביום עצמו <b>לוחצים עליו ומצטרפים.</b></p>
+      <div class="when">
+        <div><b>רביעי</b><small>הוובינר החי</small></div>
+        <div><b>23.12</b><small>דצמבר 2026</small></div>
+        <div><b>18:30</b><small>בערב, כשעה ורבע</small></div>
+      </div>
+      <p class="calh">שמרו ביומן, <mark>בלחיצה אחת:</mark></p>
+      <div class="btns">
+      <a class="cb" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D7%95%D7%95%D7%91%D7%99%D7%A0%D7%A8%20%D7%97%D7%99%20%D7%A2%D7%9D%20%D7%99%D7%95%D7%9C%D7%99%20%D7%9C%D7%91&dates=20261223T163000Z/20261223T174500Z&details=%D7%94%D7%A7%D7%99%D7%A9%D7%95%D7%A8%20%D7%99%D7%99%D7%A9%D7%9C%D7%97%20%D7%91%D7%95%D7%95%D7%90%D7%98%D7%A1%D7%90%D7%A4%20%D7%91%D7%99%D7%95%D7%9D%20%D7%94%D7%95%D7%95%D7%91%D7%99%D7%A0%D7%A8">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="5" fill="#fff" stroke="#DADCE0" stroke-width="1.5"/><path d="M5 10a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v5H5z" fill="#4285F4"/><path d="M43 33v5a5 5 0 0 1-5 5h-5V33z" fill="#EA4335"/><path d="M5 33h28v10H10a5 5 0 0 1-5-5z" fill="#34A853" opacity=".9"/><path d="M33 15h10v18H33z" fill="#FBBC04"/><text x="19" y="30" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="13" fill="#1A73E8">23</text></svg>
+        <span>Google Calendar<small>להוספה ליומן גוגל</small></span>
+      </a>
+      <a class="cb" href="../webinar.ics">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#fff" stroke="#D1D1D6" stroke-width="1.5"/><text x="24" y="17" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-weight="600" font-size="8" fill="#FF3B30">WED</text><text x="24" y="37" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-weight="300" font-size="20" fill="#1C1C1E">23</text></svg>
+        <span>יומן באייפון<small>גם ב-Mac וב-Outlook</small></span>
+      </a>
+      </div>
+    </div>
+    <figure class="photo"><img src="../img/yuli-white.webp" alt="יולי לב" width="960" height="1200"><figcaption>יולי לב, מייסד VixiV</figcaption></figure>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <h2>מה קורה עכשיו</h2>
+    <ol class="sl">
+      <li><span class="n">01</span><b>אישור בוואטסאפ</b><span>ממני, למספר שהשארתם.</span></li>
+      <li><span class="n">02</span><b>קישור ביום הוובינר</b><span>בוואטסאפ ובמייל, לפני השידור.</span></li>
+      <li><span class="n">03</span><b>לוחצים ומצטרפים</b><span>ב-18:30. בלי להתקין כלום.</span></li>
+    </ol>
+    <div class="count" id="count" aria-label="הזמן עד הוובינר">
+      <span class="lbl">עד השידור</span>
+      <div><b id="cd">–</b><small>ימים</small></div>
+      <div><b id="ch">–</b><small>שעות</small></div>
+      <div><b id="cm">–</b><small>דקות</small></div>
+    </div>
+    <p class="wa">כדאי לשמור את המספר שלי, כדי שההודעות יגיעו: <a href="https://wa.me/972542240694" target="_blank" rel="noopener" dir="ltr">054-2240694</a></p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><p><b>VixiV · יולי לב</b> · י.ד. לב ייזום וניהול פרוייקטים בע״מ · וואטסאפ 054-2240694</p></div></footer>
+
+<script>
+/* Meta pixel: when the pixel base code is added to this page, this marks the registration. Only this page counts a Lead. */
+if (window.fbq) fbq('track', 'Lead');
+try { const n = sessionStorage.getItem('vx_name'); if (n) document.getElementById('hi').textContent = 'תודה, ' + n.split(' ')[0] + '. ההרשמה הצליחה'; } catch(_) {}
+const START = Date.UTC(2026, 11, 23, 16, 30);
+const pad = n => String(n).padStart(2, '0');
+function tick(){
+  let d = START - Date.now();
+  if (d <= 0) { document.getElementById('count').hidden = true; return; }
+  const day = Math.floor(d / 864e5), h = Math.floor(d % 864e5 / 36e5), m = Math.floor(d % 36e5 / 6e4);
+  document.getElementById('cd').textContent = day; document.getElementById('ch').textContent = pad(h); document.getElementById('cm').textContent = pad(m);
+}
+tick(); setInterval(tick, 30000);
+</script>
+</body>
+</html>

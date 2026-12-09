@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ישראל הופכת למשחק | מתחילים מקריית שרת</title>
+<meta name="description" content="השכונה, העיר וכל ישראל הופכות למשחק אינטראקטיבי אונליין. מתחילים מקריית שרת ברעננה. תרמו 50, 100 או 200 ₪ והשחקנים שלכם ייכנסו למשחק.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFAF5;      /* map inside the boundary */
+  --sand-bg:#F1ECDF;    /* map outside */
+  --sand:#E6DCC6;       /* not built yet */
+  --sand-line:#CFC5AE;
+  --road:#D9D3C4;
+  --navy:#173B7A;       /* neighborhood boundary */
+  --navy-deep:#0F2A5C;
+  --green:#2E9B4F;      /* built */
+  --green-deep:#21803F;
+  --orange:#EE8A2A;     /* in progress */
+  --blue:#8FB0E3;       /* game zone */
+  --ink:#1D1D1B;
+  --ink-soft:#55524A;
+  --radius:14px;
+  --shadow:0 1px 0 var(--sand-line), 0 10px 30px -18px rgba(23,59,122,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Rubik,system-ui,sans-serif;background:var(--sand-bg);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;border:0;font:inherit;font-weight:700;font-size:18px;text-decoration:none;cursor:pointer;transition:transform .15s ease, background .2s ease, box-shadow .2s ease}
+.btn-go{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-deep)}
+.btn-go:hover{background:var(--green-deep)}
+.btn-go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-deep)}
+.btn small{font-weight:500;opacity:.85;font-size:15px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(251,250,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--sand-line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:var(--navy);text-decoration:none}
+.logo svg{flex:none}
+.top .btn{min-height:42px;font-size:16px;padding:0 18px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--paper);border-bottom:3px solid var(--navy)}
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/map.webp) center/cover;opacity:.12;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding:64px 0 72px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:999px;padding:4px 14px}
+.eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--orange);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+h1{font-weight:900;font-size:clamp(38px,6vw,64px);line-height:1.05;margin:18px 0 16px;color:var(--ink);letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--navy);box-shadow:inset 0 -.28em 0 var(--blue)}
+.lead{font-size:clamp(18px,2.2vw,21px);color:var(--ink-soft);max-width:30ch}
+.hero-cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero-cta p{font-size:15px;color:var(--ink-soft)}
+
+.progress{margin-top:30px;background:#fff;border:1px solid var(--sand-line);border-radius:var(--radius);padding:16px 18px;max-width:420px}
+.progress-head{display:flex;justify-content:space-between;align-items:baseline}
+.progress b{font-size:34px;font-weight:900;color:var(--green);line-height:1}
+.progress span{font-size:14px;color:var(--ink-soft)}
+.bar{height:12px;background:var(--sand);border-radius:99px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+
+.vsl{position:relative;aspect-ratio:16/9;border-radius:var(--radius);background:var(--navy-deep);border:3px solid var(--navy);box-shadow:0 20px 50px -20px rgba(15,42,92,.55);overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center}
+.vsl::before{content:"";position:absolute;inset:0;background:url(assets/map.webp) center/cover;opacity:.18;mix-blend-mode:screen}
+.vsl .play{position:relative;width:84px;height:84px;border-radius:50%;background:var(--orange);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(238,138,42,.25)}
+.vsl p{position:relative;margin-top:14px;font-weight:700}
+.vsl small{position:relative;display:block;font-weight:400;opacity:.75;font-size:14px}
+.vsl iframe,.vsl video{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* sections */
+section{padding:84px 0}
+.kicker{font-weight:700;color:var(--navy);font-size:15px;letter-spacing:.3px}
+h2{font-weight:900;font-size:clamp(30px,4.4vw,46px);line-height:1.1;margin:6px 0 14px}
+.sub{color:var(--ink-soft);max-width:56ch}
+
+/* map */
+.map-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:start;margin-top:36px}
+.map-frame{background:#fff;border:1px solid var(--sand-line);border-radius:var(--radius);padding:10px;box-shadow:var(--shadow)}
+.map-frame img{border-radius:8px;width:100%;height:auto}
+.legend{list-style:none;display:grid;gap:12px}
+.legend li{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--sand-line);border-radius:12px;padding:12px 14px}
+.legend .sw{width:20px;height:20px;border-radius:5px;flex:none;border:1px solid rgba(0,0,0,.12)}
+.legend strong{margin-inline-start:auto;font-size:22px;font-weight:900}
+.legend-note{margin-top:16px;font-size:15px;color:var(--ink-soft)}
+.legend-note b{color:var(--ink)}
+
+/* features */
+.features{background:var(--paper);border-block:1px solid var(--sand-line)}
+.feat{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.feat li{background:#fff;border:1px solid var(--sand-line);border-radius:var(--radius);padding:22px 20px;position:relative;transition:transform .2s ease, box-shadow .2s ease}
+.feat li:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.feat .ic{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;color:#fff;margin-bottom:14px}
+.feat h3{font-size:19px;font-weight:700;line-height:1.3;margin-bottom:6px}
+.feat p{font-size:15.5px;color:var(--ink-soft);line-height:1.5}
+.c-navy{background:var(--navy)}.c-green{background:var(--green)}.c-orange{background:var(--orange)}.c-blue{background:#5D86C9}
+
+/* offer */
+.offer{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.offer::before{content:"";position:absolute;inset:0;background:url(assets/map.webp) center/cover;opacity:.07}
+.offer .wrap{position:relative}
+.offer .kicker{color:var(--blue)}
+.offer .sub{color:#CBD6EC}
+.offer-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;margin-top:36px;align-items:start}
+.price{display:flex;align-items:baseline;gap:8px;margin:4px 0 18px}
+.price b{font-size:84px;font-weight:900;line-height:1;color:#fff}
+.price span{font-size:24px;font-weight:700;color:var(--blue)}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;font-size:17px}
+.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;display:grid;place-items:center}
+.steps b{display:block}
+.steps span{color:#CBD6EC;font-size:15.5px}
+
+.card{background:var(--paper);color:var(--ink);border-radius:18px;padding:26px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.card h3{font-size:22px;font-weight:900;margin-bottom:4px}
+.card > p{font-size:15px;color:var(--ink-soft);margin-bottom:18px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:700;font-size:15px}
+.field input{font:inherit;min-height:48px;padding:0 14px;border:1.5px solid var(--sand-line);border-radius:10px;background:#fff;color:var(--ink)}
+.field input:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px rgba(143,176,227,.5)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.photos-label{font-weight:700;font-size:15px;margin:6px 0 8px}
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.slot{position:relative;aspect-ratio:3/4;border:2px dashed var(--sand-line);border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:8px;cursor:pointer;transition:border-color .2s, background .2s;overflow:hidden}
+.slot:hover{border-color:var(--navy);background:#F5F8FD}
+.slot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.slot svg{color:var(--navy)}
+.slot span{font-size:13px;font-weight:700;line-height:1.25}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.slot.has{border-style:solid;border-color:var(--green)}
+.slot.has::after{content:"";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat}
+.slot::before{content:"";position:absolute;inset:0;background:var(--ex) center/contain no-repeat;opacity:.22;filter:grayscale(1)}
+.slot > svg,.slot > span{position:relative;background:rgba(251,250,245,.85);border-radius:6px;padding:1px 6px}
+.slot > svg{border-radius:50%;padding:4px;width:32px;height:32px}
+.tips-mini{font-size:14px;color:var(--ink-soft);margin:10px 0 16px}
+.tips-mini a{color:var(--navy);font-weight:700}
+
+/* how-to-shoot */
+.howto{margin-top:40px;background:rgba(255,255,255,.06);border:1px solid rgba(143,176,227,.35);border-radius:20px;padding:28px}
+.howto h3{font-size:clamp(22px,3vw,28px);font-weight:900}
+.howto > p{color:#CBD6EC;max-width:62ch;margin-top:6px}
+.ex{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.ex figure{background:var(--paper);color:var(--ink);border-radius:14px;overflow:hidden;height:100%;border:3px solid var(--paper)}
+.ex img{width:100%;height:auto;display:block;border-radius:11px 11px 0 0}
+.ex figcaption{padding:12px 12px 14px;font-weight:700;font-size:17px;line-height:1.3}
+.ex figcaption b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;font-size:14px;margin-inline-end:8px;vertical-align:2px}
+.ex figcaption small{display:block;font-weight:400;font-size:14px;color:var(--ink-soft);margin-top:6px;line-height:1.45}
+.important{display:flex;gap:20px;align-items:center;margin-top:20px;background:var(--navy-deep);border:2px solid var(--orange);border-radius:14px;padding:18px 22px}
+.important > svg{flex:none;color:var(--orange)}
+.important b{font-size:20px;font-weight:900;color:var(--orange)}
+.important ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-top:4px}
+.important li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-inline-end:10px;vertical-align:2px}
+
+/* roadmap */
+.road{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px;position:relative}
+.road::before{content:"";position:absolute;top:22px;inset-inline:16%;border-top:3px dashed var(--navy)}
+.road li{position:relative;text-align:center;padding:0 14px}
+.road .dot{width:46px;height:46px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;color:#fff;font-weight:900;border:4px solid var(--sand-bg)}
+.road h3{font-size:20px;font-weight:900}
+.road p{font-size:15.5px;color:var(--ink-soft);max-width:28ch;margin:4px auto 0}
+.road .now{display:inline-block;font-size:12.5px;font-weight:700;background:var(--orange);color:#fff;border-radius:99px;padding:1px 10px;margin-bottom:6px}
+.fund{margin-top:36px;display:flex;gap:18px;align-items:center;background:#fff;border:1px solid var(--sand-line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+.fund p{flex:1}
+.fund b{color:var(--navy)}
+.card .btn{width:100%}
+.err{color:#B42318;font-size:14px;font-weight:500;min-height:20px;margin-top:8px}
+.safe{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13.5px;color:var(--ink-soft);margin-top:10px}
+
+/* faq */
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--sand-line);padding:18px 0}
+.faq summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:900;color:var(--navy);font-size:24px;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--ink-soft);margin-top:10px}
+
+/* closing */
+.closing{text-align:center;background:var(--paper);border-top:3px solid var(--navy)}
+.closing h2{max-width:20ch;margin-inline:auto}
+.closing .btn{margin-top:22px}
+footer{padding:26px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
+
+
+/* donation goal */
+.goal{display:block;text-decoration:none;color:inherit;margin-top:30px;background:#fff;border:1px solid var(--sand-line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.goal-mini{max-width:440px;transition:transform .2s ease}
+.goal-mini:hover{transform:translateY(-2px)}
+.goal-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.goal-head b{font-size:34px;font-weight:900;color:var(--green);line-height:1}
+.goal-head span{font-size:15px;color:var(--ink-soft)}
+.goal-pct{font-weight:900;font-size:18px!important;color:var(--navy)!important}
+.goal-bar{height:14px;background:var(--sand);border-radius:99px;margin-top:12px;overflow:hidden}
+.goal-bar i{display:block;height:100%;width:0;border-radius:99px;background:repeating-linear-gradient(-45deg,var(--green) 0 12px,#38AD5B 12px 24px);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.goal-foot{display:flex;justify-content:space-between;margin-top:8px;font-size:14px;color:var(--ink-soft)}
+.offer .goal{margin-top:30px;padding:24px 26px}
+.offer .goal-head b{font-size:46px}
+
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.tier{position:relative;font:inherit;text-align:center;cursor:pointer;background:rgba(255,255,255,.07);color:#fff;border:2px solid rgba(143,176,227,.45);border-radius:16px;padding:22px 14px 18px;display:grid;gap:6px;justify-items:center;transition:background .2s, border-color .2s, transform .15s}
+.tier:hover{background:rgba(255,255,255,.12);border-color:var(--blue)}
+.tier:active{transform:scale(.98)}
+.tier[aria-checked="true"]{background:var(--paper);color:var(--ink);border-color:var(--orange);box-shadow:0 0 0 4px rgba(238,138,42,.3)}
+.t-amt{font-size:46px;font-weight:900;line-height:1}
+.t-amt small{font-size:22px;font-weight:700}
+.t-pl{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:16px}
+.tier[aria-checked="true"] .t-pl{color:var(--navy)}
+.t-tag{position:absolute;top:-12px;inset-inline:0;margin-inline:auto;width:max-content;background:var(--orange);color:#fff;font-size:12.5px;font-weight:700;border-radius:99px;padding:2px 12px}
+.pay{margin-top:16px;background:var(--paper);color:var(--ink);border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:center;transition:box-shadow .3s}
+.pay.flash{box-shadow:0 0 0 4px var(--orange)}
+.pay-sum{font-size:18px}
+.pay-name{display:grid;gap:4px}
+.pay-name label{font-weight:700;font-size:14.5px}
+.pay-name input{font:inherit;min-height:46px;padding:0 14px;border:1.5px solid var(--sand-line);border-radius:10px;background:#fff;color:var(--ink);max-width:420px}
+.pay-name input:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px rgba(143,176,227,.5)}
+.pay > :not(.btn-pay){grid-column:1}
+.btn-pay{grid-column:2;grid-row:1/span 3;align-self:end}
+.btn-pay[aria-disabled]{opacity:.85}
+.pay-note{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink-soft)}
+.pay .err{grid-column:1/-1;min-height:0;margin:0}
+.pay .err:empty{display:none}
+
+/* upload */
+.upload{margin-top:40px;max-width:760px;margin-inline:auto}
+.thanks{display:flex;gap:12px;align-items:center;background:var(--green);color:#fff;border-radius:14px;padding:14px 18px;margin-bottom:16px;font-size:17px}
+.thanks[hidden]{display:none}
+.player{border:1.5px solid var(--sand-line);border-radius:14px;padding:6px 16px 16px;margin:6px 0 14px;background:#fff}
+.player legend{display:flex;gap:12px;align-items:center;font-weight:900;font-size:17px;padding:0 8px}
+.p-remove{font:inherit;font-size:13.5px;font-weight:500;color:#B42318;background:none;border:0;cursor:pointer;text-decoration:underline;padding:6px}
+.p-remove[hidden]{display:none}
+.player .field{margin:4px 0 12px}
+.player .slot{aspect-ratio:1/1}
+.add-player{width:100%;font:inherit;font-weight:700;color:var(--navy);background:none;border:2px dashed var(--blue);border-radius:12px;min-height:50px;margin-bottom:16px;display:flex;gap:8px;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
+.add-player:hover{background:#F0F5FC}
+.add-player[hidden]{display:none}
+.sent{text-align:center;padding:30px 10px}
+.sent svg{margin:0 auto 10px}
+.sent p{color:var(--ink-soft)}
+@media (max-width:700px){
+  .tiers{grid-template-columns:1fr;gap:16px}
+  .tier{grid-template-columns:auto 1fr;justify-items:start;align-items:center;text-align:right;padding:16px 18px;column-gap:18px}
+  .tier .t-amt{grid-row:span 1}
+  .t-amt{font-size:38px}
+  .t-tag{inset-inline:auto;left:14px;margin:0}
+  .t-pts{grid-column:1/-1}
+  .pay{grid-template-columns:1fr}
+  .btn-pay{grid-column:1;grid-row:auto;width:100%}
+  .offer .goal-head b{font-size:38px}
+}
+
+
+/* vision */
+.vision{background:var(--navy-deep);color:#fff;position:relative;overflow:hidden}
+.vision::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 20% 30%,rgba(143,176,227,.18),transparent 70%)}
+.vision .wrap{position:relative}
+.vision .kicker{color:var(--blue)}
+.vision h2{font-size:clamp(34px,5.4vw,60px)}
+.vision-top{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.vision-lead{font-size:clamp(18px,2.1vw,21px);color:#CBD6EC;max-width:44ch}
+.rings{max-width:440px;width:100%;justify-self:center}
+.rings-svg{width:100%;height:auto;overflow:visible}
+.ring{fill:none;stroke-width:2.5;stroke-dasharray:7 7}
+.r2{stroke:var(--blue);animation:spin 60s linear infinite;transform-origin:200px 200px}
+.r3{stroke:rgba(143,176,227,.55);animation:spin 120s linear infinite reverse;transform-origin:200px 200px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring-core{fill:var(--orange);stroke:#fff;stroke-width:3}
+.rl{font-family:Rubik,sans-serif;font-weight:900;font-size:17px;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:var(--navy-deep);stroke-width:6px;stroke-linejoin:round}
+.rl-core{stroke:var(--orange);stroke-width:2px}
+.rl-core{font-size:12.5px}
+.rl-big{font-size:22px;fill:var(--blue)}
+.dots circle{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.pillars{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.pillars li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(143,176,227,.28);border-radius:var(--radius);padding:18px}
+.pi{flex:none;width:44px;height:44px;border-radius:11px;background:rgba(143,176,227,.18);color:var(--blue);display:grid;place-items:center}
+.pillars h3{font-size:18px;font-weight:700;line-height:1.3}
+.pillars p{font-size:15px;color:#CBD6EC;line-height:1.5;margin-top:2px}
+.founders{margin-top:44px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;background:var(--paper);color:var(--ink);border-radius:20px;padding:30px;border:3px solid var(--orange)}
+.founders-badge{width:96px;height:96px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 8px rgba(238,138,42,.2)}
+.founders .kicker{color:var(--orange)}
+.founders h3{font-size:clamp(22px,2.8vw,30px);font-weight:900;line-height:1.2;margin:4px 0 14px}
+.founders ul{list-style:none;display:grid;gap:10px;margin-bottom:20px}
+.founders li{padding-inline-start:28px;position:relative;color:var(--ink-soft)}
+.founders li::before{content:"";position:absolute;right:0;top:.45em;width:14px;height:14px;border-radius:4px;background:var(--green)}
+.founders li b{color:var(--ink)}
+.t-pts{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:700;color:var(--orange)}
+.t-pts i{width:12px;height:12px;border-radius:50%;background:var(--orange);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+@media (max-width:960px){
+  .vision-top{grid-template-columns:1fr}
+  .rings{max-width:340px}
+  .pillars{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .pillars{grid-template-columns:1fr}
+  .founders{grid-template-columns:1fr;padding:22px}
+  .founders-badge{width:72px;height:72px}
+  .founders-badge svg{width:44px;height:44px}
+  .founders .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.r2,.r3,.dots circle{animation:none}}
+
+
+.sel-sum{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;background:#F0F5FC;border:1.5px solid var(--blue);border-radius:10px;padding:10px 14px;margin:6px 0 12px;font-size:16px;transition:box-shadow .3s}
+.sel-sum.flash{box-shadow:0 0 0 4px var(--orange)}
+.sel-change{margin-inline-start:auto;font-size:14px;color:var(--navy);font-weight:700}
+.sel-change[hidden],.flow-steps[hidden],#joinForm[hidden]{display:none}
+.flow-steps{list-style:none;counter-reset:f;display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.flow-steps li{counter-increment:f;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink-soft);background:#fff;border:1px solid var(--sand-line);border-radius:99px;padding:4px 12px 4px 6px}
+.flow-steps li::before{content:counter(f);width:20px;height:20px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:12px}
+
+
+.live-note{display:flex;gap:12px;align-items:flex-start;margin-top:18px;max-width:460px;background:#fff;border:1.5px solid var(--green);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;color:var(--ink-soft)}
+.live-note b{color:var(--ink)}
+.live-dot{flex:none;width:12px;height:12px;margin-top:5px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(46,155,79,.6);animation:live 1.8s infinite}
+@keyframes live{70%{box-shadow:0 0 0 10px rgba(46,155,79,0)}100%{box-shadow:0 0 0 0 rgba(46,155,79,0)}}
+.access{display:flex;gap:12px;align-items:flex-start;margin-top:18px;max-width:640px;background:rgba(46,155,79,.16);border:1.5px solid #4CC06D;border-radius:12px;padding:12px 16px;color:#E3EEFF}
+.access svg{flex:none;margin-top:3px;color:#7BE09A}
+.access b{color:#fff}
+.btn-game{margin-top:10px;min-height:44px;font-size:16px;background:#fff;color:var(--green-deep)}
+.js-game-wrap[hidden],.js-game-soon[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.live-dot{animation:none}}
+
+
+/* before / after */
+.ba{background:var(--sand-bg)}
+.ba-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,2.1fr);gap:18px;align-items:center;margin-top:36px}
+@media (max-width:1100px) and (min-width:761px){
+  .ba-grid{grid-template-columns:1fr;max-width:860px;margin-inline:auto}
+  .ba-before{max-width:340px;justify-self:center;width:100%}
+  .ba-arrow{justify-self:center;transform:rotate(-90deg)}
+}
+.ba-card{position:relative;margin:0;background:#fff;border:1px solid var(--sand-line);border-radius:var(--radius);padding:10px;box-shadow:var(--shadow)}
+.ba-card img{width:100%;height:auto;display:block;border-radius:8px}
+.ba-after{border:3px solid var(--green)}
+.ba-tag{display:inline-block;margin:2px 4px 10px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;border-radius:99px;padding:4px 12px}
+.ba-tag-after{background:var(--green)}
+.ba-arrow{width:56px;height:56px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(238,138,42,.2)}
+.ba-points{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;justify-content:center}
+.ba-points li{background:#fff;border:1px solid var(--sand-line);border-radius:99px;padding:6px 16px;font-weight:700;font-size:15px}
+.ba-points li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-inline-end:8px;vertical-align:2px}
+@media (max-width:760px){
+  .ba-grid{grid-template-columns:1fr;gap:12px}
+  .ba-before{max-width:360px;justify-self:center;width:100%}
+  .ba-arrow{justify-self:center;transform:rotate(-90deg);width:48px;height:48px}
+  .ba-tag{font-size:13px}
+}
+
+
+/* built strip */
+.built{background:var(--navy-deep);color:#fff}
+.built .kicker{color:var(--blue)}
+.built .sub{color:#CBD6EC}
+.built-list{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.built-list li{background:rgba(255,255,255,.06);border:1px solid rgba(143,176,227,.3);border-radius:var(--radius);padding:20px}
+.b-ic{width:48px;height:48px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;margin-bottom:12px}
+.built-list li:nth-child(2) .b-ic{background:#5D86C9}.built-list li:nth-child(3) .b-ic{background:var(--orange)}.built-list li:nth-child(4) .b-ic{background:#C2412D}
+.built-list h3{font-size:19px;font-weight:700}
+.built-list p{font-size:15px;color:#CBD6EC;margin-top:4px;line-height:1.5}
+@media (max-width:900px){.built-list{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.built-list{grid-template-columns:1fr}.built-list li{display:grid;grid-template-columns:48px 1fr;column-gap:14px;padding:16px}.b-ic{grid-row:span 2;margin:0}}
+
+/* drop-down promo banner */
+.promo{position:fixed;top:0;inset-inline:0;z-index:40;background:var(--orange);color:#fff;transform:translateY(-100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
+.promo.show{transform:none}
+body{transition:padding-top .45s cubic-bezier(.2,.8,.2,1)}
+body.has-promo{padding-top:var(--promo-h,48px)}
+body.has-promo .top{top:var(--promo-h,48px)}
+.promo.gone{display:none}
+.promo-in{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 0}
+.promo svg{flex:none}
+.promo p{flex:1;font-size:15px;line-height:1.35}
+.promo-cta{flex:none;background:#fff;color:#B85A0A;font-weight:700;font-size:14px;text-decoration:none;border-radius:99px;padding:6px 14px;white-space:nowrap}
+.promo-x{flex:none;background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;width:36px;height:36px;border-radius:50%}
+.promo-x:hover{background:rgba(255,255,255,.18)}
+@media (max-width:560px){.promo-more{display:none}.promo p{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.promo{transition:none}}
+.hero::before,.vsl::before,.offer::before{filter:grayscale(1)}
+
+
+.vsl.has-video::before{display:none}
+.vsl.has-video{background:#000}
+.vsl video{object-fit:contain;background:#000}
+.vsl-play{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:linear-gradient(180deg,rgba(15,42,92,.05),rgba(15,42,92,.55));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;font:inherit}
+.vsl-play .play{transition:transform .2s ease}
+.vsl-play:hover .play{transform:scale(1.08)}
+.vsl-cap{font-weight:700;font-size:18px;text-shadow:0 2px 10px rgba(0,0,0,.6);text-align:center}
+.vsl-cap small{display:block;font-weight:400;font-size:14px;opacity:.9}
+.vsl-play[hidden]{display:none}
+
+
+.nochar-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px;color:#E3EEFF;font-size:15.5px}
+.nochar-note svg{flex:none;color:var(--blue)}
+.nochar-note b{color:#fff}
+.nochar-note a{color:#fff;font-weight:700;text-underline-offset:3px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.mode[hidden]{display:none}
+.mode-opt{position:relative;display:block;cursor:pointer}
+.mode-opt input{position:absolute;opacity:0;pointer-events:none}
+.mode-opt span{display:block;height:100%;border:2px solid var(--sand-line);background:#fff;border-radius:12px;padding:10px 12px;transition:border-color .2s,box-shadow .2s}
+.mode-opt b{display:block;font-size:15.5px}
+.mode-opt small{display:block;font-size:13px;color:var(--ink-soft);margin-top:2px}
+.mode-opt input:checked + span{border-color:var(--green);box-shadow:0 0 0 3px rgba(46,155,79,.18)}
+.mode-opt input:focus-visible + span{outline:3px solid var(--orange);outline-offset:2px}
+#joinForm.is-nochar .char-only{display:none}
+.js-step-photos[hidden]{display:none}
+@media (max-width:420px){.mode{grid-template-columns:1fr}}
+
+/* sticky mobile CTA */
+.mcta{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease, transform .5s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .hero .wrap,.map-grid,.offer-grid{grid-template-columns:1fr}
+  .hero .wrap{gap:32px;padding:40px 0 48px}
+  .feat{grid-template-columns:repeat(2,1fr)}
+  .lead{max-width:none}
+  .ex{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .ex{grid-template-columns:1fr;gap:12px}
+  .ex figure{display:grid;grid-template-columns:42% 1fr;align-items:center}
+  .ex img{border-radius:11px}
+  .ex figcaption{padding:4px 14px 4px 4px;font-size:16px}
+  .ex figcaption small{font-size:13.5px}
+}
+@media (max-width:700px){
+  .road{grid-template-columns:1fr;gap:22px}
+  .road::before{top:0;bottom:0;inset-inline:auto;right:22px;border-top:0;border-right:3px dashed var(--navy)}
+  .road li{display:grid;grid-template-columns:46px 1fr;column-gap:16px;text-align:right;padding:0}
+  .road .dot{grid-row:span 3;margin:0}
+  .road p{margin:4px 0 0;max-width:none}
+  .road .now{justify-self:start}
+  .fund{flex-direction:column;align-items:flex-start}
+  .fund .btn{width:100%}
+  .important{flex-direction:column;align-items:flex-start}
+  .important ul{grid-template-columns:1fr}
+  .howto{padding:20px 16px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  section{padding:60px 0}
+  .feat{grid-template-columns:1fr}
+  .photos{grid-template-columns:repeat(2,1fr)}
+  .slot{aspect-ratio:4/3}
+  .feat li{display:grid;grid-template-columns:46px 1fr;column-gap:14px;padding:16px}
+  .feat .ic{grid-row:span 2;margin:0}
+  .feat h3{margin:0}
+  .row2{grid-template-columns:1fr}
+  .top .btn{display:none}
+  .price b{font-size:68px}
+  .mcta{display:block;position:fixed;inset-inline:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(251,250,245,.95);border-top:1px solid var(--sand-line);transform:translateY(110%);transition:transform .3s ease}
+  .mcta.show{transform:none}
+  .mcta .btn{width:100%}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+
+/* real vs game gallery */
+.cmp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:34px}
+.cmp{margin:0;background:#fff;border:1px solid var(--sand-line);border-radius:var(--radius);padding:10px;box-shadow:var(--shadow)}
+.cmp-box{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--sand);touch-action:pan-y;cursor:ew-resize;user-select:none}
+.cmp-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp-box .real{clip-path:inset(0 0 0 var(--cut,50%))}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(23,59,122,.25)}
+.cmp-knob{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--navy);border:3px solid #fff;display:grid;place-items:center;color:#fff}
+.cmp-tag{position:absolute;top:10px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--navy)}
+.cmp-tag.t-real{right:10px}.cmp-tag.t-game{left:10px;background:var(--navy);color:#fff}
+.cmp input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp.wide{grid-column:1/-1}
+.cmp.wide .cmp-box{aspect-ratio:16/9}
+.cmp-credit{margin-top:14px;font-size:13px;color:var(--ink-soft)}
+.cmp figcaption{padding:10px 6px 2px;font-weight:700;color:var(--navy)}
+.cmp figcaption span{display:block;font-weight:400;font-size:15px;color:var(--ink-soft)}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.shots button{padding:0;border:1px solid var(--sand-line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;aspect-ratio:16/10}
+.shots img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.shots button:hover img{transform:scale(1.04)}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(15,42,92,.92);display:none;align-items:center;justify-content:center;padding:16px}
+.lb.open{display:flex}
+.lb img{max-width:min(1200px,100%);max-height:88vh;border-radius:10px;width:auto;height:auto}
+.lb-x{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:24px;cursor:pointer}
+@media (max-width:760px){.cmp-grid{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="promo" id="promo" role="region" aria-label="הודעה">
+  <div class="wrap promo-in">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <p><b>המשחק פתוח כרגע רק לתורמים.</b> <span class="promo-more">עד ההשקה הרשמית. אחריה הוא ייפתח לכולם.</span></p>
+    <a href="#join" class="promo-cta">לתרומה וכניסה</a>
+    <button type="button" class="promo-x" aria-label="סגירת ההודעה">&times;</button>
+  </div>
+</div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 9 13 3l13 3 1 18-12 3-11-4z" fill="#FBFAF5" stroke="#173B7A" stroke-width="2.5" stroke-linejoin="round"/><rect x="9" y="10" width="5" height="5" rx="1" fill="#2E9B4F"/><rect x="16" y="15" width="5" height="5" rx="1" fill="#EE8A2A"/><rect x="10" y="17" width="4" height="4" rx="1" fill="#8FB0E3"/></svg>
+      ישראל: המשחק
+    </a>
+    <a class="btn btn-go" href="#join">לתרומה</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i>מתחילים עכשיו מקריית שרת, רעננה</span>
+      <h1>השכונה, העיר<br>וכל ישראל<br>הופכות <em>למשחק.</em></h1>
+      <p class="lead">משחק אינטראקטיבי אונליין שמשקף את המציאות: האנשים, הרחובות, הבניינים והאגדות. הצעד הראשון הוא קריית שרת ברעננה, ומשם ממשיכים לכל הארץ. אנחנו צריכים עזרה כדי לבנות אותו.</p>
+      <div class="hero-cta">
+        <a class="btn btn-go" href="#join">אני רוצה לתרום <small>מ־50 ₪</small></a>
+        <p>כל תורם מעלה שחקנים משלו למשחק</p>
+      </div>
+      <div class="live-note"><span class="live-dot" aria-hidden="true"></span><div><b>כל קריית שרת כבר במשחק, והוא פעיל ועובד.</b> עד ההשקה הרשמית הקישור פתוח רק לתורמים. אחרי ההשקה הוא ייפתח לכולם.</div></div>
+      <a class="goal goal-mini" href="#join" aria-label="מצב גיוס התרומות">
+        <div class="goal-head"><div><b class="js-raised">0 ₪</b> <span>מתוך <span class="js-goal">10,000 ₪</span></span></div><span class="goal-pct js-pct">0%</span></div>
+        <div class="goal-bar"><i class="js-fill"></i></div>
+        <div class="goal-foot"><span class="js-donors"></span></div>
+      </a>
+    </div>
+
+    <!-- VSL: replace the inner content with <iframe src="..."> or <video> when the video is ready -->
+    <div class="vsl has-video" id="vsl">
+      <video id="vslVideo" src="assets/vsl.mp4" poster="assets/vsl-poster.jpg" preload="metadata" playsinline aria-label="סרטון: ככה נראה המשחק"></video>
+      <button type="button" class="vsl-play" aria-label="הפעלת הסרטון">
+        <span class="play"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="vsl-cap">ככה זה נראה מבפנים<small>דקה ורבע מתוך המשחק</small></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- BUILT: the whole neighborhood is playable -->
+<section class="built" id="built">
+  <div class="wrap">
+    <div class="kicker">כבר עכשיו במשחק</div>
+    <h2>כל קריית שרת כבר בנויה. אפשר להיכנס ולהסתובב.</h2>
+    <p class="sub">כל הרחובות, כל הבתים וכל הפינות של השכונה כבר במשחק. נכנסים, הולכים בין הבתים, פוגשים שחקנים אחרים, ונלחמים.</p>
+    <ul class="built-list">
+      <li class="rv"><span class="b-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><h3>כל השכונה בנויה</h3><p>כל רחוב וכל בית בקריית שרת, כמו במציאות.</p></li>
+      <li class="rv"><span class="b-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 3v4M6 12l3-4 4 1 3 3 3 1"/></svg></span><h3>מסתובבים בין הבתים</h3><p>הולכים חופשי בכל השכונה, בין הבתים והרחובות.</p></li>
+      <li class="rv"><span class="b-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>רואים שחקנים אחרים</h3><p>כולם באותו עולם, בזמן אמת.</p></li>
+      <li class="rv"><span class="b-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></span><h3>נלחמים אחד בשני</h3><p>נשקים, קרבות ודד־מאצ'ים בין השחקנים.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- GALLERY: real vs game -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="kicker">אחד לאחד</div>
+    <h2>זו לא שכונה שדומה לקריית שרת. זו קריית שרת.</h2>
+    <p class="sub">צילומים אמיתיים מהרחובות של השכונה, ולידם אותה נקודה בדיוק בתוך המשחק. גררו את הקו וראו בעצמכם.</p>
+    <div class="cmp-grid">
+      <figure class="cmp rv wide" data-pair>
+        <div class="cmp-box">
+          <img class="game" src="assets/gallery/01-game.jpg" alt="אותו בית. אותו שער.: אותו מקום בתוך המשחק" width="791" height="593">
+          <img class="real" src="assets/gallery/01-real.jpg" alt="אותו בית. אותו שער.: צילום אמיתי מהרחוב בקריית שרת" width="791" height="593">
+          <div class="cmp-line"><div class="cmp-knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18-6-6 6-6M15 6l6 6-6 6"/></svg></div></div>
+          <span class="cmp-tag t-real">במציאות</span><span class="cmp-tag t-game">במשחק</span>
+          <input type="range" dir="ltr" min="0" max="100" value="50" aria-label="השוואה: אותו בית. אותו שער., במציאות מול במשחק">
+        </div>
+        <figcaption>אותו בית. אותו שער.<span>הגדר, העמודים, הדקל בחצר. הכול במקום.</span></figcaption>
+      </figure>
+      <figure class="cmp rv" data-pair>
+        <div class="cmp-box">
+          <img class="game" src="assets/gallery/02-game.jpg" alt="אותה גדר לבנה, אותו עץ: אותו מקום בתוך המשחק" width="791" height="593">
+          <img class="real" src="assets/gallery/02-real.jpg" alt="אותה גדר לבנה, אותו עץ: צילום אמיתי מהרחוב בקריית שרת" width="791" height="593">
+          <div class="cmp-line"><div class="cmp-knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18-6-6 6-6M15 6l6 6-6 6"/></svg></div></div>
+          <span class="cmp-tag t-real">במציאות</span><span class="cmp-tag t-game">במשחק</span>
+          <input type="range" dir="ltr" min="0" max="100" value="50" aria-label="השוואה: אותה גדר לבנה, אותו עץ, במציאות מול במשחק">
+        </div>
+        <figcaption>אותה גדר לבנה, אותו עץ<span>המדרכה, השלט, העצים לאורך הרחוב.</span></figcaption>
+      </figure>
+      <figure class="cmp rv" data-pair>
+        <div class="cmp-box">
+          <img class="game" src="assets/gallery/03-game.jpg" alt="אפילו הגדר הירוקה: אותו מקום בתוך המשחק" width="791" height="593">
+          <img class="real" src="assets/gallery/03-real.jpg" alt="אפילו הגדר הירוקה: צילום אמיתי מהרחוב בקריית שרת" width="791" height="593">
+          <div class="cmp-line"><div class="cmp-knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18-6-6 6-6M15 6l6 6-6 6"/></svg></div></div>
+          <span class="cmp-tag t-real">במציאות</span><span class="cmp-tag t-game">במשחק</span>
+          <input type="range" dir="ltr" min="0" max="100" value="50" aria-label="השוואה: אפילו הגדר הירוקה, במציאות מול במשחק">
+        </div>
+        <figcaption>אפילו הגדר הירוקה<span>והברז האדום על המדרכה.</span></figcaption>
+      </figure>
+      <figure class="cmp rv" data-pair>
+        <div class="cmp-box">
+          <img class="game" src="assets/gallery/04-game.jpg" alt="אותה פינת רחוב: אותו מקום בתוך המשחק" width="791" height="593">
+          <img class="real" src="assets/gallery/04-real.jpg" alt="אותה פינת רחוב: צילום אמיתי מהרחוב בקריית שרת" width="791" height="593">
+          <div class="cmp-line"><div class="cmp-knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18-6-6 6-6M15 6l6 6-6 6"/></svg></div></div>
+          <span class="cmp-tag t-real">במציאות</span><span class="cmp-tag t-game">במשחק</span>
+          <input type="range" dir="ltr" min="0" max="100" value="50" aria-label="השוואה: אותה פינת רחוב, במציאות מול במשחק">
+        </div>
+        <figcaption>אותה פינת רחוב<span>מעבר החצייה, אבני השפה האדומות־לבנות.</span></figcaption>
+      </figure>
+      <figure class="cmp rv" data-pair>
+        <div class="cmp-box">
+          <img class="game" src="assets/gallery/05-game.jpg" alt="אותו צומת, ממושב הנהג: אותו מקום בתוך המשחק" width="791" height="593">
+          <img class="real" src="assets/gallery/05-real.jpg" alt="אותו צומת, ממושב הנהג: צילום אמיתי מהרחוב בקריית שרת" width="791" height="593">
+          <div class="cmp-line"><div class="cmp-knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18-6-6 6-6M15 6l6 6-6 6"/></svg></div></div>
+          <span class="cmp-tag t-real">במציאות</span><span class="cmp-tag t-game">במשחק</span>
+          <input type="range" dir="ltr" min="0" max="100" value="50" aria-label="השוואה: אותו צומת, ממושב הנהג, במציאות מול במשחק">
+        </div>
+        <figcaption>אותו צומת, ממושב הנהג<span>נוסעים בשכונה כמו בבוקר רגיל.</span></figcaption>
+      </figure>
+    </div>
+    <p class="cmp-credit">צילומי הרחוב: <a href="https://www.mapillary.com" target="_blank" rel="noopener">Mapillary</a>, ברישיון <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. צילומי המשחק מאותה נקודה ומאותה זווית.</p>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="תמונה מהמשחק"><button class="lb-x" type="button" aria-label="סגירה">×</button><img alt=""></div>
+
+<!-- ROADMAP -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">לאן זה הולך</div>
+    <h2>מתחילים מקריית שרת. משם לכל רעננה.</h2>
+    <ol class="road">
+      <li class="rv"><div class="dot" style="background:var(--orange)">1</div><span class="now">עכשיו</span><h3>קריית שרת</h3><p>כל השכונה כבר בנויה ופתוחה למשחק: כל רחוב, כל בית וכל אגדה.</p></li>
+      <li class="rv"><div class="dot" style="background:var(--navy)">2</div><h3>השכונות של רעננה</h3><p>שכונה אחרי שכונה, עם האנשים והמקומות של כל אחת.</p></li>
+      <li class="rv"><div class="dot" style="background:var(--green)">3</div><h3>כל העיר, אונליין</h3><p>רעננה כולה כמשחק אחד, ושכונות שמתחרות זו בזו.</p></li>
+    </ol>
+    <div class="fund rv">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2E9B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+      <p><b>כל תרומה הולכת לפיתוח.</b> עוד שכונות וערים, שרתים שמחזיקים את כולם בזמן אמת, ופיצ'רים חדשים. ככה זה מתקדם מהר יותר.</p>
+      <a class="btn btn-go" href="#join">לעזור לפיתוח</a>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision" id="vision">
+  <div class="wrap">
+    <div class="vision-top">
+      <div>
+        <div class="kicker">החזון הגדול</div>
+        <h2>בסוף: כל ישראל, אונליין.</h2>
+        <p class="vision-lead">רעננה היא רק ההתחלה. המטרה היא מפה חיה של כל הארץ, אחד לאחד, שבה כולם נכנסים בו־זמנית, נפגשים, נלחמים ובונים יחד. עולם ענק שמשקף את המציאות.</p>
+      </div>
+      <div class="rings" aria-hidden="true">
+        <svg viewBox="0 0 400 400" class="rings-svg">
+          <g class="dots"></g>
+          <circle class="ring r3" cx="200" cy="200" r="186"/>
+          <circle class="ring r2" cx="200" cy="200" r="104"/>
+          <circle class="ring-core" cx="200" cy="200" r="34"/>
+          <text x="200" y="205" class="rl rl-core">קריית שרת</text>
+          <text x="200" y="88" class="rl">רעננה</text>
+          <text x="200" y="30" class="rl rl-big">כל ישראל</text>
+        </svg>
+      </div>
+    </div>
+
+    <ul class="pillars">
+      <li class="rv"><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16M16 6v16"/></svg></span><div><h3>מפה אמיתית של כל הארץ</h3><p>ערים, שכונות ורחובות כמו שהם במציאות.</p></div></li>
+      <li class="rv"><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/></svg></span><div><h3>קרבות בין ערים</h3><p>שכונה נגד שכונה, עיר נגד עיר, בזמן אמת.</p></div></li>
+      <li class="rv"><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><h3>המון אנשים וחברים</h3><p>כולם באותו עולם, רואים אחד את השני.</p></div></li>
+      <li class="rv"><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><div><h3>עולם ענק והיכרויות</h3><p>מקום לפגוש אנשים חדשים, לא רק לשחק.</p></div></li>
+      <li class="rv"><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><div><h3>אפליקציות בתוך העולם</h3><p>שירותים ואפליקציות שמשתלבים בתוך המשחק.</p></div></li>
+      <li class="rv"><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a2 2 0 0 0 2 2h1l4 4V5L6 9H5a2 2 0 0 0-2 2z"/><path d="M15 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14"/></svg></span><div><h3>עסקים ופרסום אמיתיים</h3><p>שיתופי פעולה ופרסומות של עסקים אמיתיים בתוך הפלטפורמה.</p></div></li>
+    </ul>
+
+    <div class="founders rv">
+      <div class="founders-badge" aria-hidden="true">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15 8.5l7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>
+      </div>
+      <div class="founders-body">
+        <div class="kicker">מי שנכנס עכשיו הוא מייסד</div>
+        <h3>אנחנו צריכים את הדחיפה הראשונה. מי שנותן אותה, מקבל יותר.</h3>
+        <ul>
+          <li><b>מעמד מייסד במשחק.</b> מי שתרם בשלב הזה מסומן כמייסד, מהיום הראשון ועד כל ישראל.</li>
+          <li><b>נקודות מייסד.</b> נקודות שמשמשות במשחק באופן משמעותי. ככל שהתרומה גדולה יותר, מקבלים יותר נקודות.</li>
+          <li><b>גישה למשחק כבר עכשיו.</b> הקישור למשחק עוד סגור לציבור ונפתח רק לתורמים.</li>
+          <li><b>השחקנים שלכם בפנים ראשונים.</b> הם נבנים עכשיו, לפני שהמשחק נפתח לכולם.</li>
+        </ul>
+        <a class="btn btn-go" href="#join">להיות מייסד <small>מ־50 ₪</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="wrap">
+    <div class="kicker">מה יהיה במשחק</div>
+    <h2>משחק אינטראקטיבי. השכונה האמיתית.</h2>
+    <ul class="feat">
+      <li class="rv"><div class="ic c-navy"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>אנשים מהשכונה</h3><p>השכנים, הדמויות המוכרות, ואתם.</p></li>
+      <li class="rv"><div class="ic c-green"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg></div><h3>המבנים הישנים</h3><p>כל רחוב וכל בניין, כמו שהם במציאות.</p></li>
+      <li class="rv"><div class="ic c-orange"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><h3>האגדות של השכונה</h3><p>הסיפורים שכולם מכירים הופכים למשימות.</p></li>
+      <li class="rv"><div class="ic c-blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h3>אונליין, כולם יחד</h3><p>נכנסים מהדפדפן ורואים את כולם בזמן אמת.</p></li>
+      <li class="rv"><div class="ic c-orange"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/></svg></div><h3>תחרויות ודד־מאצ'ים</h3><p>מלחמות בין רחובות ותחרויות בין שכנים.</p></li>
+      <li class="rv"><div class="ic c-navy"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><h3>יעדים ורמות</h3><p>משלימים משימות ועולים רמה.</p></li>
+      <li class="rv"><div class="ic c-green"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></div><h3>נשקים וציוד</h3><p>אוספים, משדרגים ומחליפים.</p></li>
+      <li class="rv"><div class="ic c-blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div><h3>בית משלכם</h3><p>דירה בשכונה, ועוד הרבה פיצ'רים בדרך.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="ba" id="before-after">
+  <div class="wrap">
+    <div class="kicker">ככה זה נראה</div>
+    <h2>מתמונה אמיתית לדמות במשחק.</h2>
+    <p class="sub">שולחים לנו תמונות רגילות מהטלפון, ואנחנו בונים מהן דמות שנראית בדיוק כמוכם: הפנים, הגוף, הבגדים. הנה דמות אמיתית שכבר בנינו, בצילום מסך אמיתי מתוך המשחק.</p>
+    <div class="ba-grid">
+      <figure class="ba-card ba-before rv">
+        <span class="ba-tag">לפני: התמונה שנשלחה</span>
+        <img src="assets/before-real.webp" width="648" height="656" alt="תמונה רגילה מהטלפון: גבר עומד ברחוב בחולצה שחורה, ג'ינס בהיר ונעלי אולסטאר" loading="lazy">
+      </figure>
+      <div class="ba-arrow" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      </div>
+      <figure class="ba-card ba-after rv">
+        <span class="ba-tag ba-tag-after">אחרי: הדמות במשחק</span>
+        <picture><source media="(max-width:760px)" srcset="assets/after-character-m.webp?v=4" width="900" height="685"><img src="assets/after-character.webp?v=4" width="1400" height="642" alt="צילום מסך אמיתי מתוך המשחק: הדמות עומדת עם רובה ברחוב בקריית שרת, עם מפה, חיים ונשק על המסך" loading="lazy"></picture>
+      </figure>
+    </div>
+    <ul class="ba-points">
+      <li>אותם פנים</li>
+      <li>אותו גוף ואותם בגדים</li>
+      <li>ברחובות האמיתיים של השכונה</li>
+    </ul>
+  </div>
+</section>
+
+<!-- OFFER + FORM -->
+<section class="offer" id="join">
+  <div class="wrap">
+    <div class="kicker">איך תורמים</div>
+    <h2>עוזרים לבנות את המשחק, ונכנסים אליו.</h2>
+    <p class="sub">אנחנו צוות קטן שבונה את זה מאפס. כל שקל הולך ישר לפיתוח, וכל מי שתורם מקבל שחקנים משלו בתוך המשחק.</p>
+    <div class="access"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><b>גישה למשחק עכשיו, רק לתורמים.</b> המשחק כבר רץ. מי שתורם מקבל את הקישור, נכנס ורואה את השכונה במשחק כבר היום.</div></div>
+
+    <div class="goal" aria-live="polite">
+      <div class="goal-head"><div><b class="js-raised">0 ₪</b> <span>גויסו מתוך <span class="js-goal">10,000 ₪</span></span></div><span class="goal-pct js-pct">0%</span></div>
+      <div class="goal-bar"><i class="js-fill"></i></div>
+      <div class="goal-foot"><span class="js-donors"></span><span class="js-left"></span></div>
+    </div>
+
+    <div class="tiers" role="radiogroup" aria-label="בחירת סכום תרומה">
+      <button type="button" class="tier" role="radio" aria-checked="false" data-amount="50"><span class="t-amt">50 <small>₪</small></span><span class="t-pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>שחקן אחד במשחק</span><span class="t-pts"><i></i> נקודות מייסד</span></button>
+      <button type="button" class="tier" role="radio" aria-checked="true" data-amount="100"><span class="t-tag">הכי נבחר</span><span class="t-amt">100 <small>₪</small></span><span class="t-pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>2 שחקנים במשחק</span><span class="t-pts"><i></i><i></i> נקודות מייסד</span></button>
+      <button type="button" class="tier" role="radio" aria-checked="false" data-amount="200"><span class="t-amt">200 <small>₪</small></span><span class="t-pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>4 שחקנים במשחק</span><span class="t-pts"><i></i><i></i><i></i><i></i> נקודות מייסד</span></button>
+    </div>
+    <p class="nochar-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span><b>לא חובה להעלות דמות.</b> אפשר לתרום גם בלי תמונות, ולהוסיף דמות מתי שרוצים.</span> <a href="#upload" class="js-nochar-link">לתרומה בלי דמות</a></p>
+
+    <div class="howto" id="howto">
+      <h3>ככה מצלמים את 4 התמונות</h3>
+      <p>מהתמונות האלה אנחנו בונים את הדמות שלכם: הפנים, הראש מכל הצדדים, המבנה של הגוף והבגדים. כמה שהתמונות מדויקות יותר, הדמות יוצאת דומה יותר.</p>
+      <ol class="ex">
+        <li><figure><img src="assets/ex-1-left.webp" width="322" height="296" alt="דוגמה: פרופיל צד שמאל, הראש מסובב שמאלה והאוזן הימנית מול המצלמה" loading="lazy"><figcaption><b>1</b>פרופיל צד שמאל<small>מסובבים את הראש שמאלה עד שרואים רק צד אחד של הפנים</small></figcaption></figure></li>
+        <li><figure><img src="assets/ex-2-front.webp" width="322" height="296" alt="דוגמה: צילום פנים מקדימה, מבט ישר למצלמה" loading="lazy"><figcaption><b>2</b>פנים מקדימה<small>מבט ישר למצלמה, מגובה העיניים, הבעה רגילה</small></figcaption></figure></li>
+        <li><figure><img src="assets/ex-3-right.webp" width="322" height="314" alt="דוגמה: פרופיל צד ימין, הראש מסובב ימינה" loading="lazy"><figcaption><b>3</b>פרופיל צד ימין<small>אותו דבר לצד השני, הראש ישר ולא מורם</small></figcaption></figure></li>
+        <li><figure><img src="assets/ex-4-body.webp" width="322" height="314" alt="דוגמה: צילום גוף מלא מהראש עד הנעליים" loading="lazy"><figcaption><b>4</b>גוף מלא<small>מהראש עד הנעליים, ידיים לצד הגוף. הבגדים יהיו הבגדים של הדמות</small></figcaption></figure></li>
+      </ol>
+      <div class="important">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        <div>
+          <b>חשוב:</b>
+          <ul>
+            <li>לצלם בתאורה טובה</li>
+            <li>שהפנים יראו ברור, בלי משקפי שמש וכובע</li>
+            <li>לצלם את כל הגוף בתמונה המלאה</li>
+            <li>לשלוח 4 תמונות בדיוק כמו בדוגמה</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="upload" id="upload">
+      <div class="thanks js-thanks" hidden>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+        <div><b>תודה! התרומה התקבלה.</b> <span class="js-thanks-msg">התמונות של השחקנים שלכם אצלנו, ונעדכן אתכם בוואטסאפ כשהם נכנסים למשחק.</span>
+          <span class="js-game-wrap" hidden><br><a class="btn btn-game js-game" href="#" target="_blank" rel="noopener">כניסה למשחק עכשיו</a></span>
+          <span class="js-game-soon"><br>הקישור לכניסה למשחק יישלח אליכם בוואטסאפ.</span></div>
+      </div>
+      <form class="card" id="joinForm" novalidate>
+        <h3>התרומה שלכם</h3>
+        <div class="sel-sum">תרומה של <b class="js-amt">100 ₪</b> · עד <b class="js-pl">2 שחקנים</b> <a href="#join" class="sel-change">שינוי סכום</a></div>
+        <div class="mode" role="radiogroup" aria-label="איך תורמים">
+          <label class="mode-opt"><input type="radio" name="mode" value="char" checked><span><b>עם דמות במשחק</b><small>מעלים 4 תמונות לכל שחקן</small></span></label>
+          <label class="mode-opt"><input type="radio" name="mode" value="nochar"><span><b>תרומה בלי דמות</b><small>רק שם וטלפון, ישר לתשלום</small></span></label>
+        </div>
+        <ol class="flow-steps" aria-label="שלבים"><li>ממלאים שם וטלפון</li><li class="js-step-photos">מעלים 4 תמונות לכל שחקן</li><li>עוברים לתשלום</li><li>נכנסים למשחק</li></ol>
+        <div class="row2">
+          <div class="field"><label for="fname">שם מלא (התורם)</label><input id="fname" name="donor_name" autocomplete="name" placeholder="שם ושם משפחה" required></div>
+          <div class="field"><label for="fphone">טלפון</label><input id="fphone" name="donor_phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required></div>
+        </div>
+        <input type="hidden" name="amount" class="js-amount-field" value="100">
+        <div class="char-only">
+        <div class="players js-players"></div>
+        <button type="button" class="add-player js-add"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>הוספת שחקן</span></button>
+        </div>
+        <button class="btn btn-go js-submit" type="submit" style="width:100%">שליחת התמונות ומעבר לתשלום <span class="js-amt">100 ₪</span></button>
+        <div class="err" id="err" role="alert"></div>
+        <div class="safe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>התשלום בעמוד מאובטח של Grow. התמונות משמשות רק לבניית השחקנים.</div>
+      </form>
+      <template id="playerTpl">
+        <fieldset class="player">
+          <legend><span class="p-num"></span><button type="button" class="p-remove" aria-label="הסרת השחקן">הסרה</button></legend>
+          <div class="field"><label>שם השחקן</label><input class="p-name" autocomplete="off"></div>
+          <div class="photos">
+            <label class="slot" style="--ex:url(assets/ex-1-left.webp)"><input type="file" accept="image/*" data-k="left"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>1. פרופיל<br>צד שמאל</span></label>
+            <label class="slot" style="--ex:url(assets/ex-2-front.webp)"><input type="file" accept="image/*" data-k="front"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>2. פנים<br>מקדימה</span></label>
+            <label class="slot" style="--ex:url(assets/ex-3-right.webp)"><input type="file" accept="image/*" data-k="right"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>3. פרופיל<br>צד ימין</span></label>
+            <label class="slot" style="--ex:url(assets/ex-4-body.webp)"><input type="file" accept="image/*" data-k="body"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>4. גוף<br>מלא</span></label>
+          </div>
+        </fieldset>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap faq">
+    <div class="kicker">שאלות</div>
+    <h2>בקצרה</h2>
+    <details><summary>המשחק כבר עובד?</summary><p>כן. כל קריית שרת כבר בנויה במשחק, ואפשר להסתובב בה, לפגוש שחקנים אחרים ולהילחם. עד ההשקה הרשמית הקישור פתוח רק לתורמים. אחרי ההשקה המשחק ייפתח לכולם.</p></details>
+    <details><summary>צריך להוריד משהו?</summary><p>לא. המשחק רץ בדפדפן, ונכנסים אליו מהמחשב או מהטלפון.</p></details>
+    <details><summary>אני לא גר בקריית שרת. אפשר להצטרף?</summary><p>בטח. קריית שרת היא רק נקודת ההתחלה. משם ממשיכים לכל רעננה ולכל הארץ, ואפשר לשחק מכל מקום.</p></details>
+    <details><summary>מה זה נקודות מייסד?</summary><p>מי שתורם עכשיו, בשלב הראשון, מקבל נקודות שמשמשות במשחק באופן משמעותי. ככל שהתרומה גדולה יותר, מקבלים יותר נקודות, ומעמד המייסד נשאר לאורך כל הדרך, עד שהמשחק מגיע לכל ישראל.</p></details>
+    <details><summary>מה עושים עם הכסף?</summary><p>הכל הולך לפיתוח המשחק: עוד שכונות וערים, שרתים כדי שכולם ישחקו יחד, ופיצ'רים חדשים.</p></details>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>כל קריית שרת כבר במשחק. חסרים רק אתם.</h2>
+    <a class="btn btn-go" href="#join">אני רוצה לתרום <small>מ־50 ₪</small></a>
+  </div>
+</section>
+</main>
+
+<footer>ישראל: המשחק · מתחילים מקריית שרת, רעננה</footer>
+
+<div class="mcta" id="mcta"><a class="btn btn-go" href="#join">אני רוצה לתרום, מ־50 ₪</a></div>
+
+<script>
+/* ===================== settings: fill these in ===================== */
+let GOAL = 10000;                  // fundraising goal in ₪ (the server value wins)
+const PAY_LINKS = {                // the 3 Grow payment links
+  50:  "https://pay.grow.link/NjM0ODk~8498986f20e5cfa9eb54f79ff8be627d-NDMzMDEyNQ",  // 50 ₪  → 1 player
+  100: "https://pay.grow.link/NjM0ODk~096326f1312eab1ea41ce6fdfc811d55-NDMzMDEyNw",  // 100 ₪ → 2 players
+  200: "https://pay.grow.link/NjM0ODk~d943078c073fb599308ed4f78b2437c9-NDMzMDEzMg"   // 200 ₪ → 4 players
+};
+const PLAYERS = {50:1, 100:2, 200:4};
+const DONATIONS_URL = "https://bbupowzicprgtfltyepd.supabase.co/functions/v1/gameDonations"; // GET totals; POST {name,amount,ref} records + alerts the WhatsApp group
+const RAISED_FALLBACK = {raised:850}; // shown if the server cannot be reached
+const GAME_URL = "";               // the game link, shown on the thank-you screen to donors only (empty = "we'll send it on WhatsApp")
+const FORM_WEBHOOK = "https://hook.eu2.make.com/9ndml8kk7pquo2fusp2oqug0xit8gtfu"; // Make 10203547: one request per player → Drive folder "משחק קריית שרת – תמונות שחקנים"
+/* ==================================================================== */
+
+const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
+const nis=n=>n.toLocaleString('he-IL')+' ₪';
+const plTxt=n=>n===1?'שחקן אחד':n+' שחקנים';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- donation bar ---------- */
+function renderGoal({raised}){
+  const pct=Math.min(100,Math.round(raised/GOAL*100));
+  $$('.js-goal').forEach(e=>e.textContent=nis(GOAL));
+  $$('.js-fill').forEach(e=>e.style.width=Math.max(pct,raised>0?2:0)+'%');
+  $$('.js-pct').forEach(e=>e.textContent=pct+'%');
+  $$('.js-donors').forEach(e=>e.textContent='היעד: '+nis(GOAL));
+  $$('.js-left').forEach(e=>e.textContent=raised>=GOAL?'הגענו ליעד!':'נשארו '+nis(GOAL-raised));
+  $$('.js-raised').forEach(e=>{
+    if(reduce||!raised){e.textContent=nis(raised);return}
+    const t0=performance.now(),d=1200;
+    const step=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(raised*(1-Math.pow(1-k,3)));e.textContent=nis(v);if(k<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+}
+async function loadGoal(){
+  let data=RAISED_FALLBACK;
+  if(DONATIONS_URL){try{const r=await fetch(DONATIONS_URL,{cache:'no-store'});if(r.ok)data=await r.json()}catch(_){}}
+  if(+data.goal) GOAL=+data.goal;
+  renderGoal({raised:+data.raised||0});
+}
+
+/* ---------- tiers ---------- */
+let amount=100;
+function setTier(a){
+  amount=a;
+  $$('.tier').forEach(t=>t.setAttribute('aria-checked',String(+t.dataset.amount===a)));
+  $$('.js-amt').forEach(e=>e.textContent=nis(a));
+  $$('.js-pl').forEach(e=>e.textContent=plTxt(PLAYERS[a]));
+  $('.js-amount-field').value=a;
+  trimPlayers();
+  if(typeof applyMode==='function') applyMode();
+}
+$$('.tier').forEach(t=>t.addEventListener('click',()=>{
+  setTier(+t.dataset.amount);
+  const sum=$('.sel-sum'); sum.classList.add('flash'); setTimeout(()=>sum.classList.remove('flash'),600);
+}));
+$('.tiers').addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  const keys=[50,100,200],i=keys.indexOf(amount),dir=e.key==='ArrowLeft'?1:-1; // RTL: left = next
+  const n=keys[(i+dir+3)%3]; setTier(n); $(`.tier[data-amount="${n}"]`).focus(); e.preventDefault();
+});
+/* ---------- players + photos ---------- */
+const box=$('.js-players'), tpl=$('#playerTpl'), addBtn=$('.js-add');
+function renumber(){
+  const ps=$$('.player',box);
+  ps.forEach((p,i)=>{p.querySelector('.p-num').textContent='שחקן '+(i+1);p.querySelector('.p-remove').hidden=ps.length===1});
+  addBtn.hidden=ps.length>=PLAYERS[amount];
+  addBtn.querySelector('span').textContent=`הוספת שחקן (${ps.length} מתוך ${PLAYERS[amount]})`;
+}
+function addPlayer(){
+  if($$('.player',box).length>=PLAYERS[amount])return;
+  const p=tpl.content.firstElementChild.cloneNode(true);
+  p.querySelector('.p-remove').addEventListener('click',()=>{p.remove();renumber()});
+  p.querySelectorAll('.slot input').forEach(inp=>inp.addEventListener('change',()=>{
+    const slot=inp.closest('.slot'); slot.querySelector('img')?.remove();
+    const f=inp.files[0]; if(!f){slot.classList.remove('has');return}
+    const img=new Image(); img.alt=''; img.src=URL.createObjectURL(f); slot.appendChild(img); slot.classList.add('has');
+  }));
+  box.appendChild(p); renumber(); return p;
+}
+function trimPlayers(){ while($$('.player',box).length>PLAYERS[amount]) box.lastElementChild.remove(); if(box.children.length)renumber(); }
+addBtn.addEventListener('click',()=>{const p=addPlayer();p?.querySelector('.p-name').focus()});
+
+const form=$('#joinForm'), err=$('#err');
+let afterPay=false; // true when back from Grow without photos sent before paying
+const modeInputs=$$('input[name=mode]',form);
+const noChar=()=>!afterPay && form.querySelector('input[name=mode]:checked').value==='nochar';
+function applyMode(){
+  const nc=noChar();
+  form.classList.toggle('is-nochar',nc);
+  $('.js-step-photos').hidden=nc;
+  $('.js-submit').innerHTML=afterPay?'שליחת התמונות':(nc?'לתשלום ':'שליחת התמונות ומעבר לתשלום ')+'<span class="js-amt">'+nis(amount)+'</span>';
+}
+modeInputs.forEach(r=>r.addEventListener('change',applyMode));
+$('.js-nochar-link').addEventListener('click',()=>{form.querySelector('input[value=nochar]').checked=true;applyMode();});
+form.addEventListener('submit',async e=>{
+  e.preventDefault(); err.textContent='';
+  const name=form.donor_name.value.replace(/["\\<>]/g,'').trim(), phone=form.donor_phone.value.replace(/\D/g,'');
+  if(name.split(/\s+/).length<2){err.textContent='צריך שם מלא, שם ושם משפחה';form.donor_name.focus();return}
+  if(phone.length<9){err.textContent='מספר הטלפון לא תקין';form.donor_phone.focus();return}
+  if(noChar()){
+    if(!PAY_LINKS[amount]){err.textContent='קישור התשלום לסכום הזה עוד לא מחובר.';return}
+    try{localStorage.setItem('ks_name',name);localStorage.setItem('ks_phone',phone);localStorage.setItem('ks_nochar','1');localStorage.removeItem('ks_uploaded');localStorage.setItem('ks_pending',String(amount))}catch(_){}
+    const b=$('.js-submit'); b.disabled=true; b.textContent='עוברים לתשלום…';
+    location.href=PAY_LINKS[amount]; return;
+  }
+  const ps=$$('.player',box);
+  for(const [i,p] of ps.entries()){
+    const pn=p.querySelector('.p-name'), files=[...p.querySelectorAll('.slot input')];
+    if(!pn.value.trim()){err.textContent=`חסר שם לשחקן ${i+1}`;pn.focus();return}
+    const missing=files.filter(f=>!f.files.length).length;
+    if(missing){err.textContent=`לשחקן ${i+1} חסרות ${missing} תמונות. צריך את כל ה־4 לפני התשלום`;p.scrollIntoView({block:'center'});return}
+  }
+  if(!afterPay && !PAY_LINKS[amount]){err.textContent='קישור התשלום לסכום הזה עוד לא מחובר.';return}
+  const btn=$('.js-submit'), label=btn.innerHTML; btn.disabled=true;
+  try{
+    if(!FORM_WEBHOOK) throw new Error('nohook');
+    for(const [i,p] of ps.entries()){
+      btn.textContent=`מעלה את שחקן ${i+1} מתוך ${ps.length}…`;
+      const body={donor_name:name,donor_phone:phone,amount:String(amount),player_no:i+1,player_name:p.querySelector('.p-name').value.trim()};
+      for(const f of p.querySelectorAll('.slot input')) body['photo_'+f.dataset.k]=await shrink(f.files[0]);
+      const r=await fetch(FORM_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(!r.ok) throw new Error('bad');
+    }
+    try{localStorage.setItem('ks_name',name);localStorage.setItem('ks_phone',phone);localStorage.setItem('ks_uploaded','1');localStorage.removeItem('ks_nochar');localStorage.setItem('ks_pending',String(amount))}catch(_){}
+    if(afterPay){
+      form.hidden=true; $('.js-thanks').hidden=false; $('.js-thanks').scrollIntoView({block:'center'}); return;
+    }
+    btn.textContent='התמונות נשלחו. עוברים לתשלום…';
+    location.href=PAY_LINKS[amount];
+    return;
+  }catch(x){ err.textContent=x.message==='nohook'?'שליחת התמונות עוד לא מחוברת.':'משהו נתקע בשליחה. נסו שוב.'; }
+  btn.disabled=false; btn.innerHTML=label;
+});
+
+/* photo → JPEG base64, longest side 1600px (keeps each player's request well under Make's 5 MB) */
+async function shrink(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+    const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+    const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    return c.toDataURL('image/jpeg',0.85).split(',')[1];
+  }finally{URL.revokeObjectURL(url)}
+}
+
+/* ---------- return from Grow: ?paid=50|100|200 ---------- */
+(async function onReturn(){
+  const q=new URLSearchParams(location.search), paid=+q.get('paid');
+  setTier(PLAYERS[paid]?paid:100); addPlayer();
+  if(!PLAYERS[paid]){ loadGoal(); return; }
+  let donor='',uploaded=false,nochar=false;try{donor=localStorage.getItem('ks_name')||'';uploaded=localStorage.getItem('ks_uploaded')==='1';nochar=localStorage.getItem('ks_nochar')==='1'}catch(_){}
+  if(GAME_URL){ $('.js-game').href=GAME_URL; $('.js-game-wrap').hidden=false; $('.js-game-soon').hidden=true; }
+  if(uploaded){ form.hidden=true; $('.js-thanks').hidden=false; }
+  else{
+    // paid without sending photos first (e.g. opened the Grow link directly): ask for them now, no second payment
+    afterPay=true; $('.js-thanks').hidden=false; applyMode(); $('.mode').hidden=true;
+    $('.js-thanks-msg').textContent=nochar?'תודה שאתם בפנים! רוצים בכל זאת דמות משלכם במשחק? אפשר להעלות כאן תמונות, זה לא חובה.':'עכשיו מעלים את התמונות של השחקנים שלכם.';
+    $('.js-submit').textContent='שליחת התמונות'; $('.flow-steps').hidden=true; $('.sel-change').hidden=true;
+    if(donor) form.donor_name.value=donor;
+  }
+  const ref=q.get('tx')||q.get('transactionId')||'';
+  const key='ks_counted_'+(ref||paid+'_'+donor);
+  let counted=false;try{counted=localStorage.getItem(key)==='1'}catch(_){}
+  if(DONATIONS_URL && donor && !counted){
+    try{const r=await fetch(DONATIONS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:donor,phone:(()=>{try{return localStorage.getItem('ks_phone')||''}catch(_){return ''}})(),amount:paid,ref})});
+      if(r.ok){localStorage.setItem(key,'1');localStorage.removeItem('ks_pending')}}catch(_){}
+  }
+  loadGoal(); setTimeout(loadGoal,5000); setTimeout(loadGoal,15000); // Grow's server update may land a few seconds after the redirect
+  history.replaceState(null,'',location.pathname+'#upload');
+  setTimeout(()=>$('#upload').scrollIntoView({behavior:reduce?'auto':'smooth'}),300);
+})();
+
+/* ---------- VSL video ---------- */
+(function(){const v=$('#vslVideo'),b=$('.vsl-play');if(!v||!b)return;
+  b.addEventListener('click',()=>{b.hidden=true;v.controls=true;v.play().catch(()=>{});});
+})();
+
+/* ---------- drop-down promo banner ---------- */
+(function(){const b=$('#promo');if(!b)return;
+  let closed=false;try{closed=sessionStorage.getItem('ks_promo_closed')==='1'}catch(_){}
+  if(closed){b.classList.add('gone');return}
+  const setH=()=>document.body.style.setProperty('--promo-h',b.offsetHeight+'px'); setH(); addEventListener('resize',setH);
+  setTimeout(()=>{b.classList.add('show');document.body.classList.add('has-promo')},reduce?0:900);
+  b.querySelector('.promo-x').addEventListener('click',()=>{b.classList.remove('show');document.body.classList.remove('has-promo');setTimeout(()=>b.classList.add('gone'),450);try{sessionStorage.setItem('ks_promo_closed','1')}catch(_){}});
+})();
+
+/* ---------- vision dots ---------- */
+(function(){const g=$('.vision .dots');if(!g)return;let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const cols=['#2E9B4F','#8FB0E3','#EE8A2A','#FBFAF5'];let h='';
+for(let i=0;i<70;i++){const a=r()*Math.PI*2,d=44+Math.sqrt(r())*136,x=200+Math.cos(a)*d,y=200+Math.sin(a)*d;
+h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2+r()*2.5).toFixed(1)}" fill="${cols[i%4]}" style="animation-delay:${(r()*3).toFixed(2)}s"/>`}
+g.innerHTML=h})();
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* ---------- mobile sticky CTA ---------- */
+const mcta=$('#mcta'), hero=$('.hero'), join=$('#join');
+let heroOut=false, joinIn=false;
+const upd=()=>mcta.classList.toggle('show',heroOut&&!joinIn);
+new IntersectionObserver(([e])=>{heroOut=!e.isIntersecting;upd()}).observe(hero);
+new IntersectionObserver(([e])=>{joinIn=e.isIntersecting;upd()}).observe(join);
+
+/* gallery: hide missing images, drag compare, lightbox */
+(function(){
+  const sec=document.getElementById('gallery'); if(!sec) return;
+  const check=()=>{const any=sec.querySelector('[data-pair]:not([hidden]),[data-shot]:not([hidden])');sec.hidden=!any;const sh=sec.querySelector('[data-shots]');if(sh)sh.hidden=!sh.querySelector('[data-shot]:not([hidden])');};
+  sec.querySelectorAll('[data-pair]').forEach(f=>{
+    f.querySelectorAll('img').forEach(im=>{const bad=()=>{f.hidden=true;check()};im.addEventListener('error',bad);if(im.complete&&!im.naturalWidth&&im.src)bad();});
+    const box=f.querySelector('.cmp-box'),r=f.querySelector('input');
+    const set=v=>box.style.setProperty('--cut',v+'%');
+    r.addEventListener('input',()=>set(r.value));
+  });
+  const w=sec.querySelector('.cmp.wide');
+  if(w&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const box=w.querySelector('.cmp-box'),r=w.querySelector('input');let done=false;
+    new IntersectionObserver((es,o)=>{if(done||!es[0].isIntersecting)return;done=true;o.disconnect();
+      const keys=[[0,50],[700,22],[1500,78],[2200,50]];let t0;
+      const step=now=>{if(t0==null)t0=now;const t=now-t0;let i=keys.findIndex(k=>k[0]>t);if(i<0){box.style.setProperty('--cut','50%');r.value=50;return}
+        const [a,va]=keys[i-1],[b,vb]=keys[i],k=(t-a)/(b-a),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,v=va+(vb-va)*e;
+        box.style.setProperty('--cut',v+'%');r.value=v;requestAnimationFrame(step)};
+      setTimeout(()=>requestAnimationFrame(step),400);
+    },{threshold:.6}).observe(w);
+  }
+  const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+  sec.querySelectorAll('[data-shot]').forEach(b=>{
+    const im=b.querySelector('img');const bad=()=>{b.hidden=true;check()};im.addEventListener('error',bad);if(im.complete&&!im.naturalWidth)bad();
+    b.addEventListener('click',()=>{lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('open');lb.querySelector('.lb-x').focus()});
+  });
+  const close=()=>lb.classList.remove('open');
+  lb.addEventListener('click',e=>{if(e.target!==lbi)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  check();
+})();
+</script>
+</body>
+</html>

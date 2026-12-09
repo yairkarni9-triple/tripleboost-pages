@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motomea · אסטרטגיית שיווק וצמיחה</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #605FFB;
+    --purple-light: rgba(96,95,251,0.10);
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-light: #f7f7fd;
+    --gray-mid: #e2e2f0;
+    --gray-text: #6b6b7b;
+    --red: #ff4444;
+    --green: #22c55e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Heebo', sans-serif; background: var(--white); color: var(--black); direction: rtl; overflow-x: hidden; }
+
+  .progress-bar { position: fixed; top: 0; right: 0; height: 4px; background: var(--purple); z-index: 1000; width: 0%; transition: width 0.15s linear; }
+  .nav-dots { position: fixed; left: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 999; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gray-mid); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+  .nav-dot.active { background: var(--purple); transform: scale(1.5); }
+
+  /* HERO */
+  .hero { background: var(--black); min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 60px 24px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 65% 55% at 50% 45%, rgba(96,95,251,0.22) 0%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-block; background: var(--purple); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; padding: 7px 20px; border-radius: 2px; margin-bottom: 30px; position: relative; z-index: 1; }
+  .hero h1 { color: #fff; font-size: clamp(34px, 5.5vw, 68px); font-weight: 900; line-height: 1.1; max-width: 860px; position: relative; z-index: 1; margin-bottom: 18px; }
+  .hero h1 span { color: var(--purple); }
+  .hero-sub { color: rgba(255,255,255,0.5); font-size: clamp(15px, 1.8vw, 18px); max-width: 600px; line-height: 1.7; position: relative; z-index: 1; margin-bottom: 44px; }
+  .hero-chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; position: relative; z-index: 1; }
+  .hero-chip { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.6); font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 20px; }
+  .scroll-hint { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.3); font-size: 11px; letter-spacing: 2px; animation: bounce 2.2s infinite; }
+  .scroll-hint svg { width: 22px; height: 22px; }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(9px); } }
+
+  /* SECTIONS */
+  .sec { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 80px 24px; }
+  .sec.white { background: var(--white); }
+  .sec.gray  { background: var(--gray-light); }
+  .sec.dark  { background: var(--black); }
+
+  .inner { max-width: 860px; width: 100%; display: grid; grid-template-columns: 90px 1fr; gap: 48px; align-items: start; }
+  .inner > div:last-child { min-width: 0; }
+  .left-col { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 8px; }
+  .big-num { font-size: clamp(80px, 11vw, 130px); font-weight: 900; color: var(--purple); line-height: 1; opacity: 0.13; user-select: none; }
+  .badge { background: var(--purple); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 5px 12px; border-radius: 20px; white-space: nowrap; text-align: center; }
+
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: 3px; color: var(--purple); margin-bottom: 8px; }
+  .title { font-size: clamp(26px, 4vw, 44px); font-weight: 900; line-height: 1.15; margin-bottom: 10px; }
+  .title span { color: var(--purple); }
+  .title.dark-txt { color: #fff; }
+  .micro { font-size: 14px; color: var(--gray-text); line-height: 1.65; margin-bottom: 26px; max-width: 560px; }
+  .micro.light { color: rgba(255,255,255,0.5); }
+  .sub-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--gray-text); margin: 24px 0 12px; }
+  .sub-label.light { color: rgba(255,255,255,0.4); }
+
+  /* CARDS */
+  .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+  .cards-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .card { border-radius: 14px; padding: 18px 20px; }
+  .card.purple { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.25); }
+  .card.light  { background: var(--gray-light); border: 1.5px solid var(--gray-mid); }
+  .sec.gray .card.light { background: var(--white); }
+  .card.dark   { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+  .card-icon { font-size: 22px; margin-bottom: 8px; }
+  .card-title { font-size: 14px; font-weight: 800; color: var(--black); margin-bottom: 5px; }
+  .card-title.light { color: #fff; }
+  .card-desc  { font-size: 13px; color: var(--gray-text); line-height: 1.55; }
+  .card-desc.light { color: rgba(255,255,255,0.45); }
+
+  /* STATS */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .stat { background: var(--white); border: 1.5px solid var(--gray-mid); border-radius: 14px; padding: 16px 14px; text-align: center; }
+  .stat-num { font-size: 26px; font-weight: 900; color: var(--purple); line-height: 1.1; }
+  .stat-label { font-size: 12px; color: var(--gray-text); margin-top: 6px; line-height: 1.4; }
+
+  /* COMPARE */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px; }
+  .compare-col { border-radius: 14px; padding: 22px 20px; }
+  .compare-col.bad { background: #fff0f0; border: 1.5px solid #f5c6c6; }
+  .compare-col.good { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.3); }
+  .compare-col .col-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; margin-bottom: 12px; }
+  .compare-col.bad .col-label  { color: #cc3333; }
+  .compare-col.good .col-label { color: var(--purple); }
+  .compare-col .col-main { font-size: 15px; font-weight: 800; line-height: 1.5; margin-bottom: 10px; }
+  .compare-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .compare-col ul li { font-size: 13px; color: var(--gray-text); display: flex; align-items: flex-start; gap: 7px; line-height: 1.45; }
+  .compare-col ul li::before { content: '+'; color: var(--purple); font-weight: 900; flex-shrink: 0; }
+  .compare-col.bad ul li::before { content: '—'; color: #cc3333; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tab-btn { padding: 8px 16px; border-radius: 20px; border: 1.5px solid var(--gray-mid); background: var(--white); font-family: 'Heebo', sans-serif; font-size: 13px; font-weight: 700; color: var(--gray-text); cursor: pointer; transition: all 0.2s; }
+  .tab-btn.active { background: var(--purple); border-color: var(--purple); color: #fff; }
+  .tab-content { display: none; animation: fadeUp 0.35s ease; }
+  .tab-content.show { display: block; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+  .audience-card { border-radius: 16px; padding: 24px; }
+  .audience-card.c1 { background: linear-gradient(135deg,#fff8f0,#fff0e0); border: 1.5px solid #fdddb0; }
+  .audience-card.c2 { background: linear-gradient(135deg,#f0f4ff,#eaefff); border: 1.5px solid rgba(96,95,251,0.25); }
+  .audience-card.c3 { background: linear-gradient(135deg,#f0fff4,#e2f8eb); border: 1.5px solid #a3e4b8; }
+  .audience-card.c4 { background: linear-gradient(135deg,#fff0f6,#ffe4ef); border: 1.5px solid #f4b8d4; }
+  .audience-card.c5 { background: linear-gradient(135deg,#f4f4f6,#ebebef); border: 1.5px solid #d4d4dc; }
+  .aud-level { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; margin-bottom: 8px; }
+  .audience-card.c1 .aud-level { color: #c47d00; }
+  .audience-card.c2 .aud-level { color: var(--purple); }
+  .audience-card.c3 .aud-level { color: #15803d; }
+  .audience-card.c4 .aud-level { color: #9d174d; }
+  .audience-card.c5 .aud-level { color: #3f3f4a; }
+  .aud-title { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+  .aud-pain  { font-size: 13px; color: var(--gray-text); line-height: 1.6; margin-bottom: 14px; }
+  .aud-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .aud-mini { background: rgba(255,255,255,0.65); border-radius: 10px; padding: 10px 12px; }
+  .aud-mini b { display: block; font-size: 11px; letter-spacing: 1.5px; color: var(--gray-text); margin-bottom: 4px; }
+  .aud-mini span { font-size: 13px; line-height: 1.5; }
+  .aud-msg-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--gray-text); margin-bottom: 8px; }
+  .aud-msg { background: rgba(255,255,255,0.85); border-radius: 10px; padding: 14px 16px; font-size: 14px; font-weight: 700; line-height: 1.6; }
+
+  /* FUNNEL */
+  .funnel { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; }
+  .funnel-step { border-radius: 10px; padding: 14px 20px; display: flex; align-items: center; gap: 14px; }
+  .funnel-step.s1 { background: #f0f0ff; border: 1px solid rgba(96,95,251,0.2); }
+  .funnel-step.s2 { background: #f0f4ff; border: 1px solid rgba(96,95,251,0.15); margin: 0 10px; }
+  .funnel-step.s3 { background: #f0f7ff; border: 1px solid rgba(96,95,251,0.12); margin: 0 20px; }
+  .funnel-step.s4 { background: #eef6ff; border: 1px solid rgba(96,95,251,0.10); margin: 0 30px; }
+  .funnel-step.s5 { background: linear-gradient(135deg,#605FFB,#4b4ae8); margin: 0 40px; }
+  .funnel-icon { font-size: 20px; flex-shrink: 0; }
+  .funnel-text { font-size: 14px; font-weight: 700; }
+  .funnel-sub  { font-size: 12px; color: var(--gray-text); }
+  .funnel-step.s5 .funnel-text { color: #fff; }
+  .funnel-step.s5 .funnel-sub  { color: rgba(255,255,255,0.7); }
+
+  /* CHECK LIST */
+  .check-list { display: flex; flex-direction: column; gap: 8px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.55; }
+  .check::before { content: '✓'; flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px; background: var(--purple); color: #fff; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .check.light { color: rgba(255,255,255,0.75); }
+
+  /* POST MOCKUPS */
+  .posts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .post { border-radius: 14px; overflow: hidden; border: 1.5px solid var(--gray-mid); background: var(--white); }
+  .post-img { height: 84px; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .post-img.p1 { background: linear-gradient(135deg,#1a1a2e,#2b2b5e); }
+  .post-img.p2 { background: linear-gradient(135deg,#605FFB,#8b8aff); }
+  .post-img.p3 { background: linear-gradient(135deg,#0f3d2e,#1a5c42); }
+  .post-img.p4 { background: linear-gradient(135deg,#3a1020,#7a1f3d); }
+  .post-body { padding: 10px 12px 12px; }
+  .post-type { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; color: var(--purple); margin-bottom: 4px; }
+  .post-text { font-size: 12px; font-weight: 700; line-height: 1.45; }
+
+  /* AD MOCKUPS */
+  .ad-mockup-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 8px; }
+  .ad-frame { border-radius: 16px; overflow: hidden; border: 1.5px solid var(--gray-mid); background: var(--white); }
+  .ad-topbar { background: #f5f5f5; padding: 10px 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--gray-mid); }
+  .net-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; color: #fff; flex-shrink: 0; }
+  .net-icon.li { background: #0a66c2; }
+  .net-icon.g { background: #fff; color: #4285f4; border: 1px solid var(--gray-mid); border-radius: 50%; }
+  .ad-page-name { font-size: 12px; font-weight: 700; }
+  .ad-sponsored { font-size: 10px; color: var(--gray-text); }
+  .ad-img-area { height: 130px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .ad-img-area.a1 { background: linear-gradient(135deg,#1a1a2e,#16213e); }
+  .ad-label-badge { position: absolute; top: 10px; right: 10px; background: var(--purple); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; }
+  .ad-text-area { padding: 12px 14px; }
+  .ad-headline { font-size: 14px; font-weight: 800; margin-bottom: 4px; line-height: 1.4; }
+  .ad-body { font-size: 12px; color: var(--gray-text); line-height: 1.5; margin-bottom: 10px; }
+  .ad-cta { display: inline-block; background: var(--purple); color: #fff; font-size: 12px; font-weight: 700; padding: 7px 16px; border-radius: 6px; }
+  .serp { padding: 16px 16px 18px; }
+  .serp-url { font-size: 12px; color: #202124; margin-bottom: 2px; }
+  .serp-url b { font-weight: 800; }
+  .serp-title { font-size: 16px; color: #1a0dab; font-weight: 500; line-height: 1.35; margin-bottom: 6px; }
+  .serp-desc { font-size: 12.5px; color: #4d5156; line-height: 1.55; }
+  .serp-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 12.5px; color: #1a0dab; }
+
+  /* BUDGET */
+  .budget { display: flex; flex-direction: column; gap: 10px; }
+  .budget-row { display: grid; grid-template-columns: 120px 1fr 74px; align-items: center; gap: 12px; font-size: 13px; }
+  .budget-name { font-weight: 800; }
+  .budget-bar { height: 12px; background: var(--gray-mid); border-radius: 10px; overflow: hidden; }
+  .budget-bar i { display: block; height: 100%; background: var(--purple); border-radius: 10px; }
+  .budget-val { font-weight: 800; color: var(--purple); text-align: left; }
+
+  /* PILL */
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--purple-light); border: 1px solid rgba(96,95,251,0.2); color: var(--purple); font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; margin-top: 14px; line-height: 1.5; }
+
+  /* TOOLS LIST */
+  .tools-list { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+  .tool-row { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px 20px; display: flex; align-items: flex-start; gap: 14px; }
+  .tool-num { width: 34px; height: 34px; background: var(--purple); color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; flex-shrink: 0; }
+  .tool-title { font-size: 14px; font-weight: 800; color: #fff; }
+  .tool-sub   { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 2px; line-height: 1.55; }
+
+  /* TIMELINE */
+  .timeline { display: flex; flex-direction: column; gap: 0; border-right: 2px solid var(--gray-mid); margin-right: 8px; }
+  .tl-item { position: relative; padding: 0 26px 22px 0; }
+  .tl-item::before { content: ''; position: absolute; right: -8px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 3px solid var(--purple); }
+  .tl-when { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--purple); margin-bottom: 4px; }
+  .tl-what { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .tl-desc { font-size: 13px; color: var(--gray-text); line-height: 1.55; }
+
+  /* ACTION */
+  .action-sec { min-height: 100vh; background: var(--black); display: flex; align-items: center; justify-content: center; padding: 80px 24px; position: relative; overflow: hidden; }
+  .action-sec::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(96,95,251,0.15) 0%, transparent 70%); pointer-events: none; }
+  .action-inner { max-width: 720px; width: 100%; position: relative; z-index: 1; }
+
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 760px) {
+    .inner { grid-template-columns: 1fr; gap: 16px; }
+    .left-col { flex-direction: row; }
+    .big-num { font-size: 52px; }
+    .compare, .cards-grid, .cards-grid.three, .ad-mockup-wrap, .aud-row { grid-template-columns: 1fr; }
+    .stats, .posts-grid { grid-template-columns: 1fr 1fr; }
+    .budget-row { grid-template-columns: 90px 1fr 64px; }
+    .funnel-step.s2, .funnel-step.s3, .funnel-step.s4, .funnel-step.s5 { margin: 0; }
+    .nav-dots { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="nav-dots" id="navDots"></nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section data-index="0" class="hero">
+  <div class="hero-badge">MOTOMEA × TRIPLEBOOST</div>
+  <h1>אסטרטגיית שיווק וצמיחה<br><span>Motomea</span></h1>
+  <p class="hero-sub">איך Motomea מגיעה למפעלים ולקווי ייצור בכל העולם: 5 קהלים במפעלים, אתר שממיר ומערכת לידים, פנייה יזומה יחד עם הנציגים, נוכחות דיגיטלית בשפה מיתוגית אחת, ויחסי ציבור בעיתונות המקצועית.</p>
+  <div class="hero-chips">
+    <div class="hero-chip">5 קהלים</div>
+    <div class="hero-chip">שיפוץ אתר</div>
+    <div class="hero-chip">מערכת CRM</div>
+    <div class="hero-chip">Outreach</div>
+    <div class="hero-chip">עבודה עם הנציגים</div>
+    <div class="hero-chip">לינקדאין, גוגל, פייסבוק ואינסטגרם</div>
+    <div class="hero-chip">יחסי ציבור</div>
+  </div>
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10l5 5 5-5"/></svg>
+    SCROLL
+  </div>
+</section>
+
+<!-- ═══════════════ 1 — קהלים ═══════════════ -->
+<section data-index="1" class="sec white">
+  <div class="inner">
+    <div class="left-col">
+      <div class="big-num">1</div>
+      <div class="badge">קהלים</div>
+    </div>
+    <div class="fade-in">
+      <div class="tag">קהלי יעד</div>
+      <div class="title">5 קהלים<br><span>במפעלים ובקווי ייצור</span></div>
+      <div class="micro">הלקוחות של Motomea מבינים מאוד במנועים, ופחות בבדיקות. לכל קהל יש שאלה אחרת, ולכל אחד מראים את הבדיקה ואת המערכת שעונות עליה: הפטנט שבודק מנוע בתוך שניות, או מערכות העומס לבדיקות ארוכות.</div>
+
+      <div class="tabs" id="audienceTabs">
+        <button class="tab-btn active" data-tab="makers">🏭 יצרני מנועים</button>
+        <button class="tab-btn" data-tab="buyers">📦 קוני מנועים</button>
+        <button class="tab-btn" data-tab="dev">🤖 מפתחי מנועים</button>
+        <button class="tab-btn" data-tab="labs">🔬 מעבדות</button>
+        <button class="tab-btn" data-tab="base">🤝 לקוחות קיימים</button>
+      </div>
+
+      <div id="tab-makers" class="tab-content show">
+        <div class="audience-card c1">
+          <div class="aud-level">ייצור · עדיפות גבוהה</div>
+          <div class="aud-title">מנהלי מפעל, ייצור ואיכות אצל יצרני מנועים</div>
+          <div class="aud-pain">מוציאים אלפי מנועים בשבוע, בעיקר באסיה ובמדינות שבהן יש ל Motomea נציגים. צריכים לדעת שכל מנוע תקין, בלי להאט את הקו.</div>
+          <div class="aud-row">
+            <div class="aud-mini"><b>מה מוכרים</b><span>IDS לבדיקה בסוף קו הייצור, בתוך שניות</span></div>
+            <div class="aud-mini"><b>הצעה</b><span>אבחון ללא עלות ובדיקה של מנוע לדוגמה</span></div>
+          </div>
+          <div class="aud-msg-label">זווית המסר:</div>
+          <div class="aud-msg">🏭 "כל מנוע שיוצא מהקו נבדק בתוך שניות, והקו ממשיך לרוץ. בלי מנוע עומס ובלי חדר בדיקות."</div>
+        </div>
+      </div>
+      <div id="tab-buyers" class="tab-content">
+        <div class="audience-card c2">
+          <div class="aud-level">בקרת איכות · עדיפות גבוהה</div>
+          <div class="aud-title">מפעלים שקונים מנועים מספקים</div>
+          <div class="aud-pain">משאבות, מאווררים, מוצרי חשמל ומכשור רפואי. מזמינים אלפי מנועים, בדרך כלל מהמזרח הרחוק, ולא יודעים אם קיבלו את מה שהזמינו עד שמשהו נתקע בקו.</div>
+          <div class="aud-row">
+            <div class="aud-mini"><b>מה מוכרים</b><span>IDS לבדיקת קבלה של כל משלוח</span></div>
+            <div class="aud-mini"><b>הצעה</b><span>בדיקה של מנועים מהמשלוח הבא, ודוח תוצאות</span></div>
+          </div>
+          <div class="aud-msg-label">זווית המסר:</div>
+          <div class="aud-msg">📦 "קיבלתם עשרת אלפים מנועים מספק. אתם יודעים שכולם במפרט? בודקים כל משלוח לפני שהוא נכנס לקו."</div>
+        </div>
+      </div>
+      <div id="tab-dev" class="tab-content">
+        <div class="audience-card c3">
+          <div class="aud-level">פיתוח · רובוטיקה, רחפנים ורכב חשמלי</div>
+          <div class="aud-title">מנהלי הנדסה ומהנדסי פיתוח</div>
+          <div class="aud-pain">חברות שבונות מנוע לפי הצורך שלהן, כמו רובוט רפואי או רחפן. רוצות לדעת מה המנוע באמת עושה לפני שהוא נכנס למוצר, ולא לגלות את זה בשטח.</div>
+          <div class="aud-row">
+            <div class="aud-mini"><b>מה מוכרים</b><span>IDS לפיתוח מהיר, ומערכות עומס לבדיקות ארוכות</span></div>
+            <div class="aud-mini"><b>הצעה</b><span>הדגמה חיה מרחוק מהמעבדה בנתניה</span></div>
+          </div>
+          <div class="aud-msg-label">זווית המסר:</div>
+          <div class="aud-msg">🤖 "יודעים בדיוק מה המנוע עושה, עוד לפני שהוא נכנס לרובוט. מפה מלאה של המנוע בתוך שניות."</div>
+        </div>
+      </div>
+      <div id="tab-labs" class="tab-content">
+        <div class="audience-card c4">
+          <div class="aud-level">מעבדות · מכוני תקנים ואוניברסיטאות</div>
+          <div class="aud-title">מנהלי מעבדות ורכש טכני</div>
+          <div class="aud-pain">צריכים בדיקות ארוכות של חום, עמידות ונצילות שעומדות בתקנים בינלאומיים. ההחלטה עוברת דרך מהנדס ומנהל רכש, וזה תהליך ארוך.</div>
+          <div class="aud-row">
+            <div class="aud-mini"><b>מה מוכרים</b><span>דינמומטרים ומערכות עומס שנבנות לפי התקן</span></div>
+            <div class="aud-mini"><b>הוכחה</b><span>מכון התקנים והתעשייה האווירית כבר עובדים עם Motomea</span></div>
+          </div>
+          <div class="aud-msg-label">זווית המסר:</div>
+          <div class="aud-msg">🔬 "מערכת בדיקה שנבנית לפי התקן ולפי המנוע שלכם, מצוות שעושה את זה מאז 1998."</div>
+        </div>
+      </div>
+      <div id="tab-base" class="tab-content">
+        <div class="audience-card c5">
+          <div class="aud-level">הלקוחות הקיימים · הכי קרובים להזמנה</div>
+          <div class="aud-title">מאות מערכות שכבר עובדות בעשרות מדינות</div>
+          <div class="aud-pain">מכירים את Motomea וסומכים עליה. חלק מהמערכות ותיקות, וחלק מהלקוחות לא יודעים מה אפשר להוסיף להן היום.</div>
+          <div class="aud-row">
+            <div class="aud-mini"><b>מה מוכרים</b><span>חבילות תוכנה, שעות שירות ושדרוגים</span></div>
+            <div class="aud-mini"><b>הצעה</b><span>בדיקת מצב למערכת, ובקשה להמלצה</span></div>
+          </div>
+          <div class="aud-msg-label">זווית המסר:</div>
+          <div class="aud-msg">🤝 "המערכת שלכם יכולה לעשות יותר. שדרוגים, חבילות תוכנה ושירות שמחזיקים אותה בשיא."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 2 — אתר ═══════════════ -->
+<section data-index="2" class="sec gray">
+  <div class="inner">
+    <div class="left-col">
+      <div class="big-num">2</div>
+      <div class="badge">שיפוץ אתר</div>
+    </div>
+    <div class="fade-in">
+      <div class="tag">שיפוץ האתר</div>
+      <div class="title">אתר ברור ואסתטי<br><span>עם המידע הרלוונטי בכל דף</span></div>
+      <div class="micro">האתר הוא הדבר הראשון שמהנדס או מנהל מפעל רואה אחרי שהוא שומע על Motomea. אנחנו מסדרים אותו לפי הקהלים, ומוסיפים את הכלים שהופכים ביקור לפנייה.</div>
+
+      <div class="compare-col good">
+        <div class="col-label">אחרי השיפוץ</div>
+        <div class="col-main">אתר ברור, מקצועי ומודרני</div>
+        <ul>
+          <li>מסר אחד בדף הבית, עם סרטון של בדיקה אמיתית</li>
+          <li>מחולק לפי 5 הקהלים, וכל דף מוביל לפנייה</li>
+          <li>הפטנט ושאר המערכות מוצגים בצורה פשוטה וברורה</li>
+          <li>מהיר, תקין ונוח גם במובייל</li>
+        </ul>
+      </div>
+
+      <div class="sub-label">שיפוץ קוסמטי</div>
+      <div class="check-list">
+        <div class="check">עיצוב נקי ומודרני בשפה המיתוגית של Motomea: צבעים, פונטים ותמונות</div>
+        <div class="check">תיקון הטעויות בטקסטים ובשמות המוצרים, ועדכון דף האירועים והתערוכות</div>
+        <div class="check">חוויית גלישה חלקה: ניווט ברור וכפתורי פנייה בכל דף</div>
+        <div class="check">תקינות מלאה: קישורים, טפסים, מהירות טעינה ותצוגה במובייל</div>
+        <div class="check">מבנה שגוגל מבין, בכל השפות שהאתר כבר קיים בהן</div>
+      </div>
+      <div class="sub-label">איך זה נראה בפועל</div>
+      <div class="tools-list practical">
+        <div class="tool-row"><div class="tool-num">1</div><div><div class="tool-title">דוח ואפיון</div><div class="tool-sub">עוברים על כל דף באתר ושולחים לכם דוח מסודר: מה משנים, מה מוסיפים ומה מורידים, דף אחרי דף.</div></div></div>
+        <div class="tool-row"><div class="tool-num">2</div><div><div class="tool-title">עיצוב לאישור</div><div class="tool-sub">מעצבים את דף הבית ואת דפי הקהלים בשפה של Motomea, ומציגים לכם לפני שבונים.</div></div></div>
+        <div class="tool-row"><div class="tool-num">3</div><div><div class="tool-title">בנייה ועלייה לאוויר</div><div class="tool-sub">מטמיעים את השינויים על האתר הקיים, שומרים על הדירוגים בגוגל ועל כל השפות, ומחברים את הטפסים ל CRM.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 3 — מערכת לידים ═══════════════ -->
+<section data-index="3" class="sec white">
+  <div class="inner">
+    <div class="left-col">
+      <div class="big-num">3</div>
+      <div class="badge">תשתית</div>
+    </div>
+    <div class="fade-in">
+      <div class="tag">מערכת לידים</div>
+      <div class="title">מפנייה<br><span>להצעת מחיר</span></div>
+      <div class="micro">עסקה כאן נמשכת חודשים ארוכים ועוברת דרך כמה אנשים. לכן אנחנו בונים מערכת CRM שכל פנייה עוברת בה את אותו מסלול, ומגיעה לאיש המכירות או לנציג מסודרת ומוכנה להמשך.</div>
+
+      <div class="funnel">
+        <div class="funnel-step s1"><div class="funnel-icon">📣</div><div><div class="funnel-text">ערוץ שמביא את הפנייה</div><div class="funnel-sub">LinkedIn · Outreach · Meta · כתבה · נציג</div></div></div>
+        <div class="funnel-step s2"><div class="funnel-icon">🖥️</div><div><div class="funnel-text">דף באתר שמדבר לאותו קהל</div><div class="funnel-sub">מסר, מערכות ולקוחות שרלוונטיים אליו</div></div></div>
+        <div class="funnel-step s3"><div class="funnel-icon">🧭</div><div><div class="funnel-text">שאלון: איזו בדיקה המנוע צריך</div><div class="funnel-sub">סוג המנוע, הגודל, והשימוש: פיתוח, איכות או קו ייצור</div></div></div>
+        <div class="funnel-step s4"><div class="funnel-icon">📄</div><div><div class="funnel-text">כרטיס לקוח ב CRM</div><div class="funnel-sub">קהל, מדינה, מוצר והערוץ שממנו הגיע ← שיוך אוטומטי</div></div></div>
+        <div class="funnel-step s5"><div class="funnel-icon">⚡</div><div><div class="funnel-text">מענה מהיר והמשך מעקב</div><div class="funnel-sub">איש המכירות או הנציג במדינה, עם תזכורות לאורך כל העסקה</div></div></div>
+      </div>
+
+      <div class="sub-label">הערוצים שמביאים את הפניות</div>
+      <div class="micro" style="margin-bottom:16px;">ארבעה ערוצים עובדים במקביל, וכל פנייה שהם מביאים נכנסת לאותה מערכת. כך נראית העבודה בכל אחד מהם.</div>
+
+      <div class="channels">
+
+        <div class="channel">
+          <div class="ch-head"><div class="ch-num">1</div><div><div class="ch-title">Outreach <span>פנייה אישית למפעלים הנכונים</span></div><div class="ch-lead">אנחנו מאפיינים את הלקוח האידיאלי (ICP), מחלקים אותו לקבוצות, ושולחים לכל איש מפתח מייל אישי שמדבר על הבעיה שלו ומוביל למוצר או לשירות אחד של Motomea.</div></div></div>
+          <div class="ch-grid">
+            <div class="ch-box"><b>למה</b><span>עסקה של Motomea מתחילה בחמישים אלף דולר, ויש בעולם מספר מוגבל של מפעלים שמתאימים לה. לא צריך להגיע להמונים, צריך להגיע לאנשים שמקבלים את ההחלטה, ולדבר איתם בשפה שלהם. העסקה במקסיקו כבר הוכיחה שזה עובד.</span></div>
+            <div class="ch-box"><b>איך</b><span>מגדירים מי הלקוח האידיאלי, מחלקים את הרשימה לפי קהל, מדינה ותפקיד, ולכל קבוצה כותבים מסר והצעה משלה. הפנייה יוצאת בשם Motomea ובשפה של המדינה, ומי שעונה עובר ל CRM ולנציג המקומי.</span></div>
+          </div>
+          <div class="ch-steps-label">שלבי ביצוע</div>
+          <ol class="ch-steps">
+            <li><div><b>אפיון ICP</b>מגדירים איתכם אילו חברות מתאימות: תעשייה, גודל, מדינות, ומי במפעל מקבל את ההחלטה. מנהל ייצור, מנהל איכות או מנהל הנדסה.</div></li>
+            <li><div><b>חלוקה לקבוצות</b>מחלקים את הרשימה לפי הקהלים: יצרני מנועים, קוני מנועים, מפתחים ומעבדות, וכל קהל גם לפי מדינה ותפקיד. כך כל אחד מקבל מסר שמדבר על הבעיה שלו.</div></li>
+            <li><div><b>בניית הרשימה</b>מאתרים בכל קבוצה את המפעלים ואת האנשים הנכונים, ומאמתים כל כתובת מייל לפני השליחה.</div></li>
+            <li><div><b>כתיבת הפניות</b>לכל קבוצה סדרה קצרה של 3 עד 4 מיילים והודעה בלינקדאין, לאישורכם. כל פנייה מובילה להצעה אחת: בדיקה של מנוע לדוגמה, דוח בדיקה או הדגמה חיה.</div></li>
+            <li><div><b>שליחה, מעקב ושיפור</b>השליחה יוצאת בהדרגה מתיבת מייל ייעודית. כל תשובה נפתחת ככרטיס ב CRM, ואחרי כל סבב בודקים אילו קבוצות ומסרים הגיבו, ומגדילים אותם.</div></li>
+          </ol>
+        </div>
+
+        <div class="channel">
+          <div class="ch-head"><div class="ch-num">2</div><div><div class="ch-title">פרסום ממומן <span>לינקדאין, גוגל, פייסבוק ואינסטגרם</span></div><div class="ch-lead">אנחנו מקימים ומנהלים את הקמפיינים בכל הפלטפורמות, מכוונים אותם לאותם קהלים שאליהם אנחנו פונים במייל, ומחברים כל פנייה ל CRM. כך יודעים מה מביא שיחות, ולא רק קליקים.</div></div></div>
+          <div class="ch-grid">
+            <div class="ch-box"><b>למה</b><span>מחזור המכירה נמשך <span dir="ltr">6+</span> חודשים, וההחלטה עוברת דרך כמה אנשים במפעל. הפרסום שומר את Motomea מול כולם לאורך כל התקופה, ובגוגל הוא תופס את מי שכבר מחפש היום מערכת לבדיקת מנועים.</span></div>
+            <div class="ch-box"><b>איך</b><ul>
+              <li><strong>לינקדאין:</strong> מודעות לפי תפקיד, תעשייה ומדינה, וגם לרשימת החברות שקיבלו מאיתנו מייל, כדי שיראו את Motomea גם בפיד</li>
+              <li><strong>גוגל:</strong> מודעות על חיפושים של מי שכבר מחפש פתרון, בשפות של המדינות שלנו</li>
+              <li><strong>פייסבוק ואינסטגרם:</strong> מחזירים את מי שכבר ביקר באתר, עם סרטון קצר של בדיקה אמיתית</li>
+            </ul></div>
+          </div>
+          <div class="ch-steps-label">שלבי ביצוע</div>
+          <ol class="ch-steps">
+            <li><div><b>בניית קהלים</b>מתרגמים את אפיון הלקוח לקהלים בכל פלטפורמה: תפקידים, תעשיות ומדינות בלינקדאין, מילות חיפוש בגוגל, ומבקרי האתר בפייסבוק ובאינסטגרם.</div></li>
+            <li><div><b>מודעות ודפי נחיתה</b>לכל קהל מודעה עם הצעה אחת, שמובילה לדף באתר שמדבר אליו ולטופס פנייה.</div></li>
+            <li><div><b>תקציב בדיקה</b>מתחילים בתקציב קטן במדינה אחת או שתיים, ובודקים אילו קהלים ומסרים מביאים פניות.</div></li>
+            <li><div><b>מדידה ב CRM</b>כל פנייה נכנסת למערכת עם הקמפיין שהביא אותה. רואים כמה עלתה כל פנייה, וכמה מהפניות התקדמו להדגמה או להצעת מחיר.</div></li>
+            <li><div><b>הגדלה</b>מעבירים תקציב למה שמביא שיחות, ומרחיבים למדינות ולקהלים נוספים.</div></li>
+          </ol>
+        </div>
+
+        <div class="channel">
+          <div class="ch-head"><div class="ch-num">3</div><div><div class="ch-title">תוכן ברשתות <span>נוכחות שבונה אמון</span></div><div class="ch-lead">פוסט או שניים בשבוע בלינקדאין, בפייסבוק ובאינסטגרם, מהמעבדה, מההתקנות אצל לקוחות ומהידע של הצוות, ופוסטים בשם המנכ״ל בלינקדאין.</div></div></div>
+          <div class="ch-grid">
+            <div class="ch-box"><b>למה</b><span>מי שקיבל מייל או ראה מודעה נכנס לעמוד של Motomea לפני שהוא עונה. עמוד פעיל ומקצועי הופך פנייה קרה לשיחה, ולאורך זמן בונה קהל של מהנדסים שמכירים את החברה.</span></div>
+            <div class="ch-box"><b>איך</b><span>התוכן נותן ידע ולא רק מוכר: מה כל בדיקה אומרת על המנוע, מתי צריך אותה, ואיך היא נראית בפועל. הפוסטים שעובדים הכי טוב עוברים גם לפרסום הממומן.</span></div>
+          </div>
+          <div class="ch-steps-label">שלבי ביצוע</div>
+          <ol class="ch-steps">
+            <li><div><b>סידור העמודים</b>כל העמודים בשפה מיתוגית אחת, עם אותו מסר ואותם קהלים כמו באתר.</div></li>
+            <li><div><b>תוכנית חודשית</b>בתחילת כל חודש שולחים לכם את הפוסטים, התמונות והטקסטים לאישור.</div></li>
+            <li><div><b>פרסום ומדידה</b>מעלים בזמנים קבועים, ובודקים אילו פוסטים מביאים כניסות לאתר ופניות.</div></li>
+          </ol>
+        </div>
+
+        <div class="channel">
+          <div class="ch-head"><div class="ch-num">4</div><div><div class="ch-title">יחסי ציבור <span>כתבות בעיתונות המקצועית</span></div><div class="ch-lead">עסקאות, מוצרים חדשים וכניסה למדינות חדשות הופכים לכתבות במגזינים שמהנדסים ומנהלי מפעלים קוראים.</div></div></div>
+          <div class="ch-grid">
+            <div class="ch-box"><b>למה</b><span>מהנדס שקרא על Motomea במגזין מקצועי מגיע לשיחה עם אמון. בעסקה שנמשכת חודשים ארוכים, האמון הזה הוא מה שמזיז את ההחלטה.</span></div>
+            <div class="ch-box"><b>איך</b><span>כל כתבה נכתבת בזווית שמתאימה למגזין ולשוק, ובמדינות של הנציגים גם בשפה המקומית. אחרי הפרסום היא ממשיכה לפוסט, למודעה ולסיבה טובה לפנות שוב.</span></div>
+          </div>
+          <div class="ch-steps-label">שלבי ביצוע</div>
+          <ol class="ch-steps">
+            <li><div><b>מאתרים סיפור</b>עסקה חדשה, מוצר חדש, כניסה למדינה או לקוח מוכר שבחר ב Motomea.</div></li>
+            <li><div><b>כותבים לאישורכם</b>כתבה והודעה לעיתונות, בזווית של כל כלי תקשורת.</div></li>
+            <li><div><b>מפרסמים וממחזרים</b>מפיצים למגזינים, רוכשים מקומות ממומנים כשצריך, ומעבירים את הכתבה לכל שאר הערוצים.</div></li>
+          </ol>
+        </div>
+
+      </div>
+
+      <div class="sub-label">חיבורים מהיום הראשון</div>
+      <div class="cards-grid three">
+        <div class="card light">
+          <div class="card-icon">🔎</div>
+          <div class="card-title">Search Console</div>
+          <div class="card-desc">מעקב אחרי הופעת האתר בגוגל, בכל השפות ובכל המדינות.</div>
+        </div>
+        <div class="card light">
+          <div class="card-icon">🏷️</div>
+          <div class="card-title">Tag Manager</div>
+          <div class="card-desc">מדידה של כל טופס, כל הורדה וכל הזמנת הדגמה, ומאיזה ערוץ הגיעו.</div>
+        </div>
+        <div class="card light">
+          <div class="card-icon">📡</div>
+          <div class="card-title">פיקסלים</div>
+          <div class="card-desc">LinkedIn, Meta ו Google, כדי שהפרסום ילמד מי הלקוח הנכון.</div>
+        </div>
+      </div>
+
+      <div class="sub-label">איך זה נראה בפועל</div>
+      <div class="check-list">
+        <div class="check">פנייה נכנסת מהאתר, מהמייל או מלינקדאין, ונפתח לה כרטיס במערכת עם כל הפרטים</div>
+        <div class="check">האחראי מקבל התראה מיד, ופנייה ממדינה עם נציג עוברת ישירות לנציג</div>
+        <div class="check">לכל עסקה רואים באיזה שלב היא: שיחה ראשונה, מפרט, הדגמה, הצעת מחיר או הזמנה</div>
+        <div class="check">תזכורות למעקב, כדי שאף פנייה לא תישכח באמצע מחזור מכירה ארוך</div>
+        <div class="check">מסך אחד שמראה כמה פניות נכנסו, מאיפה, ומה מצב כל אחת</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 4 — Outreach ונציגים ═══════════════ -->
+<section data-index="4" class="sec gray">
+  <div class="inner">
+    <div class="left-col">
+      <div class="big-num">4</div>
+      <div class="badge">Outreach</div>
+    </div>
+    <div class="fade-in">
+      <div class="tag">פנייה יזומה ונציגים</div>
+      <div class="title">פונים ישירות<br><span>יחד עם הנציגים</span></div>
+      <div class="micro">ל Motomea יש נציגים בהודו, בסין, בווייטנאם, בקוריאה, בטאיוואן, בברזיל ובמקסיקו. אנחנו פונים לאנשי מפתח בחברות שמתאימות לנו במדינות האלה, ומי שמגיב עובר ישירות לנציג המקומי, שכבר נמצא שם ומדבר בשפה שלו.</div>
+
+      <div class="cards-grid">
+        <div class="card purple"><div class="card-icon">🎯</div><div class="card-title">אפיון הלקוח האידיאלי (ICP)</div><div class="card-desc">סוג החברה, הגודל, התעשייה והתפקידים שמקבלים את ההחלטה במפעל.</div></div>
+        <div class="card purple"><div class="card-icon">🗺️</div><div class="card-title">בחירת מדינה לפיילוט</div><div class="card-desc">המדינה שבה יש הכי הרבה חברות מתאימות ונציג חזק שיכול להתקדם עם הפניות.</div></div>
+        <div class="card light"><div class="card-icon">✉️</div><div class="card-title">פניות אישיות</div><div class="card-desc">במייל ובלינקדאין, בשפה של המדינה, עם מסר שמתאים לבעיה של אותה חברה ומוביל לאחד המוצרים או לאבחון ללא עלות.</div></div>
+        <div class="card light"><div class="card-icon">🔁</div><div class="card-title">לומדים ומשכפלים</div><div class="card-desc">בודקים אילו מסרים ותפקידים מגיבים, ומעבירים את המודל לשאר המדינות.</div></div>
+      </div>
+      <div class="sub-label">איך זה נראה בפועל</div>
+      <div class="tools-list practical">
+        <div class="tool-row"><div class="tool-num">1</div><div><div class="tool-title">פגישת אפיון איתכם</div><div class="tool-sub">מגדירים יחד מי הלקוח האידיאלי, באילו מדינות מתחילים ואיזה נציג מקבל את הפניות.</div></div></div>
+        <div class="tool-row"><div class="tool-num">2</div><div><div class="tool-title">רשימה של חברות ואנשים</div><div class="tool-sub">בונים רשימה של מפעלים מתאימים, ובכל אחד מוצאים את מנהל הייצור, האיכות או ההנדסה, עם כתובת מייל מאומתת.</div></div></div>
+        <div class="tool-row"><div class="tool-num">3</div><div><div class="tool-title">כתיבת הפניות לאישורכם</div><div class="tool-sub">סדרה של 3 עד 4 מיילים קצרים והודעות בלינקדאין, בשם Motomea ובשפה של המדינה.</div></div></div>
+        <div class="tool-row"><div class="tool-num">4</div><div><div class="tool-title">שליחה ומעקב</div><div class="tool-sub">הפניות יוצאות מתיבת מייל ייעודית של החברה. כל תשובה נכנסת ל CRM ומגיעה אליכם או לנציג.</div></div></div>
+      </div>
+
+      <div class="sub-label">דוגמה לפנייה</div>
+      <div class="ad-frame email-mock">
+        <div class="ad-topbar"><div class="net-icon li">✉</div><div><div class="ad-page-name">Motomea Testing Systems</div><div class="ad-sponsored">To: Quality Manager, motor manufacturer</div></div></div>
+        <div class="ad-text-area" dir="ltr" style="text-align:left;">
+          <div class="ad-headline">Testing every motor on your line, in seconds</div>
+          <div class="ad-body">Hi Carlos,<br>Most motor plants we visit test a sample of each batch, because a full load test takes too long for the line. Our patented IDS system maps a motor completely in a few seconds, with no load motor, so you can test every unit at end of line. Would you like us to test one of your motors and send you the full report, free of charge?<br>Best, Moshe</div>
+        </div>
+      </div>
+
+      <div class="pill">🤝 הנציג מכיר את השוק המקומי וסוגר את העסקה. אנחנו דואגים שיהיו לו יותר שיחות לסגור</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 5 — רשתות חברתיות ═══════════════ -->
+<section data-index="5" class="sec white">
+  <div class="inner">
+    <div class="left-col">
+      <div class="big-num">5</div>
+      <div class="badge">פלטפורמות</div>
+    </div>
+    <div class="fade-in">
+      <div class="tag">פלטפורמות ורשתות חברתיות</div>
+      <div class="title">שפה מיתוגית אחת<br><span>ונוכחות שוטפת</span></div>
+      <div class="micro">מי שקיבל מאיתנו פנייה ייכנס לעמוד של Motomea. מאיפה שלא יגיע, לינקדאין, פייסבוק, אינסטגרם או גוגל, הוא יראה חברה גלובלית ורצינית עם זהות אחידה.</div>
+
+      <div class="sub-label" style="margin-top:0;">מה עושים בכל פלטפורמה</div>
+      <div class="cards-grid platforms">
+        <div class="card purple"><svg class="plat-logo" viewBox="0 0 24 24" aria-label="LinkedIn"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.4H4.6V19h2.5V9.4zM5.85 5.3a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9zM19.4 13.7c0-2.6-1.4-4.5-3.9-4.5-1.3 0-2.2.7-2.6 1.4V9.4h-2.4V19h2.5v-4.8c0-1.3.3-2.5 1.9-2.5 1.5 0 1.6 1.4 1.6 2.6V19h2.5v-5.3z"/></svg><div class="card-title">לינקדאין</div><div class="card-desc">הערוץ המרכזי. טיפוח עמוד החברה, תכנים בפורמטים שונים, פוסטים בשם המנכ״ל ופרסום ממומן ממוקד למנהלי ייצור, איכות והנדסה.</div></div>
+        <div class="card purple"><svg class="plat-logo" viewBox="0 0 48 48" aria-label="Google"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><div class="card-title">גוגל</div><div class="card-desc">כרטיס עסק מעודכן בגוגל ובמפות, הופעה בחיפוש, ופרסום על חיפושים של מי שכבר מחפש מערכת לבדיקת מנועים.</div></div>
+        <div class="card light"><svg class="plat-logo" viewBox="0 0 24 24" aria-label="Facebook"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M15.1 15.5l.5-3.3h-3.1v-2.1c0-.9.4-1.8 1.8-1.8h1.4V5.5s-1.3-.2-2.5-.2c-2.6 0-4.2 1.5-4.2 4.3v2.6H6.1v3.3H9V24h3.5v-8.5h2.6z"/></svg><div class="card-title">פייסבוק</div><div class="card-desc">עמוד ממותג ומסודר, אותו תוכן כמו בלינקדאין, ופרסום שמחזיר את מי שכבר ביקר באתר.</div></div>
+        <div class="card light"><svg class="plat-logo" viewBox="0 0 24 24" aria-label="Instagram"><defs><radialGradient id="igg" cx="0.3" cy="1.07" r="1.3"><stop offset="0" stop-color="#FDD074"/><stop offset=".25" stop-color="#F77F34"/><stop offset=".5" stop-color="#DD326E"/><stop offset=".75" stop-color="#C52E92"/><stop offset="1" stop-color="#5A4FCF"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.1" cy="7.9" r="1" fill="#fff"/></svg><div class="card-title">אינסטגרם</div><div class="card-desc">עמוד ממותג עם דגש על וידאו קצר: מנוע על הבדיקה, המעבדה וההתקנות אצל לקוחות.</div></div>
+      </div>
+      <div class="pill">🧩 בכל הפלטפורמות: אותו לוגו, אותם צבעים, אותו מסר ואותם קהלים כמו באתר</div>
+
+      <div class="sub-label">הקמה ושיפור ראשוני</div>
+      <div class="check-list">
+        <div class="check"><b>קודם כל:</b>&nbsp;חיבור וגישה לכל הפלטפורמות, לינקדאין, פייסבוק, אינסטגרם, גוגל וחשבונות הפרסום</div>
+        <div class="check">טיפוח עמוד הלינקדאין: באנר, תיאור, כפתור פנייה ותכנים מוצמדים</div>
+        <div class="check">הקמה של עמודי פייסבוק ואינסטגרם, אם חסרים</div>
+        <div class="check">פתיחה ועדכון של כרטיס העסק בגוגל (Google Business Profile)</div>
+        <div class="check">התאמה לשפה המיתוגית של האתר: צבעים, לוגו, פונטים וסגנון צילום</div>
+        <div class="check">אותו מסר ואותם קהלים כמו באתר</div>
+        <div class="check">פרופיל של המנכ״ל בלינקדאין, כקול המקצועי של החברה</div>
+      </div>
+
+      <div class="sub-label">תחזוקה שוטפת · פוסט או שניים בשבוע בכל הרשתות</div>
+      <div class="micro" style="margin-bottom:16px;">בכל שבוע אנחנו מעלים פוסט אחד או שניים לכל הרשתות, בפורמטים שונים. התוכן נבנה מהמעבדה, מההתקנות אצל לקוחות ומהמידע שאנחנו מקבלים מהחברה, וכל פוסט נותן ידע או ערך למהנדסים ולמנהלי מפעלים.</div>
+      <div class="posts-grid">
+        <div class="post"><div class="post-img p1">🔬</div><div class="post-body"><div class="post-type">מהמעבדה</div><div class="post-text">מנוע על הבדיקה, והגרף שנבנה בזמן אמת</div></div></div>
+        <div class="post"><div class="post-img p2">🧠</div><div class="post-body"><div class="post-type">ידע</div><div class="post-text">מה כל בדיקה אומרת על המנוע, ומתי צריך אותה</div></div></div>
+        <div class="post"><div class="post-img p3">🌍</div><div class="post-body"><div class="post-type">התקנה</div><div class="post-text">מערכת שנמסרה ללקוח באחת מעשרות המדינות</div></div></div>
+        <div class="post"><div class="post-img p4">📢</div><div class="post-body"><div class="post-type">הכרזה</div><div class="post-text">עסקה, מוצר חדש, תערוכה או נציג חדש</div></div></div>
+      </div>
+      <div class="sub-label">איך זה נראה בפועל</div>
+      <div class="check-list">
+        <div class="check">בתחילת כל חודש שולחים לכם תוכנית תוכן: הפוסטים, התמונות והטקסטים</div>
+        <div class="check">אתם מאשרים או מעירים, ואנחנו מעלים לכל הרשתות בזמן שנקבע</div>
+        <div class="check">החומרים מגיעים מהמעבדה, מההתקנות אצל לקוחות וממה שאתם שולחים לנו</div>
+        <div class="check">בלינקדאין מכינים גם פוסטים בשם המנכ״ל, שהוא מאשר לפני שהם עולים</div>
+      </div>
+      <div class="pill">🗓️ כל פרסום עובר אישור של מה מותר להראות</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 6 — יחסי ציבור ═══════════════ -->
+<section data-index="6" class="sec dark">
+  <div class="inner">
+    <div class="left-col">
+      <div class="big-num" style="color:#fff;opacity:0.08;">6</div>
+      <div class="badge">PR</div>
+    </div>
+    <div class="fade-in">
+      <div class="tag">יחסי ציבור</div>
+      <div class="title dark-txt">להופיע במקום<br><span>שהתעשייה קוראת</span></div>
+      <div class="micro light">Motomova היא חברה ציבורית, ולכן כל עסקה משמעותית היא גם סיפור. אנחנו הופכים את מה שקורה בחברה לכתבות בעיתונות המקצועית בעולם, בתחומי המנועים, הייצור והרכב החשמלי, וכשיש סיפור מתאים גם בתקשורת בארץ.</div>
+
+      <div class="tools-list">
+        <div class="tool-row"><div class="tool-num">1</div><div><div class="tool-title">מאתרים את הסיפור</div><div class="tool-sub">עסקה חדשה, מוצר חדש, כניסה למדינה, או לקוח מוכר שבחר ב Motomea</div></div></div>
+        <div class="tool-row"><div class="tool-num">2</div><div><div class="tool-title">כותבים כתבה והודעה לעיתונות</div><div class="tool-sub">בזווית שמתאימה לכל כלי תקשורת ולכל שוק, ושולחים אליכם לאישור</div></div></div>
+        <div class="tool-row"><div class="tool-num">3</div><div><div class="tool-title">מפיצים ורוכשים מקומות</div><div class="tool-sub">פרסום במגזינים מקצועיים בעולם, כולל כתבות ממומנות במקומות הנכונים</div></div></div>
+        <div class="tool-row"><div class="tool-num">4</div><div><div class="tool-title">ממשיכים את הסיפור</div><div class="tool-sub">כל כתבה הופכת לפוסט, לפנייה יזומה ולסיבה לחזור ללקוחות קיימים</div></div></div>
+      </div>
+
+      <div class="cards-grid three" style="margin-top:16px;">
+        <div class="card dark"><div class="card-icon">📰</div><div class="card-title light">עיתונות מקצועית בעולם</div><div class="card-desc light">המגזינים שמהנדסים ומנהלי מפעלים באמת קוראים</div></div>
+        <div class="card dark"><div class="card-icon">🚀</div><div class="card-title light">חידוש אחד בשנה</div><div class="card-desc light">הכרזה שנותנת לשוק סיבה לבדוק מה Motomea מציעה</div></div>
+        <div class="card dark"><div class="card-icon">🌐</div><div class="card-title light">גם במדינות הנציגים</div><div class="card-desc light">כתבות בשפה המקומית, יחד עם הנציג</div></div>
+      </div>
+      <div class="pill dark-pill">📰 בפועל: כשיש חדשות אתם מעדכנים אותנו, ותוך כמה ימים מקבלים טיוטה לאישור. אחרי הפרסום מקבלים קישורים לכל הכתבות שעלו</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 8 — לוח זמנים ═══════════════ -->
+<section data-index="7" class="sec gray">
+  <div class="inner">
+    <div class="left-col">
+      <div class="big-num">7</div>
+      <div class="badge">90 יום</div>
+    </div>
+    <div class="fade-in">
+      <div class="tag">לוח זמנים</div>
+      <div class="title">90 הימים<br><span>הראשונים</span></div>
+      <div class="micro">תוצאות שרואים מהר, בלי לגים ארוכים. כל שלב נבנה על הנתונים של השלב הקודם.</div>
+
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-when">שבועיים ראשונים</div><div class="tl-what">חיבורים והקמה</div><div class="tl-desc">קודם כל חיבור וגישה לכל הפלטפורמות: לינקדאין, פייסבוק, אינסטגרם, גוגל וחשבונות הפרסום. אחר כך מערכת CRM, Search Console, Tag Manager ופיקסלים, שיפור עמוד הלינקדאין והקמת פייסבוק ואינסטגרם, ודוח מסודר על האתר.</div></div>
+        <div class="tl-item"><div class="tl-when">שבועות 3 עד 4</div><div class="tl-what">יוצאים לדרך</div><div class="tl-desc">אפיון ICP ובחירת מדינה לפיילוט, פניות יזומות ראשונות, ופרסום שוטף ברשתות.</div></div>
+        <div class="tl-item"><div class="tl-when">חודש 2</div><div class="tl-what">אופטימיזציה</div><div class="tl-desc">שינויים באתר לפי הדוח, התאמת המסרים לפי התגובות, והכתבה הראשונה בעיתונות המקצועית.</div></div>
+        <div class="tl-item" style="padding-bottom:0;"><div class="tl-when">חודש 3</div><div class="tl-what">מגדילים את מה שעובד</div><div class="tl-desc">שכפול הפנייה היזומה למדינות נוספות, סיכום תוצאות, והגברה של הקהלים והערוצים שמביאים עסקאות.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 9 — סיכום ═══════════════ -->
+<section data-index="8" class="action-sec">
+  <div class="action-inner fade-in">
+    <div style="font-size:11px;font-weight:700;letter-spacing:3px;color:var(--purple);margin-bottom:12px;">סיכום האסטרטגיה</div>
+    <div style="font-size:clamp(28px,4vw,48px);font-weight:900;color:#fff;line-height:1.15;margin-bottom:32px;">
+      יותר שיחות עם מפעלים.<br><span style="color:var(--purple);">יותר הצעות מחיר.</span>
+    </div>
+
+    <div class="tools-list">
+      <div class="tool-row"><div class="tool-num">1</div><div><div class="tool-title">5 קהלים במפעלים</div><div class="tool-sub">יצרני מנועים · קוני מנועים · מפתחים · מעבדות · לקוחות קיימים</div></div></div>
+      <div class="tool-row"><div class="tool-num">2</div><div><div class="tool-title">שיפוץ האתר</div><div class="tool-sub">דוח ואפיון מלא · דף לכל קהל · עיצוב נקי ומודרני</div></div></div>
+      <div class="tool-row"><div class="tool-num">3</div><div><div class="tool-title">מערכת CRM</div><div class="tool-sub">כל פנייה במקום אחד ← שיוך לאיש מכירות או לנציג · Search Console · Tag Manager</div></div></div>
+      <div class="tool-row"><div class="tool-num">4</div><div><div class="tool-title">Outreach יחד עם הנציגים</div><div class="tool-sub">אפיון ICP · מדינה לפיילוט · פניות אישיות בשפה המקומית</div></div></div>
+      <div class="tool-row"><div class="tool-num">5</div><div><div class="tool-title">כל הפלטפורמות בשפה מיתוגית אחת</div><div class="tool-sub">LinkedIn · Google · Facebook · Instagram · פוסט או שניים בשבוע</div></div></div>
+      <div class="tool-row"><div class="tool-num">6</div><div><div class="tool-title">יחסי ציבור</div><div class="tool-sub">כתבות בעיתונות המקצועית בעולם · מקומות ממומנים · חידוש אחד בשנה</div></div></div>
+    </div>
+
+    <div class="sub-label light" style="margin-top:32px;">מה צריך מכם כדי להתחיל</div>
+    <div class="check-list">
+      <div class="check light">גישה והרשאות ניהול ללינקדאין, לפייסבוק, לאינסטגרם, לכרטיס בגוגל ולחשבונות הפרסום</div>
+      <div class="check light">גישה לאתר, ותיאום עם איש הדיגיטל</div>
+      <div class="check light">רשימת הלקוחות והמערכות המותקנות</div>
+      <div class="check light">רשימת הנציגים והמדינות</div>
+      <div class="check light">מה מותר לפרסם: לקוחות, לוגואים ועסקאות</div>
+    </div>
+  </div>
+</section>
+
+<style>.tools-list.practical .tool-row{background:var(--white);border:1.5px solid var(--gray-mid)}.sec.white .tools-list.practical .tool-row{background:var(--gray-light)}.tools-list.practical .tool-title{color:var(--black)}.tools-list.practical .tool-sub{color:var(--gray-text)}.email-mock{max-width:560px}.email-mock .ad-body{font-size:13px;line-height:1.65;margin-bottom:0}.plat-logo{width:30px;height:30px;display:block;margin-bottom:10px}.pill.dark-pill{background:rgba(96,95,251,0.15);color:#fff}</style>
+<style>
+  .channels { display: flex; flex-direction: column; gap: 14px; margin-bottom: 8px; }
+  .channel { background: var(--gray-light); border: 1.5px solid var(--gray-mid); border-radius: 16px; padding: 22px 22px 20px; }
+  .ch-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+  .ch-num { width: 34px; height: 34px; background: var(--purple); color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; flex-shrink: 0; margin-top: 2px; }
+  .ch-title { font-size: 20px; font-weight: 900; line-height: 1.3; margin-bottom: 6px; }
+  .ch-title span { color: var(--purple); display: block; font-size: 16px; font-weight: 800; }
+  .ch-lead { font-size: 14px; color: var(--black); line-height: 1.65; }
+  .ch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .ch-box { background: var(--white); border-radius: 12px; padding: 14px 16px; font-size: 13px; color: var(--gray-text); line-height: 1.6; }
+  .ch-box b { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: var(--purple); margin-bottom: 6px; }
+  .ch-box ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .ch-box strong { color: var(--black); font-weight: 800; }
+  .ch-steps-label { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: var(--gray-text); margin-bottom: 10px; }
+  .ch-steps { list-style: none; counter-reset: chstep; display: flex; flex-direction: column; gap: 10px; }
+  .ch-steps li { counter-increment: chstep; display: flex; gap: 12px; align-items: flex-start; font-size: 13px; color: var(--gray-text); line-height: 1.6; }
+  .ch-steps li::before { content: counter(chstep); width: 24px; height: 24px; border-radius: 50%; background: var(--purple-light); color: var(--purple); font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ch-steps li b { display: block; color: var(--black); font-size: 14px; font-weight: 800; margin-bottom: 1px; }
+  @media (max-width: 760px) {
+    .channel { padding: 18px 16px; }
+    .ch-grid { grid-template-columns: 1fr; }
+  }
+</style>
+<footer style="background:var(--black);border-top:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.3);text-align:center;padding:28px 24px;font-size:13px;">
+  <p>Motomea × TripleBoost · אסטרטגיית שיווק דיגיטלי 2026</p>
+</footer>
+
+<script>
+  var progress = document.getElementById('progressBar');
+  window.addEventListener('scroll', function() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  });
+
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(function(el) { obs.observe(el); });
+
+  var sections = document.querySelectorAll('section[data-index]');
+  var nav = document.getElementById('navDots');
+  sections.forEach(function(s, i) {
+    var d = document.createElement('div');
+    d.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', function() { s.scrollIntoView({ behavior: 'smooth' }); });
+    nav.appendChild(d);
+  });
+  var dots = nav.querySelectorAll('.nav-dot');
+  var dotObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        var idx = parseInt(e.target.getAttribute('data-index'), 10);
+        dots.forEach(function(d, i) { d.classList.toggle('active', i === idx); });
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(function(s) { dotObs.observe(s); });
+
+  document.querySelectorAll('.tab-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-content').forEach(function(el) { el.classList.remove('show'); });
+      document.querySelectorAll('.tab-btn').forEach(function(el) { el.classList.remove('active'); });
+      document.getElementById('tab-' + btn.getAttribute('data-tab')).classList.add('show');
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

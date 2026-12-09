@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תודה! הכרטיס בדרך | זוג או פרד</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14060a">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#14060a;--rose:#D31E15;--cream:#fffaf7}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:"Rubik",system-ui,sans-serif;background:var(--night);color:var(--cream);min-height:100svh;display:grid;place-items:center;padding:32px 16px;text-align:center;-webkit-font-smoothing:antialiased}
+.box{max-width:560px;display:grid;gap:18px;justify-items:center}
+.heart{width:64px;height:64px;fill:var(--rose)}
+h1{font:700 clamp(34px,7vw,52px)/1.1 "Fredoka","Rubik",sans-serif;margin:0}
+h1 b{color:var(--rose)}
+p{font-size:18px;line-height:1.6;margin:0;opacity:.9}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:16px 28px;border-radius:999px;background:var(--rose);color:#fff;text-decoration:none;font:600 18px/1 "Fredoka","Rubik",sans-serif}
+.btn:hover{background:#A0150F}
+.back{color:var(--cream);opacity:.7;font-size:15px}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1142248685176868');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1142248685176868&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<script>
+// Purchase: fires once per visit to this page. Grow's success redirect should point here.
+// Optional URL params: ?sum=178 (total paid) &qty=2 &show=2026-12-12
+(function () {
+  var q = new URLSearchParams(location.search);
+  var qty = parseInt(q.get('qty') || q.get('quantity') || '1', 10) || 1;
+  var sum = parseFloat(q.get('sum') || q.get('value') || '') || 80 * qty;
+  var show = q.get('show') || '';
+  var key = 'zop_purchase_' + location.search;
+  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
+  fbq('track', 'Purchase', { value: sum, currency: 'ILS', num_items: qty, content_name: 'זוג או פרד' + (show ? ' ' + show : ''), content_ids: show ? [show] : [], content_type: 'product' });
+})();
+</script>
+</head>
+<body>
+<main class="box">
+  <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.5c2.2 0 3.6 1.2 4.3 2.4h3.4c.7-1.2 2.1-2.4 4.3-2.4 3.7 0 5.6 3.9 4 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  <h1>יש! <b>הכרטיס שלכם</b> בדרך</h1>
+  <p>התשלום עבר בהצלחה. אישור וכרטיס יגיעו אליכם לנייד ולמייל. נתראה בבר ❤</p>
+  <a class="btn" href="https://wa.me/972534220570" target="_blank" rel="noopener">שאלה? דברו איתנו בוואטסאפ</a>
+  <a class="back" href="../">חזרה לעמוד הראשי</a>
+</main>
+</body>
+</html>

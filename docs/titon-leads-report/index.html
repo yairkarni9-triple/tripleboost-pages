@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>תיתון – דוח לידים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column. Header → money summary → "every shekel" bar → platforms side by side → campaigns table → ROAS chart → takeaways → notes */
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --fg: #111a33;
+  --muted: #5b6480;
+  --line: #e0e5f0;
+  --accent: #1a3cff;
+  --accent-2: #12b8ea;
+  --accent-soft: #e8edff;
+  --good: #14804f;
+  --good-soft: #e3f4ec;
+  --warn: #b26a00;
+  --bar: #c9d1e6;
+  --f-display: "Rubik", "Heebo", "Arial Hebrew", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans Hebrew", "Arial Hebrew", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f-body); font-size: 15px; line-height: 1.6;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.25; }
+h1 { font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; }
+h2 { font-size: 21px; font-weight: 600; }
+p { margin: 0; }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.sub { color: var(--muted); max-width: 65ch; }
+section { display: flex; flex-direction: column; gap: 16px; }
+
+/* Header */
+.top { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.top-band { height: 6px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+.top-in { padding: 24px 28px 26px; display: flex; flex-direction: column; gap: 14px; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.brand img { height: 34px; width: auto; mix-blend-mode: multiply; }
+.chip { font-size: 13px; font-weight: 500; color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 99px; }
+.eyebrow { font-size: 12.5px; letter-spacing: .06em; color: var(--muted); font-weight: 500; }
+
+/* KPI tiles */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.kpi .l { font-size: 13px; color: var(--muted); }
+.kpi .v { font-family: var(--f-display); font-size: 28px; font-weight: 700; }
+.kpi .s { font-size: 12.5px; color: var(--muted); }
+.kpi.hero { background: linear-gradient(135deg, var(--accent), #2a6cff 60%, var(--accent-2)); border-color: transparent; color: #fff; }
+.kpi.hero .l, .kpi.hero .s { color: rgba(255,255,255,.85); }
+.kpi.profit .v { color: var(--good); }
+.kpis.small .kpi { padding: 12px 16px; }
+.kpis.small .v { font-size: 21px; font-weight: 600; }
+
+/* Every shekel */
+.shekel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+.sbar { display: grid; grid-template-columns: 110px minmax(0, 1fr) 110px; gap: 12px; align-items: center; font-size: 14px; }
+.sbar .track { height: 26px; border-radius: 6px; background: var(--bg); overflow: hidden; }
+.sbar .fill { height: 100%; border-radius: 6px; }
+.sbar.spend .fill { background: var(--bar); }
+.sbar.rev .fill { background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+.sbar .val { font-weight: 600; text-align: end; }
+
+/* Platforms */
+.plats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.plat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+.plat-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.plat-h h3 { font-size: 19px; font-weight: 600; }
+.roas-pill { font-family: var(--f-display); font-weight: 700; font-size: 15px; padding: 2px 12px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+.roas-pill.top { background: var(--good-soft); color: var(--good); }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+.stats div { display: flex; flex-direction: column; }
+.stats .v { font-family: var(--f-display); font-size: 20px; font-weight: 600; }
+.stats .l { font-size: 12.5px; color: var(--muted); }
+.share { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.share-row { display: grid; grid-template-columns: 82px minmax(0, 1fr) 46px; gap: 8px; align-items: center; }
+.share-track { height: 8px; border-radius: 99px; background: var(--bg); overflow: hidden; }
+.share-track span { display: block; height: 100%; border-radius: 99px; }
+.share-track .sp { background: var(--bar); }
+.share-track .rv { background: var(--accent); }
+.share-row b { color: var(--fg); font-weight: 600; text-align: end; }
+
+/* Tables */
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 11px 14px; text-align: start; white-space: nowrap; }
+thead th { font-size: 12.5px; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line); }
+tbody td { border-bottom: 1px solid var(--line); }
+td.n, th.n { text-align: end; font-variant-numeric: tabular-nums; }
+td.n span { direction: ltr; unicode-bidi: isolate; }
+.name { font-weight: 500; }
+.plat-tag { font-size: 12px; padding: 1px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+tr.total td { font-weight: 600; background: var(--accent-soft); border-bottom: 0; }
+.hi { color: var(--good); font-weight: 600; }
+.mid { color: var(--accent); font-weight: 600; }
+tfoot td { font-size: 12.5px; color: var(--muted); white-space: normal; padding-top: 10px; }
+
+/* ROAS chart */
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+.row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 54px; gap: 12px; align-items: center; font-size: 14px; }
+.row .track { position: relative; height: 24px; }
+.row .fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 5px; background: var(--bar); }
+.row.best .fill { background: linear-gradient(270deg, var(--accent-2), var(--accent)); }
+.row.best .lbl { color: var(--accent); font-weight: 600; }
+.row .val { text-align: end; font-variant-numeric: tabular-nums; font-weight: 600; }
+.avg { position: absolute; inset-block: -6px; width: 0; border-inline-start: 2px dashed var(--good); }
+.legend { font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 14px; height: 0; border-top: 2px dashed var(--good); vertical-align: middle; margin-inline-end: 6px; }
+
+/* Takeaways */
+.takeaways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.takeaways li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.takeaways b { font-family: var(--f-display); font-weight: 600; font-size: 16px; }
+.takeaways p { color: var(--muted); font-size: 14px; }
+
+/* Notes */
+.notes { margin: 0; padding-inline-start: 18px; color: var(--muted); font-size: 13.5px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+
+@media (max-width: 820px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plats, .takeaways { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: 120px minmax(0, 1fr) 46px; font-size: 13px; }
+  .sbar { grid-template-columns: 70px minmax(0, 1fr) 92px; font-size: 13px; }
+  .top-in { padding: 20px; }
+}
+@media (max-width: 520px) {
+  .kpis { grid-template-columns: minmax(0, 1fr); }
+  .kpis.small { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis.small .v { font-size: 17px; }
+  .stats .v { font-size: 17px; }
+  .row { grid-template-columns: 92px minmax(0, 1fr) 40px; }
+  .sbar { grid-template-columns: 56px minmax(0, 1fr) 84px; }
+}
+@media (max-width: 420px) {
+  .kpi .v { font-size: 23px; }
+  .brand img { height: 28px; }
+}
+.cpl .fill.m{background:linear-gradient(270deg,var(--accent-2),var(--accent))}</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="top-band"></div>
+    <div class="top-in">
+      <div class="brand">
+        <img src="data:image/webp;base64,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" alt="TripleBoost">
+        <span class="chip">נכון ל־07.12.2026</span>
+      </div>
+      <span class="eyebrow">דוח לידים · Google Ads + Meta</span>
+      <h1>תיתון – דוח לידים</h1>
+    </div>
+  </header>
+
+  <section aria-label="סיכום">
+    <h2>סיכום</h2>
+    <div class="kpis">
+      <div class="kpi"><span class="l">סה״כ הוצאות פרסום</span><span class="v num">₪829.68</span><span class="s">Google + Meta</span></div>
+      <div class="kpi"><span class="l">סה״כ לידים</span><span class="v num">56</span><span class="s">Google 5 · Meta 51</span></div>
+      <div class="kpi hero"><span class="l">עלות ממוצעת לליד</span><span class="v num">₪14.82</span><span class="s">הוצאה ÷ לידים</span></div>
+      <div class="kpi"><span class="l">חשיפות ב־Google</span><span class="v num">2,204</span><span class="s">עלות לקליק ₪2.51</span></div>
+    </div>
+  </section>
+
+  <section aria-label="לפי פלטפורמה">
+    <h2>לפי פלטפורמה</h2>
+    <div class="plats">
+      <article class="plat">
+        <div class="plat-h"><h3>Google Ads</h3><span class="roas-pill"><span class="num">₪64.27</span> לליד</span></div>
+        <span class="sub">קמפיין חיפוש · B2B</span>
+        <div class="stats">
+          <div><span class="v num">₪321.36</span><span class="l">הוצאה</span></div>
+          <div><span class="v num">5</span><span class="l">לידים (המרות)</span></div>
+          <div><span class="v num">₪64.27</span><span class="l">עלות לליד</span></div>
+          <div><span class="v num">₪2.51</span><span class="l">עלות לקליק</span></div>
+        </div>
+        <div class="share">
+          <div class="share-row"><span>מהתקציב</span><div class="share-track"><span class="sp" style="width:38.7%"></span></div><b class="num">38.7%</b></div>
+          <div class="share-row"><span>מהלידים</span><div class="share-track"><span class="rv" style="width:8.9%"></span></div><b class="num">8.9%</b></div>
+        </div>
+      </article>
+      <article class="plat">
+        <div class="plat-h"><h3>Meta</h3><span class="roas-pill top"><span class="num">₪9.97</span> לליד</span></div>
+        <span class="sub">טופס לידים · B2B מסעדות ואולמות</span>
+        <div class="stats">
+          <div><span class="v num">₪508.32</span><span class="l">הוצאה</span></div>
+          <div><span class="v num">51</span><span class="l">לידים (טופס)</span></div>
+          <div><span class="v num">₪9.97</span><span class="l">עלות לליד</span></div>
+          <div><span class="v num">₪30.00</span><span class="l">תקציב יומי</span></div>
+        </div>
+        <div class="share">
+          <div class="share-row"><span>מהתקציב</span><div class="share-track"><span class="sp" style="width:61.3%"></span></div><b class="num">61.3%</b></div>
+          <div class="share-row"><span>מהלידים</span><div class="share-track"><span class="rv" style="width:91.1%"></span></div><b class="num">91.1%</b></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-label="עלות לליד">
+    <h2>עלות לליד, לפי פלטפורמה</h2>
+    <div class="chart" role="img" aria-label="עלות לליד: Google ₪64.27, Meta ₪9.97, ממוצע ₪14.82">
+      <div class="row"><span class="lbl">Google Ads</span><div class="track"><span class="fill" style="width:92.6%"></span><span class="avg" style="inset-inline-start:21.3%"></span></div><span class="val num">₪64.27</span></div>
+      <div class="row best"><span class="lbl">Meta</span><div class="track"><span class="fill" style="width:14.4%"></span><span class="avg" style="inset-inline-start:21.3%"></span></div><span class="val num">₪9.97</span></div>
+      <span class="legend"><i></i>ממוצע: ₪14.82</span>
+    </div>
+  </section>
+
+  <section aria-label="פירוט קמפיינים">
+    <h2>פירוט קמפיינים</h2>
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr><th>קמפיין</th><th>פלטפורמה</th><th class="n">הוצאה</th><th class="n">לידים</th><th class="n">עלות לליד</th><th class="n">חשיפות</th><th class="n">עלות לקליק</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="name">Search | ציוד נירוסטה לעסקים</td><td><span class="plat-tag">Google</span></td><td class="n"><span>₪321.36</span></td><td class="n">5</td><td class="n"><span>₪64.27</span></td><td class="n">2,204</td><td class="n"><span>₪2.51</span></td></tr>
+          <tr><td class="name">CBO | טופס לידים | B2B מסעדות ואולמות 15.11</td><td><span class="plat-tag">Meta</span></td><td class="n"><span>₪508.32</span></td><td class="n">51</td><td class="n"><span>₪9.97</span></td><td class="n">–</td><td class="n">–</td></tr>
+          <tr class="total"><td>סה״כ</td><td></td><td class="n"><span>₪829.68</span></td><td class="n">56</td><td class="n"><span>₪14.82</span></td><td class="n"></td><td class="n"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <span>הוכן על ידי TripleBoost</span>
+    <span class="num">07.12.2026</span>
+  </footer>
+
+</div>
+</body>
+</html>

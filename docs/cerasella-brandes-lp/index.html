@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>איחוד הלוואות כנגד נכס | צ'רסלה ברנדס – פתרונות פיננסיים</title>
+<meta name="description" content="בעלי נכס עם חובות? איחוד כל ההלוואות להלוואה אחת כנגד הנכס, גם אחרי סירוב מהבנק. בדיקת התאמה ב-60 שניות, ללא עלות.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Tracking: her existing GTM container (Google Ads AW-18527120278 + conversions). Loads on the live address only, so local tests send nothing. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  // Live address only (not localhost / deploy previews). GTM Preview (?gtm_debug=) works anywhere.
+  if (location.hostname === 'cerasella-brandes-lp.netlify.app' || /(^|\.)cb-finance\.co\.il$/.test(location.hostname) || /[?&]gtm_debug=/.test(location.search)) {
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W74HW8WG');
+  }
+</script>
+<!-- Meta Pixel: not on her site today; add here once we have a pixel ID -->
+
+<style>
+  :root{
+    --ink:#1c2733;
+    --ink-2:#3d4a57;
+    --muted:#6b7682;
+    --line:#e3e7e8;
+    --bg:#f7f8f7;
+    --card:#ffffff;
+    --brand:#f7c843;
+    --brand-deep:#efb920;
+    --brand-strong:#d99a00;
+    --brand-soft:#fff7dc;
+    --accent:#f7c843;
+    --warm:#fffaeb;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(28,39,51,.08), 0 2px 6px rgba(28,39,51,.05);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"IBM Plex Sans Hebrew",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.25;margin:0 0 .5em}
+  h2{font-size:clamp(26px,3.4vw,34px);font-weight:700}
+  .eyebrow{display:inline-block;font-size:14px;font-weight:600;color:#7a5a00;background:var(--brand-soft);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+  :focus-visible{outline:3px solid var(--brand-strong);outline-offset:2px;border-radius:6px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+  /* Top bar */
+  .top{position:sticky;top:0;z-index:20;background:rgba(251,250,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand img{width:44px;height:44px;object-fit:contain;mix-blend-mode:multiply}
+  .brand b{font-size:15px;font-weight:600;line-height:1.2}
+  .brand small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+  .top-call{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid var(--ink);padding:8px 14px;border-radius:999px;min-height:44px}
+  .top-call svg{width:18px;height:18px}
+
+  /* Hero */
+  .hero{padding:36px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+  .hero h1{font-size:clamp(30px,4.6vw,48px);font-weight:700;letter-spacing:-.01em}
+  .hero h1 em{font-style:normal;background:linear-gradient(transparent 60%,#fde68a 60%);padding:0 2px}
+  .lead{font-size:clamp(17px,1.8vw,20px);color:var(--ink-2);margin:0 0 22px}
+  .ticks{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
+  .ticks li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+  .ticks svg{flex:none;width:22px;height:22px;margin-top:2px;color:var(--brand-strong)}
+  .hero-person{display:flex;align-items:center;gap:12px;padding-top:6px}
+  .hero-quiz{scroll-margin-top:80px}
+  .hero-quiz .alt-contact{margin:0;padding:16px 22px 22px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;color:var(--ink-2)}
+  .alt-contact a.call-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:8px 16px;min-height:44px}
+  .alt-contact a.call-link:hover{background:var(--brand-soft)}
+  .call-link svg{width:17px;height:17px}
+  .hero-cta{display:flex;flex-direction:column;align-items:stretch;gap:10px;max-width:380px}
+  .hero-cta small{font-size:14px;color:var(--muted);text-align:center}
+  .hero-photo{margin:0;position:relative;border-radius:24px;overflow:hidden;background:#d9d9dc;aspect-ratio:4/5;max-height:560px;box-shadow:var(--shadow)}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+  .hero-photo figcaption{position:absolute;bottom:16px;right:16px;background:rgba(255,255,255,.94);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--ink-2);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  .hero-photo figcaption b{display:block;color:var(--ink);font-size:16px}
+  .hero-person img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid var(--brand-soft)}
+  .hero-person p{margin:0;font-size:15px;color:var(--ink-2)}
+  .hero-person b{display:block;color:var(--ink);font-size:16px}
+
+  /* Quiz card */
+  .quiz{background:var(--card);border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden;scroll-margin-top:80px}
+  .quiz.attn{animation:attn 4s ease-out}
+  @keyframes attn{
+    0%  {box-shadow:var(--shadow),0 0 0 0 rgba(239,185,32,0)}
+    25% {box-shadow:var(--shadow),0 0 0 6px rgba(239,185,32,.35)}
+    60% {box-shadow:var(--shadow),0 0 0 6px rgba(239,185,32,.22)}
+    100%{box-shadow:var(--shadow),0 0 0 14px rgba(239,185,32,0)}
+  }
+  @media (prefers-reduced-motion:reduce){.quiz.attn{animation:none;box-shadow:var(--shadow),0 0 0 4px rgba(239,185,32,.4)}}
+  .quiz-head{background:var(--brand-soft);color:var(--ink);padding:16px 22px;border-bottom:1px solid #f6e7b5}
+  .quiz-head b{display:block;font-size:19px}
+  .quiz-head > span{font-size:14px;color:var(--ink-2)}
+  .progress{height:6px;background:#e3eaea}
+  .progress i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s ease}
+  .quiz-body{padding:22px;min-height:360px}
+  .step{display:none}
+  .step.on{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .q-count{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
+  .q-title{font-size:21px;font-weight:700;margin:0 0 4px}
+  .q-hint{font-size:14px;color:var(--muted);margin:0 0 16px}
+  .opts{display:grid;gap:10px}
+  .opt{width:100%;text-align:right;font:inherit;font-size:17px;font-weight:500;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;min-height:54px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--brand);background:#fffdf5}
+  .opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+  .opt::after{content:"";width:18px;height:18px;border-radius:50%;border:1.5px solid #c3cbcf;flex:none}
+  .opt.sel::after{border:5px solid var(--brand-strong)}
+  .back{margin-top:14px;background:none;border:0;font:inherit;font-size:15px;color:var(--muted);cursor:pointer;padding:8px 0;min-height:44px}
+  .back:hover{color:var(--ink)}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+  .field input{width:100%;font:inherit;font-size:17px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;min-height:54px}
+  .field input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-soft)}
+  .field input[aria-invalid="true"]{border-color:#c0392b}
+  .err{display:none;color:#b03a2e;font-size:14px;margin-top:5px}
+  .field.bad .err{display:block}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2);margin:4px 0 16px;cursor:pointer}
+  .consent input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;font:inherit;font-size:18px;font-weight:700;color:var(--ink);background:var(--brand);border:0;border-radius:12px;padding:16px 20px;min-height:56px;cursor:pointer;text-decoration:none;box-shadow:0 6px 16px rgba(239,185,32,.22);transition:transform .1s,box-shadow .1s,background .15s}
+  .btn:hover{background:var(--brand-deep)}
+  .btn:active{transform:translateY(1px);box-shadow:0 2px 8px rgba(239,185,32,.2)}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  .btn svg{width:20px;height:20px}
+  .btn.dark{background:var(--ink);color:#fff;box-shadow:none}
+  .secure{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--muted);margin-top:12px}
+  .secure svg{width:14px;height:14px}
+  .nw{white-space:nowrap}
+  bdi.nw{unicode-bidi:isolate}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .done{text-align:center;padding:12px 4px}
+  .done .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:var(--brand-soft)}
+  .done .ic svg{width:32px;height:32px;color:var(--brand-strong)}
+  .done h3{font-size:24px}
+  .done p{color:var(--ink-2);margin:0 0 18px}
+
+  /* Sections */
+  section{padding:64px 0;scroll-margin-top:64px}
+  .band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .center{text-align:center;max-width:720px;margin:0 auto 36px}
+  .center p{color:var(--ink-2);margin:0}
+
+  .fit{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+  .fit-card{border-radius:var(--radius);padding:26px;border:1px solid var(--line);background:var(--card)}
+  .fit-card.yes{border-color:#f3e3ae;box-shadow:inset 0 4px 0 var(--brand)}
+  .fit-card h3{font-size:20px}
+  .fit-card ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .fit-card li{display:flex;gap:10px;align-items:flex-start}
+  .fit-card li svg{flex:none;width:22px;height:22px;margin-top:2px}
+  .yes li svg{color:var(--brand-strong)}
+  .no li svg{color:#9a9aa3}
+  .no{color:var(--ink-2)}
+  .fit-note{margin:18px 0 0;padding:12px 14px;background:var(--brand-soft);border-radius:10px;font-size:16px}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+  .s{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .s .n{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:#7a5a00;font-weight:700;font-size:20px;display:grid;place-items:center;margin-bottom:14px}
+  .s h3{font-size:19px}
+  .s p{margin:0;color:var(--ink-2)}
+
+  .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+  .about-img{border-radius:22px;overflow:hidden;background:#d9d9dc;aspect-ratio:4/5;max-width:420px}
+  .about-img img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+  .about p{color:var(--ink-2)}
+  .quote{margin:26px 0 0;padding:22px 24px;background:var(--warm);border-radius:var(--radius);position:relative}
+  .quote p{margin:0 0 10px;color:var(--ink);font-size:17px}
+  .quote cite{font-style:normal;font-weight:700;font-size:15px}
+  .quote::before{content:"”";position:absolute;top:-18px;right:18px;font-size:72px;line-height:1;color:var(--accent);font-family:Georgia,serif}
+
+  .faq{max-width:780px;margin:0 auto}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+  summary{cursor:pointer;list-style:none;padding:18px 20px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:24px;font-weight:400;color:var(--brand-strong);flex:none}
+  details[open] summary::after{content:"−"}
+  details p{margin:0;padding:0 20px 18px;color:var(--ink-2)}
+
+  .check{background:linear-gradient(180deg,#fff 0%,var(--brand-soft) 100%);border-top:1px solid var(--line)}
+  .check-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+  .check-intro p{color:var(--ink-2)}
+  .next-title{font-weight:700;color:var(--ink)!important;margin:22px 0 10px}
+  .next{list-style:none;counter-reset:n;padding:0;margin:0 0 22px;display:grid;gap:12px}
+  .next li{counter-increment:n;display:flex;gap:12px;align-items:flex-start;color:var(--ink-2)}
+  .next li::before{content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--ink);font-weight:700;font-size:15px;display:grid;place-items:center;margin-top:1px}
+  .next li b{color:var(--ink)}
+  .alt-contact{font-size:15px}
+  .alt-contact a{font-weight:600;color:var(--ink);text-decoration-color:var(--brand);text-decoration-thickness:2px}
+
+  footer{padding:40px 0 110px;font-size:12px;color:#9a9aa3}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer p{margin:0 0 4px}
+  footer .legal{max-width:420px;opacity:.85}
+
+  /* Sticky mobile bar */
+  .sticky{position:fixed;bottom:0;left:0;right:0;z-index:30;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06);transform:translateY(110%);transition:transform .25s ease}
+  .sticky.show{transform:none}
+  .sticky .btn{font-size:16px;min-height:50px;padding:12px}
+
+  @media (max-width:900px){
+    .hero{padding:22px 0 40px}
+    .hero-grid{grid-template-columns:1fr;gap:24px}
+    .hero .ticks{display:none}
+    .hero .lead{margin-bottom:12px}
+    .hero-person{padding-top:0}
+    .hero-person img{width:44px;height:44px}
+    .check-grid{grid-template-columns:1fr;gap:24px}
+    .next-title{margin-top:16px}
+    .fit,.steps,.about{grid-template-columns:1fr}
+    .about-img{max-width:none;aspect-ratio:1/1}
+    section{padding:48px 0}
+    .sticky{display:flex}
+    .top-call span{display:none}
+    .top-call{padding:8px 12px}
+    .hero h1{font-size:28px}
+    .lead{margin-bottom:16px}
+    .eyebrow{font-size:13px;margin-bottom:10px}
+    .lead{font-size:16px}
+    .quiz-head{padding:14px 18px}
+    .quiz-head b{font-size:17px}
+    .quiz-body{padding:18px;min-height:0}
+    .q-title{font-size:19px}
+    .q-hint{margin-bottom:12px}
+    .opt{min-height:50px;padding:12px 14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="צ'רסלה ברנדס – פתרונות פיננסיים">
+      <img src="assets/logo.png" alt="" width="44" height="44">
+      <b>צ'רסלה ברנדס<small>פתרונות פיננסיים</small></b>
+    </a>
+    <a class="top-call" href="tel:0542000003" data-track="call_header">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      <span>לשיחה</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">איחוד הלוואות כנגד נכס</span>
+        <h1>בעלי נכס עם חובות שמכבידים? <em>הנכס שלכם יכול לסגור אותם.</em></h1>
+        <p class="lead">איחוד כל ההלוואות להלוואה אחת כנגד הנכס, גם אחרי סירוב מהבנק, הוצל"פ או עיקולים.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>החזר חודשי אחד במקום הרבה תשלומים</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>עבודה מול בנקים וגופים חוץ בנקאיים מפוקחים</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>ליווי אישי וליווי משפטי לאורך כל התהליך</li>
+        </ul>
+        <div class="hero-person">
+          <img src="assets/cerasella.webp" alt="" width="56" height="56">
+          <p><b>צ'רסלה ברנדס</b>יועצת לפתרונות אשראי ומשכנתאות</p>
+        </div>
+      </div>
+      <div class="hero-quiz" id="quiz">
+        <div class="quiz" id="quizCard">
+          <div class="quiz-head">
+            <b>בדיקת התאמה</b>
+            <span>ללא עלות · ללא התחייבות · בסודיות מלאה</span>
+          </div>
+          <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+          <form class="quiz-body" id="form" novalidate>
+
+            <div class="step on" data-step="property">
+              <div class="q-count">שאלה 1 מתוך 4</div>
+              <p class="q-title" id="q1">מה שווי הנכס שבבעלותך?</p>
+              <p class="q-hint">דירה, בית או נכס אחר בישראל. הערכה גסה מספיקה.</p>
+              <div class="opts" role="radiogroup" aria-labelledby="q1">
+                <button type="button" class="opt" data-v="none" data-dq="1">אין לי נכס בבעלותי</button>
+                <button type="button" class="opt" data-v="under_1m" data-dq="1"><span class="nw">עד מיליון ₪</span></button>
+                <button type="button" class="opt" data-v="1m_2m"><span class="nw">1–2 מיליון ₪</span></button>
+                <button type="button" class="opt" data-v="over_2m"><span class="nw">מעל 2 מיליון ₪</span></button>
+              </div>
+            </div>
+
+            <div class="step" data-step="mortgage">
+              <div class="q-count">שאלה 2 מתוך 4</div>
+              <p class="q-title" id="q2">כמה נשאר לשלם על המשכנתא?</p>
+              <p class="q-hint">ביחס לשווי הנכס.</p>
+              <div class="opts" role="radiogroup" aria-labelledby="q2">
+                <button type="button" class="opt" data-v="none">אין משכנתא על הנכס</button>
+                <button type="button" class="opt" data-v="under_half">פחות מחצי משווי הנכס</button>
+                <button type="button" class="opt" data-v="about_half" data-flag="1">בערך חצי משווי הנכס</button>
+                <button type="button" class="opt" data-v="most" data-dq="1">רוב שווי הנכס</button>
+                <button type="button" class="opt" data-v="unsure" data-flag="1">לא בטוח/ה</button>
+              </div>
+              <button type="button" class="back">→ חזרה</button>
+            </div>
+
+            <div class="step" data-step="amount">
+              <div class="q-count">שאלה 3 מתוך 4</div>
+              <p class="q-title" id="q3">כמה כסף צריך כדי לסגור את החובות?</p>
+              <p class="q-hint">סכום משוער.</p>
+              <div class="opts" role="radiogroup" aria-labelledby="q3">
+                <button type="button" class="opt" data-v="under_250k" data-dq="1"><span class="nw">עד 250 אלף ₪</span></button>
+                <button type="button" class="opt" data-v="250k_500k"><span class="nw">250–500 אלף ₪</span></button>
+                <button type="button" class="opt" data-v="over_500k"><span class="nw">מעל חצי מיליון ₪</span></button>
+              </div>
+              <button type="button" class="back">→ חזרה</button>
+            </div>
+
+            <div class="step" data-step="income">
+              <div class="q-count">שאלה 4 מתוך 4</div>
+              <p class="q-title" id="q4">יש לך הכנסה קבועה?</p>
+              <p class="q-hint">משכורת, עסק, פנסיה או קצבה קבועה.</p>
+              <div class="opts" role="radiogroup" aria-labelledby="q4">
+                <button type="button" class="opt" data-v="yes">כן</button>
+                <button type="button" class="opt" data-v="no" data-dq="1">לא כרגע</button>
+              </div>
+              <button type="button" class="back">→ חזרה</button>
+            </div>
+
+            <div class="step" data-step="contact">
+              <p class="q-title">נראה שיש בסיס לבדיקה</p>
+              <p class="q-hint">לאן צ'רסלה תחזור אליך?</p>
+              <div class="field">
+                <label for="name">שם מלא</label>
+                <input id="name" name="name" autocomplete="name" required>
+                <div class="err">נא למלא שם</div>
+              </div>
+              <div class="field">
+                <label for="phone">טלפון נייד</label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" placeholder="050-0000000" required>
+                <div class="err">נא למלא מספר נייד תקין</div>
+              </div>
+              <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+              <label class="consent"><input type="checkbox" id="consent" checked> אני מאשר/ת שצ'רסלה ברנדס תחזור אליי בנוגע לפנייה</label>
+              <button class="btn" type="submit" id="submit">שלחו לבדיקה
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              </button>
+              <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>סודיות מלאה. הפרטים משמשים רק לבדיקת הפנייה.</div>
+              <button type="button" class="back">→ חזרה</button>
+            </div>
+
+            <div class="step" data-step="thanks">
+              <div class="done">
+                <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+                <h3>תודה<span id="tname"></span>! הפרטים התקבלו.</h3>
+                <p>צ'רסלה תחזור אליך בהקדם. כדאי להכין הערכה של שווי הנכס ופירוט של החובות.</p>
+              </div>
+            </div>
+
+            <div class="step" data-step="dq">
+              <div class="done">
+                <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
+                <h3>תודה על הבדיקה</h3>
+                <p>לפי התשובות, הלוואה כנגד נכס כנראה לא מתאימה לך כרגע. הפתרון דורש נכס בשווי של <span class="nw">מעל מיליון ₪</span>, צורך של <span class="nw">250 אלף ₪</span> לפחות והכנסה קבועה. אם משהו ישתנה, נשמח לבדוק שוב.</p>
+                <button type="button" class="back" id="restart">התחלה מחדש</button>
+              </div>
+            </div>
+
+          </form>
+        <p class="alt-contact">מעדיפים לדבר? <a class="call-link" href="tel:0542000003" data-track="call_form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>לשיחה עם צ'רסלה</a></p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHO IS IT FOR -->
+  <section class="band" id="fit">
+    <div class="wrap">
+      <div class="center">
+        <h2>למי זה מתאים?</h2>
+        <p>כדי לחסוך לך זמן, הנה התמונה המלאה.</p>
+      </div>
+      <div class="fit">
+        <div class="fit-card yes">
+          <h3>מתאים לך אם יש:</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>נכס בשווי <span class="nw">מעל מיליון ₪</span></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>משכנתא של <span class="nw">עד כ-60%</span> משווי הנכס, או בלי משכנתא</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>חובות של <span class="nw">250 אלף ₪</span> ומעלה</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>הכנסה קבועה</span></li>
+          </ul>
+          <p class="fit-note">הבנק סירב? יש הוצל"פ או חדלות פירעון? <b>זה לא סוף הדרך.</b></p>
+        </div>
+        <div class="fit-card no">
+          <h3>פחות מתאים אם:</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>אין נכס בבעלותך</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>הסכום הנדרש קטן</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>אין כרגע הכנסה קבועה</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <div class="center"><h2>איך זה עובד? 3 שלבים</h2></div>
+      <div class="steps">
+        <div class="s"><div class="n">1</div><h3>בדיקה ראשונית</h3><p>ממלאים את בדיקת ההתאמה, וצ'רסלה חוזרת אליך לשיחת היכרות ללא עלות.</p></div>
+        <div class="s"><div class="n">2</div><h3>תוכנית מותאמת</h3><p>בוחנים את הנכס, החובות וההכנסה, ופונים לגופים המממנים המתאימים כדי להשיג את התנאים הטובים ביותר.</p></div>
+        <div class="s"><div class="n">3</div><h3>סוגרים את החובות</h3><p>ההלוואה כנגד הנכס סוגרת את החובות, ונשאר החזר אחד. המטרה: לחזור בהמשך למערכת הבנקאית.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + TESTIMONIAL -->
+  <section class="band" id="about">
+    <div class="wrap about">
+      <div class="about-img"><img src="assets/cerasella.webp" alt="צ'רסלה ברנדס, יועצת לפתרונות אשראי" loading="lazy" width="806" height="1164"></div>
+      <div>
+        <span class="eyebrow">מי אני</span>
+        <h2>לא נרתעת מסירוב.</h2>
+        <p>אני צ'רסלה ברנדס, יועצת לפתרונות אשראי ומשכנתאות. אני עובדת מול כל הבנקים, חברות הביטוח וקרנות המימון, ומתמחה דווקא במקרים שאחרים לא מצליחים לפתור.</p>
+        <p>כל מקרה מקבל תוכנית אישית, ליווי צמוד וליווי משפטי של עורך דין מומחה בתחום.</p>
+        <blockquote class="quote">
+          <p>עברתי תקופה כלכלית קשה, על סף איבוד הבית שלי. יחד עם צ'רסלה בנינו תוכנית שיקום כלכלי, ולקחנו הלוואת גישור כנגד הנכס שלי כדי לסגור את החובות. במהלך גאוני שלה יכולתי אחרי פחות משנה לחזור למערכת הבנקאית ולקחת משכנתא.</p>
+          <cite>דוידי</cite>
+        </blockquote>
+        <p style="margin-top:24px"><a class="btn" href="#quiz" style="max-width:320px" data-track="cta_about">לבדיקת התאמה ←</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="center"><h2>שאלות נפוצות</h2></div>
+      <div class="faq">
+        <details><summary>הבנק סירב לי. עדיין יש סיכוי?</summary><p>כן. הבנקים הם לא הגופים היחידים שמממנים. יש גופים חוץ בנקאיים מפוקחים שבוחנים בעיקר את הנכס ואת היכולת להחזיר, ופחות את ההיסטוריה.</p></details>
+        <details><summary>יש לי הוצאה לפועל או עיקולים. זה אפשרי?</summary><p>ברוב המקרים כן. הלוואה כנגד נכס נועדה בדיוק למצבים כאלה: לסגור את החובות ולעצור את הלחץ.</p></details>
+        <details><summary>אני בהליך חדלות פירעון. אפשר לפנות?</summary><p>כן, אם יש לך נכס והכנסה קבועה. נבדוק את המקרה בשיחה.</p></details>
+        <details><summary>כמה עולה הבדיקה?</summary><p>הבדיקה הראשונית ללא עלות וללא התחייבות.</p></details>
+        <details><summary>הפרטים שלי נשמרים בסודיות?</summary><p>לחלוטין. הפרטים משמשים רק לבדיקת הפנייה שלך.</p></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>צ'רסלה ברנדס – פתרונות פיננסיים · שתולים 61, <span class="nw">תל אביב</span> · <a href="tel:0542000003" data-track="call_footer"><bdi class="nw" dir="ltr">054-2000003</bdi></a></p>
+      <p><a href="#">מדיניות פרטיות</a> · <a href="#">הצהרת נגישות</a></p>
+    </div>
+    <p class="legal">אי עמידה בפירעון ההלוואה עלולה לגרור חיוב בריבית פיגורים והליכי הוצאה לפועל. אישור ההלוואה ותנאיה כפופים לשיקול דעת הגוף המממן.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <a class="btn" href="#quiz" data-track="cta_sticky">לבדיקת התאמה ←</a>
+</div>
+
+<script>
+(function(){
+  // ---- Config (filled in before going live) ----
+  var WEBHOOK_URL = "https://hook.eu2.make.com/rpxbfafqxted4mi53fodeasa7ik4bq2n"; // Make webhook. Empty = local mode: lead is logged to the console only.
+
+  var form = document.getElementById('form');
+  var steps = [].slice.call(form.querySelectorAll('.step'));
+  var order = ['property','mortgage','amount','income','contact'];
+  var answers = {}, flags = {}, dq = {};
+  var idx = 0, started = false;
+  var bar = document.getElementById('bar');
+
+  function track(name, params){
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({event:name}, params||{}));
+    if (!WEBHOOK_URL) console.log('[track]', name, params||'');
+  }
+
+  function show(name){
+    steps.forEach(function(s){ s.classList.toggle('on', s.dataset.step === name); });
+    var i = order.indexOf(name);
+    bar.style.width = (i < 0 ? 100 : (i / order.length) * 100) + '%';
+    var first = form.querySelector('.step.on .opt, .step.on input, .step.on .btn');
+    if (first && started && name !== 'property') first.focus({preventScroll:true});
+  }
+
+  form.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var step = btn.closest('.step').dataset.step;
+      btn.parentNode.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); o.setAttribute('aria-checked','false'); });
+      btn.classList.add('sel'); btn.setAttribute('aria-checked','true');
+      answers[step] = btn.dataset.v;
+      dq[step] = !!btn.dataset.dq;
+      flags[step] = !!btn.dataset.flag;
+      if (!started){ started = true; track('quiz_start'); }
+      setTimeout(function(){
+        idx = order.indexOf(step) + 1;
+        if (order[idx] === 'contact'){
+          var out = Object.keys(dq).some(function(k){ return dq[k]; });
+          if (out){ track('quiz_disqualified', {answers: answers}); show('dq'); return; }
+          track('quiz_qualified_step');
+        }
+        show(order[idx]);
+      }, 180);
+    });
+  });
+
+  form.querySelectorAll('.back').forEach(function(b){
+    if (b.id === 'restart') return;
+    b.addEventListener('click', function(){ idx = Math.max(0, idx - 1); show(order[idx]); });
+  });
+  document.getElementById('restart').addEventListener('click', function(){
+    answers = {}; flags = {}; dq = {}; idx = 0;
+    form.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
+    show('property');
+  });
+
+  function validPhone(v){
+    var d = v.replace(/[^\d+]/g,'').replace(/^\+972/,'0').replace(/^972/,'0');
+    return /^05\d{8}$/.test(d) ? d : null;
+  }
+  function setBad(input, bad){
+    input.closest('.field').classList.toggle('bad', bad);
+    input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nameEl = document.getElementById('name'), phoneEl = document.getElementById('phone');
+    var name = nameEl.value.trim(), phone = validPhone(phoneEl.value);
+    setBad(nameEl, name.length < 2);
+    setBad(phoneEl, !phone);
+    if (name.length < 2){ nameEl.focus(); return; }
+    if (!phone){ phoneEl.focus(); return; }
+    if (form.elements.website.value) return; // honeypot: bots
+
+    var q = new URLSearchParams(location.search);
+    var tier = Object.keys(flags).some(function(k){ return flags[k]; }) ? 'B' : 'A';
+    var lead = {
+      name: name, phone: phone, consent: document.getElementById('consent').checked,
+      property_value: answers.property, mortgage: answers.mortgage,
+      amount_needed: answers.amount, steady_income: answers.income,
+      tier: tier,
+      utm_source: q.get('utm_source')||'', utm_medium: q.get('utm_medium')||'',
+      utm_campaign: q.get('utm_campaign')||'', utm_content: q.get('utm_content')||'',
+      utm_term: q.get('utm_term')||'', gclid: q.get('gclid')||'', fbclid: q.get('fbclid')||'',
+      page: location.href, submitted_at: new Date().toISOString()
+    };
+
+    var btn = document.getElementById('submit');
+    btn.disabled = true;
+
+    function done(){
+      document.getElementById('tname').textContent = ', ' + name.split(' ')[0];
+      // Qualified leads only. GTM tag "Ads - Qualified lead - LP" fires on this event.
+      // (Not 'generate_lead': that one is the Wix-site form conversion, so it would double count.)
+      track('qualified_lead_lp', {tier: tier});
+      // Meta: fbq('track','Lead') goes here once the pixel is added
+      show('thanks');
+      document.getElementById('quizCard').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    if (!WEBHOOK_URL){ console.log('[lead – local mode, not sent]', lead); done(); return; }
+    fetch(WEBHOOK_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(lead)})
+      .then(function(r){ if (!r.ok) throw new Error('webhook ' + r.status); done(); })
+      .catch(function(){ btn.disabled = false; alert('משהו השתבש בשליחה. אפשר לנסות שוב בעוד רגע, או ללחוץ על "לשיחה" למעלה.'); });
+  });
+
+  document.querySelectorAll('[data-track]').forEach(function(a){
+    a.addEventListener('click', function(){ track('click_' + a.dataset.track); });
+  });
+
+  // CTA links: scroll to the quiz, then a soft glow so it's clear where to start
+  var quizEl = document.getElementById('quizCard');
+  var quizSection = document.getElementById('quiz');
+  document.querySelectorAll('a[href="#quiz"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      quizEl.classList.remove('attn');
+      quizSection.scrollIntoView({behavior:'smooth', block:'start'});
+      var fired = false;
+      function glow(){
+        if (fired) return; fired = true;
+        void quizEl.offsetWidth; // restart the animation on repeat clicks
+        quizEl.classList.add('attn');
+        var first = quizEl.querySelector('.step.on .opt, .step.on input');
+        if (first) first.focus({preventScroll:true});
+        setTimeout(function(){ quizEl.classList.remove('attn'); }, 4100);
+      }
+      if ('onscrollend' in window) window.addEventListener('scrollend', glow, {once:true});
+      setTimeout(glow, 900); // fallback for browsers without scrollend
+    });
+  });
+
+  // Sticky mobile bar: hidden while the hero button or the form is on screen
+  var sticky = document.getElementById('sticky');
+  if ('IntersectionObserver' in window){
+    var seen = new Map();
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(en){ seen.set(en.target, en.isIntersecting); });
+      var anyVisible = false; seen.forEach(function(v){ if (v) anyVisible = true; });
+      sticky.classList.toggle('show', !anyVisible);
+    }, {threshold:0.1});
+    io2.observe(quizSection);
+  }
+})();
+</script>
+</body>
+</html>

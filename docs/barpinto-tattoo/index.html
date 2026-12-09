@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בר פינטו קעקועים · סטודיו פרטי בקדימה</title>
+<meta name="description" content="קעקועים בסטודיו פרטי בקדימה. ריאליזם ופיין ליין, עם סקיצה אישית לכל קעקוע. משאירים פרטים ואני חוזר אליכם.">
+<meta property="og:title" content="בר פינטו קעקועים · סטודיו פרטי">
+<meta property="og:description" content="ריאליזם ופיין ליין, עם סקיצה אישית לכל קעקוע. סטודיו פרטי בקדימה.">
+<meta property="og:image" content="assets/works/archangel.jpg">
+<link rel="preload" href="fonts/FrankRuhlLibre.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:FrankRuhl;src:url(fonts/FrankRuhlLibre.ttf) format("truetype");font-weight:300 900;font-display:swap}
+@font-face{font-family:Assistant;src:url(fonts/Assistant.ttf) format("truetype");font-weight:200 800;font-display:swap}
+:root{--white:#FFFFFF;--paper:#F7F4EF;--ink:#161412;--muted:#5E5750;--line:#E7E1D8;--or:#E4570F;--or-deep:#C2480B;--serif:FrankRuhl,"Frank Ruhl Libre",Georgia,serif;--sans:Assistant,Arial,sans-serif;--wrap:1240px;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.paper{background:var(--paper)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,64px)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:52ch;margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;border:0;background:var(--or);color:#fff;font:700 19px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--or-deep)}.btn:active{transform:scale(.98)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.mark{font:400 15px/1 var(--serif);letter-spacing:.32em;direction:ltr;white-space:nowrap}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;min-height:76px}
+.brand{grid-column:2;grid-row:1;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;text-decoration:none}
+.brand small{font:600 13px/1 var(--sans);color:var(--muted)}
+.nav{grid-column:1;grid-row:1;justify-self:start;display:flex;gap:24px}
+.end{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:14px}
+.nav a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}
+.nav a:hover{color:var(--or-deep)}
+.soc{display:flex;gap:8px}
+.ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--ink);text-decoration:none;transition:background .2s,color .2s}
+.ico:hover{background:var(--or);color:#fff}
+.ico svg{width:20px;height:20px}
+.top .btn{min-height:46px;font-size:17px;padding:0 22px}
+
+/* hero */
+.hero{padding-block:clamp(36px,6vw,84px) clamp(48px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,80px);align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tags span{font:600 14px/1 var(--sans);padding:9px 14px;border-radius:999px;background:var(--paper)}
+.tags span:first-child{background:var(--or);color:#fff}
+.hero h1{font-size:clamp(52px,7.4vw,104px);letter-spacing:-.01em}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stars{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:8px 16px 8px 10px;min-height:48px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-weight:600;color:var(--muted);text-decoration:none;transition:box-shadow .2s}
+.stars:hover{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.stars .g{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.18)}.stars .g svg{width:19px;height:19px}
+.stars b{color:var(--or);letter-spacing:2px;font-size:18px}
+.frame{position:relative;aspect-ratio:4/5;max-height:78vh;justify-self:center;width:100%;max-width:560px}
+.frame::before{content:"";position:absolute;inset:auto -18px -18px auto;width:62%;height:58%;background:var(--or);border-radius:4px}
+.frame video,.frame img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:4px;background:var(--paper)}
+
+/* lead form */
+.formband .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.card{background:#fff;border-radius:6px;padding:clamp(22px,3vw,36px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 48px -32px rgba(0,0,0,.35)}
+form{display:grid;gap:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:7px;font-weight:700;font-size:16px}
+label .opt{font-weight:400;color:var(--muted)}
+input,textarea{font:16px/1.4 var(--sans);color:var(--ink);background:var(--paper);border:1.5px solid transparent;border-radius:6px;padding:14px 14px;min-height:52px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--or);background:#fff}
+input[aria-invalid=true]{border-color:#B3261E;background:#fff}
+.err{color:#B3261E;font-size:15px;font-weight:600;margin:0}.err:empty{display:none}
+.hp{display:none}
+form .btn{width:100%;min-height:56px}
+.after{font-size:15px;color:var(--muted);text-align:center;margin:0}
+.done{display:none;text-align:center;padding:24px 8px}
+.done h3{font-size:34px;margin-bottom:8px}
+.card.sent form{display:none}.card.sent .done{display:block}
+
+/* works */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:34px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 16px/1 var(--sans);cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{position:relative;aspect-ratio:4/5;overflow:hidden;border:0;padding:0;margin:0;background:var(--paper);cursor:zoom-in;border-radius:3px;display:block;width:100%}
+.tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.001);transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .45s ease}
+.tile video{opacity:0}
+.tile.playing video{opacity:1}
+.tile .cap{position:absolute;inset:auto 0 0 0;padding:34px 14px 12px;color:#fff;font:600 15px/1.2 var(--sans);text-align:start;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0));opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.tile .badge{position:absolute;top:10px;inset-inline-start:10px;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.94);color:var(--ink);font:700 13px/1 var(--sans);padding:7px 10px;border-radius:999px}
+.tile .badge i{width:0;height:0;border-block:5px solid transparent;border-inline-end:8px solid var(--or)}
+@media (hover:hover){.tile:hover img,.tile:hover video,.tile:focus-visible img{transform:scale(1.09)}.tile:hover .cap,.tile:focus-visible .cap{opacity:1;transform:none}}
+@media (hover:none){.tile .cap{opacity:1;transform:none}}
+.tile[hidden]{display:none}
+.more{margin-top:26px;color:var(--muted);font-size:16px}
+.more a{font-weight:700;color:var(--ink)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:44px}
+.step{border-top:1.5px solid var(--ink);padding-top:22px}
+.step .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--or);color:#fff;font:700 18px/1 var(--sans);margin-bottom:16px}
+.step h3{font-size:30px;margin-bottom:10px}
+.step p{margin:0;color:var(--muted)}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.portrait{position:relative;max-width:480px;width:100%;justify-self:center}
+.portrait::before{content:"";position:absolute;inset:-18px auto auto -18px;width:55%;height:45%;background:var(--or);border-radius:4px}
+.portrait img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.05);border-radius:4px}
+.about p{margin:18px 0 0;max-width:54ch}
+
+/* location */
+.where .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.map{position:relative;aspect-ratio:16/11;border-radius:6px;overflow:hidden;background:var(--paper)}
+.where .lead+p{margin:12px 0 0}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* faq */
+.faq{max-width:860px;margin-top:36px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font:400 24px/1.3 var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:14px;height:14px;border-inline-start:2px solid var(--or);border-bottom:2px solid var(--or);transform:rotate(-45deg);transition:transform .25s}
+details[open] summary::after{transform:rotate(135deg)}
+details p{margin:0 0 22px;color:var(--muted);max-width:70ch}
+
+
+/* final */
+.final{background:var(--or-deep);color:#fff}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.final h2{font-size:clamp(44px,6vw,80px)}
+.final .lead{color:rgba(255,255,255,.88)}
+.final .card{color:var(--ink)}
+
+footer{background:var(--ink);color:#E9E3DA;padding:44px 0 110px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+footer small{color:#A8A096}
+footer .fsoc{display:flex;gap:12px}
+footer .ico{width:48px;height:48px;background:rgba(255,255,255,.1);color:#fff}
+footer .ico:hover{background:var(--or);color:#fff}
+footer .ico svg{width:22px;height:22px}
+
+/* mobile bar + floating whatsapp */
+.mbar{display:none}
+.wa{position:fixed;bottom:24px;right:24px;left:auto;z-index:45;width:62px;height:62px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px -8px rgba(0,0,0,.45);transition:transform .2s}
+.wa:hover{transform:scale(1.06)}
+.wa svg{width:32px;height:32px}
+[data-wa-off] .wa,[data-wa-off] .needs-wa{display:none!important}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,900px);width:100%;max-height:none;overflow:visible}
+dialog::backdrop{background:rgba(12,10,9,.9)}
+.lb{position:relative;display:grid;place-items:center}
+.lb img,.lb video{max-height:80vh;width:auto;max-width:100%;border-radius:4px;margin:0 auto}
+.lb p{color:#fff;text-align:center;margin:12px 0 0;font-weight:600}
+.lbb{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:22px;cursor:pointer}
+.lbb.prev{inset-inline-start:-6px}.lbb.next{inset-inline-end:-6px}
+.lbx{position:absolute;top:-6px;inset-inline-end:-6px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer;z-index:2}
+
+@media(max-width:1020px){.nav{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ .top .soc{display:none}.top .btn{display:none}
+ .hero .wrap,.formband .wrap,.about .wrap,.where .wrap,.final .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero{padding-top:18px}
+ .frame{order:-1;width:min(calc(100% - 10px),calc(min(54vh,520px)*.8));height:auto;max-height:none;margin-inline-end:10px}.frame::before{inset:auto -10px -10px auto}
+ .hero h1{font-size:clamp(42px,12vw,60px)}
+ .tags{margin-bottom:16px}.tags span{font-size:13px;padding:8px 12px}
+ .hero .row{margin-top:22px}.hero .row .btn{flex:1 1 100%}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .chips{gap:6px}.chip{padding:0 13px;font-size:15px}
+ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:20px}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .two{grid-template-columns:minmax(0,1fr)}
+ .portrait{max-width:360px}
+ .mbar{display:flex;gap:8px;position:fixed;inset:auto 0 0 0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
+ .mbar .btn{flex:1;min-height:52px}
+ .wa{bottom:calc(84px + env(safe-area-inset-bottom));right:16px;width:58px;height:58px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.tile:hover img{transform:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <nav class="nav" aria-label="ניווט">
+   <a href="#works">העבודות</a><a href="#how">איך זה עובד</a><a href="#where">מיקום</a><a href="#faq">שאלות</a>
+  </nav>
+  <a class="brand" href="#top" aria-label="בר פינטו קעקועים, לראש הדף"><span class="mark">BAR PINTO TATTOO</span><small>קעקועים ופירסינג · סטודיו פרטי</small></a>
+  <div class="end">
+  <div class="soc">
+   <a class="ico" href="https://www.instagram.com/bp._.tattoo/" target="_blank" rel="noopener" aria-label="האינסטגרם שלי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+   <a class="ico" href="https://www.tiktok.com/@bp._.tattoo" target="_blank" rel="noopener" aria-label="הטיקטוק שלי"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.1c-1.5 0-2.8-.4-4-1.1v6.3a6 6 0 1 1-6-6c.3 0 .6 0 .9.1v3.2a2.9 2.9 0 1 0 2 2.7V3h3.1z"/></svg></a>
+   <a class="ico needs-wa" data-wa href="#" target="_blank" rel="noopener" aria-label="וואטסאפ אליי"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm0 17.1c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.6zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg></a>
+  </div>
+  <a class="btn" href="#lead">לתיאום שיחת סקיצה</a>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <div class="tags"><span>סטודיו פרטי</span><span>ריאליזם ופיין ליין</span><span>קדימה</span></div>
+   <h1>קעקועים בסטודיו פרטי</h1>
+   <p class="lead">ריאליזם ופיין ליין, עם סקיצה אישית לכל קעקוע. אני בונה איתכם את הרעיון מאפס ומקעקע בסטודיו פרטי ושקט בקדימה.</p>
+   <div class="row"><a class="btn" href="#lead">לתיאום שיחת סקיצה</a><a class="btn line" href="#works">לעבודות שלי</a></div>
+   <a class="stars" href="https://www.google.com/search?q=Bp+Tattoo&amp;ludocid=11546750772143090955#lrd=0x151db77a300b621f:0xa03e4ca6638e6d0b,1,,," target="_blank" rel="noopener" aria-label="5.0 בגוגל, 14 ביקורות. לביקורות בגוגל"><span class="g" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><b aria-hidden="true">★★★★★</b><span>5.0 בגוגל · 14 ביקורות</span></a>
+  </div>
+  <div class="frame">
+   <video src="assets/hero.mp4" poster="assets/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="אני מקעקע, ועבודות שסיימתי"></video>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="works">
+ <div class="wrap">
+  <div class="head">
+   <div><h2>העבודות שלי</h2><p class="lead">עבודות אמיתיות שלי, מהאינסטגרם ומהטיקטוק. בעבודות שמסומנות "לצפייה" יש סרטון קצר מהסטנסיל ועד התוצאה.</p></div>
+   <div class="chips" role="group" aria-label="סינון לפי סגנון">
+    <button class="chip" data-f="all" aria-pressed="true">הכל</button>
+    <button class="chip" data-f="real" aria-pressed="false">ריאליזם</button>
+    <button class="chip" data-f="fine" aria-pressed="false">פיין ליין</button>
+    <button class="chip" data-f="video" aria-pressed="false">עם סרטון</button>
+   </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="more">עוד עבודות שלי <a href="https://www.instagram.com/bp._.tattoo/" target="_blank" rel="noopener">באינסטגרם</a> ו<a href="https://www.tiktok.com/@bp._.tattoo" target="_blank" rel="noopener">בטיקטוק</a>.</p>
+ </div>
+</section>
+
+<section class="band paper" id="how">
+ <div class="wrap">
+  <h2>איך זה עובד</h2>
+  <div class="steps">
+   <div class="step"><span class="n">1</span><h3>שולחים רעיון</h3><p>מה רוצים, איפה על הגוף ובערך באיזה גודל. אפשר לצרף תמונת השראה.</p></div>
+   <div class="step"><span class="n">2</span><h3>סקיצה אישית</h3><p>אני מעצב סקיצה רק בשבילכם, ומדייק אותה איתכם עד שהיא בדיוק מה שרציתם.</p></div>
+   <div class="step"><span class="n">3</span><h3>יום הקעקוע</h3><p>בסטודיו פרטי ושקט, בקצב שלכם. בסוף מקבלים הסבר איך לשמור על הקעקוע.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band about" id="bar">
+ <div class="wrap">
+  <div class="portrait"><img src="assets/bar.jpg" alt="בר פינטו" loading="lazy"></div>
+  <div>
+   <h2>נעים מאוד, אני בר</h2>
+   <p class="lead">מקעקע ריאליזם ופיין ליין.</p>
+   <p>כל קעקוע אצלי מתחיל בשיחה. אני שומע מה חשוב לכם, בונה סקיצה אישית, ומתאים אותה לגוף ולמקום. אחר כך מקעקעים בסטודיו פרטי, בלי המולה.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band paper formband" id="lead">
+ <div class="wrap">
+  <div>
+   <h2>ספרו לי מה תרצו לקעקע</h2>
+   <p class="lead">רעיון, תמונת השראה או רק כיוון כללי. משאירים פרטים, ואחזור אליכם בוואטסאפ לתיאום שיחת סקיצה.</p>
+  </div>
+  <div class="card" data-form-card></div>
+ </div>
+</section>
+
+<section class="band where" id="where">
+ <div class="wrap">
+  <div>
+   <h2>איפה זה?</h2>
+   <p class="lead">הסטודיו שלי נמצא בקדימה. מגיעים אליי גם מצורן, מנתניה ומכל השרון.</p>
+   <p>את הכתובת המדויקת אשלח לכם בוואטסאפ, אחרי שקובעים.</p>
+   <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#lead">לתיאום שיחת סקיצה</a><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=%D7%A7%D7%93%D7%99%D7%9E%D7%94" target="_blank" rel="noopener">קדימה במפה</a></div>
+  </div>
+  <div class="map" aria-hidden="true">
+   <svg viewBox="0 0 320 220" direction="ltr" style="direction:ltr">
+    <rect width="320" height="220" fill="#EFE9E0"/>
+    <path d="M0 40 C 80 60, 120 20, 200 46 S 300 30, 320 50" fill="none" stroke="#fff" stroke-width="9"/>
+    <path d="M60 220 C 80 150, 150 130, 170 90 S 230 20, 250 0" fill="none" stroke="#fff" stroke-width="12"/>
+    <path d="M0 150 C 90 140, 180 170, 320 140" fill="none" stroke="#fff" stroke-width="7"/>
+    <path d="M24 0 L 0 34 L 0 0z" fill="#D9E4EA"/>
+    <text x="67" y="61" text-anchor="start" font-family="Assistant,Arial" font-size="13" font-weight="700" fill="#5E5750">נתניה</text>
+    <circle cx="58" cy="56" r="5" fill="#5E5750"/>
+    <circle cx="186" cy="112" r="34" fill="#E4570F" opacity=".14"/>
+    <circle cx="186" cy="112" r="20" fill="#E4570F" opacity=".22"/>
+    <path d="M186 84c-11 0-19 8-19 18 0 14 19 30 19 30s19-16 19-30c0-10-8-18-19-18z" fill="#E4570F"/>
+    <circle cx="186" cy="102" r="7" fill="#fff"/>
+    <text x="186" y="160" text-anchor="middle" font-family="Assistant,Arial" font-size="16" font-weight="700" fill="#161412">קדימה</text>
+    <circle cx="246" cy="104" r="4.5" fill="#5E5750"/>
+    <text x="254" y="109" text-anchor="start" font-family="Assistant,Arial" font-size="12" font-weight="700" fill="#5E5750">צורן</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="band paper" id="faq">
+ <div class="wrap">
+  <h2>שאלות לפני שקובעים</h2>
+  <div class="faq">
+   <details><summary>כמה עולה קעקוע?</summary><p>המחיר תלוי בגודל, באזור בגוף ובכמות הפרטים. שולחים לי רעיון ומקבלים הצעת מחיר מסודרת לפני שמתחילים.</p></details>
+   <details><summary>אפשר להביא רעיון משלי?</summary><p>כן. אפשר להביא רעיון, תמונת השראה או רק כיוון כללי, ואני בונה מזה סקיצה אישית.</p></details>
+   <details><summary>אני עושה קעקוע ראשון. זה מתאים לי?</summary><p>כן. בשיחת הסקיצה עוברים על הכל: הרעיון, הגודל, המקום בגוף ומה מצפה לכם ביום הקעקוע.</p></details>
+   <details><summary>יש גם פירסינג?</summary><p>כן, אני עושה גם פירסינג. כתבו בטופס מה מעניין אתכם ואחזור אליכם.</p></details>
+   <details><summary>איפה הסטודיו?</summary><p>סטודיו פרטי בקדימה, ליד צורן ונתניה. את הכתובת המדויקת אשלח לכם בוואטסאפ אחרי שקובעים.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="band final" id="final">
+ <div class="wrap">
+  <div>
+   <h2>מוכנים לקעקוע הבא?</h2>
+   <p class="lead">משאירים פרטים, ואחזור אליכם בוואטסאפ לתיאום שיחת סקיצה.</p>
+  </div>
+  <div class="card" data-form-card data-src="final"></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><div class="mark" style="color:#fff">BAR PINTO TATTOO</div><small>בר פינטו · קעקועים ופירסינג · סטודיו פרטי בקדימה</small></div>
+  <div class="fsoc"><a class="ico" href="https://www.instagram.com/bp._.tattoo/" target="_blank" rel="noopener" aria-label="האינסטגרם שלי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a class="ico" href="https://www.tiktok.com/@bp._.tattoo" target="_blank" rel="noopener" aria-label="הטיקטוק שלי"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.1c-1.5 0-2.8-.4-4-1.1v6.3a6 6 0 1 1-6-6c.3 0 .6 0 .9.1v3.2a2.9 2.9 0 1 0 2 2.7V3h3.1z"/></svg></a><a class="ico needs-wa" data-wa href="#" target="_blank" rel="noopener" aria-label="וואטסאפ אליי"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm0 17.1c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.6zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg></a></div>
+ </div>
+</footer>
+
+<div class="mbar"><a class="btn" href="#lead">לתיאום שיחת סקיצה</a></div>
+<a class="wa needs-wa" data-wa href="#" target="_blank" rel="noopener" aria-label="וואטסאפ אליי"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm0 17.1c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.6zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg></a>
+
+<dialog id="lb" aria-label="עבודה בגדול">
+ <div class="lb">
+  <button class="lbx" type="button" aria-label="סגירה">✕</button>
+  <button class="lbb prev" type="button" aria-label="העבודה הקודמת">›</button>
+  <div id="lbm"></div>
+  <button class="lbb next" type="button" aria-label="העבודה הבאה">‹</button>
+ </div>
+ <p id="lbt"></p>
+</dialog>
+
+<!-- static copy so Netlify Forms detects the form at deploy; the visible forms are cloned from the template below -->
+<form name="bar-lead" data-netlify="true" netlify-honeypot="bot-field" hidden>
+ <input type="hidden" name="form-name" value="bar-lead"><input name="bot-field"><input name="source"><input name="utm_source"><input name="utm_medium"><input name="utm_campaign"><input name="utm_content"><input name="fbclid">
+ <input name="name"><input name="phone" type="tel"><textarea name="idea"></textarea>
+</form>
+
+<template id="formtpl">
+ <form name="bar-lead" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+  <input type="hidden" name="form-name" value="bar-lead">
+  <input type="hidden" name="source" value="">
+  <input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_medium" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="utm_content" value=""><input type="hidden" name="fbclid" value="">
+  <p class="hp"><label>לא למילוי <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <div class="two">
+   <label>שם מלא<input name="name" autocomplete="name" required></label>
+   <label>טלפון נייד<input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required></label>
+  </div>
+  <label><span>מה תרצו לקעקע? <span class="opt">(לא חובה)</span></span><textarea name="idea" placeholder="למשל: אריה בריאליזם על הזרוע, בערך בגודל כף יד"></textarea></label>
+  <p class="err" role="alert" aria-live="assertive"></p>
+  <button class="btn" type="submit">לתיאום שיחת סקיצה</button>
+  <p class="after">אחזור אליכם בוואטסאפ. בלי התחייבות.</p>
+ </form>
+ <div class="done" tabindex="-1"><h3>תודה, קיבלתי!</h3><p>אחזור אליכם בוואטסאפ בהקדם לתיאום שיחת סקיצה.</p></div>
+</template>
+
+<script>
+{
+/* ---- settings: Bar's WhatsApp chat link (from his Instagram bio). Empty = WhatsApp buttons hidden ---- */
+const WA_LINK = 'https://wa.me/message/DDYQ6GHDQPOMD1';
+
+const WORKS = [
+ ['archangel','מלאך, חצי שרוול','real',0],['time','שעון, מצפן ומלאך','real',1],['trident','טריידנט על השוק','fine',1],['poseidon','פוסידון על האמה','real',0],
+ ['elephant','פיל על השוק','real',1],['geisha','גיישה וסמוראי','real',0],['koi','דגי קוי על הכתף','fine',1],['wolf','זאב על הגב','real',1],
+ ['anubis','אנוביס ועין הורוס','real',0],['scorpion','עקרב על האמה','fine',1],['wild','טיגריס וסוס','real',0],['crab','סרטן על השוק','fine',1],
+ ['corpsebride','כלת הרפאים','real',0],['wings','כנפיים מעל המרפק','fine',1],['japanese','יפני, אמה','real',0],['dragonfly','שפירית וורדים','fine',0],
+ ['nomercy','צ׳יקאנו, כף יד','real',0],['love','כיתוב ואותיות','fine',0]
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid = document.getElementById('grid');
+grid.innerHTML = WORKS.map(([id,t,c,v],i) => `<button class="tile" type="button" data-i="${i}" data-c="${c}" data-v="${v}" aria-label="${esc(t)}${v?', עם סרטון':''}">
+ <img src="assets/works/${id}.jpg" alt="${esc(t)}" loading="lazy" decoding="async">
+ ${v?`<video muted loop playsinline preload="none" data-src="assets/works/${id}.mp4"></video><span class="badge"><i></i>לצפייה</span>`:''}
+ <span class="cap">${esc(t)}</span></button>`).join('');
+
+/* hover video: desktop plays on hover, touch plays when the tile is in view */
+const canHover = matchMedia('(hover:hover)').matches;
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const startV = tile => { const v = tile.querySelector('video'); if (!v || reduce) return;
+  if (!v.src) v.src = v.dataset.src; v.currentTime = 0;
+  const p = v.play(); if (p) p.then(() => tile.classList.add('playing')).catch(() => {}); };
+const stopV = tile => { const v = tile.querySelector('video'); if (!v) return; tile.classList.remove('playing'); v.pause(); };
+const vtiles = [...grid.querySelectorAll('.tile[data-v="1"]')];
+if (canHover) {
+  vtiles.forEach(t => { t.addEventListener('mouseenter', () => startV(t)); t.addEventListener('mouseleave', () => stopV(t));
+    t.addEventListener('focus', () => startV(t)); t.addEventListener('blur', () => stopV(t)); });
+} else if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.intersectionRatio > .6 ? startV(e.target) : stopV(e.target)), {threshold:[0,.6,1]});
+  vtiles.forEach(t => io.observe(t));
+}
+
+/* filters */
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const f = b.dataset.f;
+  grid.querySelectorAll('.tile').forEach(t => { t.hidden = !(f === 'all' || (f === 'video' ? t.dataset.v === '1' : t.dataset.c === f)); });
+}));
+
+/* lightbox */
+const lb = document.getElementById('lb'), lbm = document.getElementById('lbm'), lbt = document.getElementById('lbt');
+let cur = 0;
+const visible = () => [...grid.querySelectorAll('.tile:not([hidden])')].map(t => +t.dataset.i);
+const show = i => { cur = i; const [id,t,,v] = WORKS[i];
+  lbm.innerHTML = v ? `<video src="assets/works/${id}.mp4" poster="assets/works/${id}.jpg" autoplay muted loop playsinline controls></video>` : `<img src="assets/works/${id}.jpg" alt="${esc(t)}">`;
+  lbt.textContent = t; };
+const step = d => { const list = visible(); const k = list.indexOf(cur); show(list[(k + d + list.length) % list.length]); };
+grid.addEventListener('click', e => { const t = e.target.closest('.tile'); if (!t) return; show(+t.dataset.i); lb.showModal(); });
+lb.querySelector('.lbx').addEventListener('click', () => lb.close());
+lb.querySelector('.prev').addEventListener('click', () => step(-1));
+lb.querySelector('.next').addEventListener('click', () => step(1));
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('close', () => { lbm.innerHTML = ''; });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(1); if (e.key === 'ArrowRight') step(-1); });
+
+/* WhatsApp */
+if (WA_LINK) document.querySelectorAll('[data-wa]').forEach(a => a.href = WA_LINK);
+else document.body.setAttribute('data-wa-off', '');
+
+/* forms: Netlify Forms on the live site, inline thanks in previews */
+const tpl = document.getElementById('formtpl');
+const q = new URLSearchParams(location.search);
+const LIVE = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !/claude/.test(location.hostname);
+document.querySelectorAll('[data-form-card]').forEach(card => {
+  card.appendChild(tpl.content.cloneNode(true));
+  const f = card.querySelector('form'), err = card.querySelector('.err');
+  f.source.value = card.dataset.src || 'top';
+  ['utm_source','utm_medium','utm_campaign','utm_content','fbclid'].forEach(k => { if (q.get(k)) f[k].value = q.get(k); });
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); err.textContent = '';
+    const name = f.name.value.trim(), phone = f.phone.value.replace(/[\s-]/g, '');
+    f.name.setAttribute('aria-invalid', !name); f.phone.setAttribute('aria-invalid', !/^(\+972|0)5\d{8}$/.test(phone));
+    if (!name) { err.textContent = 'נא לכתוב שם.'; f.name.focus(); return; }
+    if (!/^(\+972|0)5\d{8}$/.test(phone)) { err.textContent = 'נא לכתוב מספר נייד תקין, למשל 050-1234567.'; f.phone.focus(); return; }
+    const btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'שולחים...';
+    if (!LIVE) { card.classList.add('sent'); card.querySelector('.done').focus(); return; }
+    try {
+      const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(f)).toString()});
+      if (!r.ok) throw new Error(r.status);
+      location.href = '/thank-you/';
+    } catch (x) { btn.disabled = false; btn.textContent = 'לתיאום שיחת סקיצה'; err.textContent = 'משהו לא עבד. נסו שוב בעוד רגע.'; }
+  });
+});
+}
+</script>
+</body>
+</html>

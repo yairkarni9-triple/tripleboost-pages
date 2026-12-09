@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>גינות גג ומרפסות | נוי-לי פרויקטים</title>
+<meta name="description" content="תכנון והקמה של גינות גג, מרפסות פנטהאוז, ומרפסות שמש. בינוי וגינון בצוות אחד: אדניות, ניקוז, השקיה אוטומטית, תאורה ופרגולות. נוי-לי פרויקטים, מאז 1994.">
+<link rel="icon" href="https://www.noyli.co.il/wp-content/uploads/2024/05/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/roof-city.jpg">
+<!-- Google Tag Manager: GTM-WN9MQQVK (Google Ads 626-715-1044 conversions: form = cf7_submit event, phone = tel: link click) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WN9MQQVK');</script>
+<!-- End Google Tag Manager -->
+<style>
+:root{
+  --white:#ffffff;
+  --sage:#f3f5ef;
+  --sage-2:#e8ece2;
+  --line:#e2e6dc;
+  --ink:#17271c;
+  --text:#3b443b;
+  --muted:#6d756b;
+  --forest:#1f3a26;
+  --moss:#3c5542;
+  --olive:#79950b;
+  --leaf:#80b541;
+  --font:'IBM Plex Sans Hebrew',system-ui,sans-serif;
+  --wrap:1200px;
+  --pad:clamp(20px,4vw,48px);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--font);color:var(--text);background:var(--white);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{color:var(--ink);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.8vw,48px);font-weight:300}
+h2 b{font-weight:500;color:var(--forest)}
+.kicker{display:inline-flex;align-items:center;gap:12px;font-size:13.5px;font-weight:500;color:var(--olive);letter-spacing:.06em}
+.kicker::before{content:"";width:24px;height:1px;background:var(--olive)}
+.section{padding:clamp(76px,10vw,128px) 0}
+.head{max-width:680px;margin-bottom:clamp(40px,5vw,64px)}
+.head h2{margin-top:16px}
+.head p{margin-top:18px;color:var(--muted);font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;font-family:inherit;font-size:16px;font-weight:500;border:1px solid transparent;border-radius:999px;cursor:pointer;transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease)}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .25s var(--ease)}
+.btn-primary{background:var(--forest);color:#fff}
+.btn-primary:hover{background:var(--moss)}
+.btn-primary:hover svg{transform:translateX(-4px)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-ghost:hover{border-color:var(--moss)}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hdr.scrolled{border-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;gap:28px}
+.logo img{height:54px;width:auto}
+.nav{display:flex;gap:32px;font-size:15px}
+.nav a{padding:6px 0;border-bottom:1px solid transparent;transition:border-color .25s}
+.nav a:hover{border-color:var(--leaf)}
+.hdr-cta{display:flex;align-items:center;gap:20px}
+.hdr-phone{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--ink);direction:ltr}
+.hdr-phone svg{width:16px;height:16px;color:var(--olive)}
+.hdr .btn{min-height:44px;padding:0 22px;font-size:15px}
+
+/* hero */
+.hero{padding:clamp(36px,5vw,72px) 0 0}
+.hero-top{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,80px);align-items:end}
+.hero h1{font-size:clamp(40px,5vw,70px);font-weight:300;line-height:1.04;letter-spacing:-.025em;margin-top:20px}
+.hero h1 b{display:block;font-weight:500;color:var(--forest)}
+.hero-lead{font-size:clamp(17px,1.4vw,19px);max-width:42ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.spaces{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.spaces span{font-size:14px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--moss);background:var(--sage)}
+.hero-media{margin-top:clamp(36px,5vw,60px);position:relative}
+.hero-media img{border-radius:4px}
+.hero-media figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:14px;color:var(--muted)}
+.hero-media figcaption b{color:var(--ink);font-weight:500}
+
+.facts{margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:30px 24px;border-left:1px solid var(--line)}
+.fact:last-child{border-left:0}
+.fact strong{display:block;font-size:clamp(32px,3.4vw,44px);font-weight:200;color:var(--forest);line-height:1;direction:ltr;text-align:right}
+.fact span{display:block;margin-top:10px;font-size:15px;color:var(--muted)}
+
+/* three spaces */
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.4vw,32px)}
+.type figure{overflow:hidden;border-radius:4px;background:var(--sage)}
+.type img{transition:transform 1.2s var(--ease)}
+.type:hover img{transform:scale(1.03)}
+.type .tag{display:block;margin-top:22px;font-size:13px;color:var(--olive);font-weight:500;letter-spacing:.04em}
+.type h3{font-size:24px;font-weight:500;margin:6px 0 10px}
+.type p{font-size:16px;color:var(--muted)}
+.type ul{list-style:none;margin-top:16px;border-top:1px solid var(--line)}
+.type li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;display:grid;grid-template-columns:20px 1fr;gap:8px}
+.type li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--leaf);margin-top:10px}
+
+/* height = different */
+.height{background:var(--sage)}
+.height-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.height-top h2{margin-top:16px}
+.quote{font-size:clamp(20px,2vw,25px);font-weight:300;color:var(--forest);line-height:1.5;border-right:2px solid var(--leaf);padding-right:24px}
+.quote small{display:block;margin-top:10px;font-size:14px;color:var(--muted);font-weight:400}
+.issues{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.issue{background:#fff;padding:34px 30px 36px}
+.issue .n{font-size:13px;color:var(--olive);font-weight:500}
+.issue svg{width:36px;height:36px;color:var(--moss);margin:18px 0 20px}
+.issue h3{font-size:20px;margin-bottom:8px}
+.issue .q{font-size:15px;color:var(--muted);margin-bottom:12px}
+.issue p{font-size:15.5px}
+
+/* build list */
+.build{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,5vw,80px);align-items:center}
+.build-media{display:grid;grid-template-columns:1fr;gap:14px}
+.build-media img{border-radius:4px}
+
+.blist{list-style:none;margin-top:30px;columns:2;column-gap:36px}
+.blist li{break-inside:avoid;padding:16px 0;border-top:1px solid var(--line)}
+.blist b{display:block;color:var(--ink);font-weight:500;font-size:17px}
+.blist span{font-size:15px;color:var(--muted)}
+
+/* gallery */
+.gal{columns:3;column-gap:18px}
+.gal figure{break-inside:avoid;margin-bottom:18px;background:var(--sage);border-radius:4px;overflow:hidden}
+.gal figcaption{padding:12px 4px 2px;background:#fff;font-size:14.5px;color:var(--ink);font-weight:500}
+.gal figcaption span{color:var(--muted);font-weight:400}
+
+/* process */
+.process{background:var(--sage)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.step{padding-top:26px;border-top:1px solid var(--moss)}
+.step .num{font-size:46px;font-weight:200;color:var(--forest);line-height:1;display:block;margin-bottom:18px}
+.step h3{font-size:19px;margin-bottom:8px}
+.step p{font-size:15.5px}
+
+/* about */
+.about{display:grid;grid-template-columns:4fr 7fr;gap:clamp(32px,6vw,96px);align-items:center}
+.about-photo{max-width:400px}
+.about-photo img{border-radius:4px}
+.about-photo figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
+.about-photo figcaption b{color:var(--ink);font-weight:500}
+.about h2{margin:16px 0 24px}
+.about p{font-size:18px;margin-bottom:16px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips span{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;color:var(--ink)}
+
+/* faq */
+.faq{max-width:860px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:18.5px;font-weight:500;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:28px;height:28px;flex:none;border:1px solid var(--line);border-radius:50%;position:relative;transition:transform .3s var(--ease),border-color .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;top:50%;left:50%;width:10px;height:1.5px;background:var(--moss);transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s var(--ease)}
+.faq details[open] summary i{border-color:var(--leaf)}
+.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq details p{padding:0 0 24px;max-width:70ch;color:var(--text)}
+
+/* contact */
+.contact{border-top:1px solid var(--line)}
+.contact-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,96px);align-items:start}
+.contact h2{margin:16px 0 20px}
+.contact-lead{font-size:18px;color:var(--muted);max-width:40ch}
+.call{margin-top:34px;display:flex;align-items:center;gap:18px;background:var(--forest);color:#fff;padding:18px 22px;border-radius:6px;transition:background .25s var(--ease)}
+.call:hover{background:var(--moss)}
+.call .ic{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
+.call .ic svg{width:22px;height:22px;color:#c9e39a}
+.call small{display:block;font-size:14px;color:#c6d4c0;line-height:1.3}
+.call strong{display:block;font-size:clamp(24px,2.4vw,29px);font-weight:500;direction:ltr;text-align:right;line-height:1.25}
+.call .go{margin-right:auto;width:22px;height:22px;color:#c9e39a}
+.alt-phone{margin-top:12px;font-size:15px;color:var(--muted)}
+.alt-phone a{color:var(--ink);border-bottom:1px solid var(--line);direction:ltr;display:inline-block}
+.next{margin-top:38px;padding-top:26px;border-top:1px solid var(--line);list-style:none;display:grid;gap:14px;counter-reset:n}
+.next-t{font-size:14px;font-weight:500;color:var(--olive)}
+.next li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;font-size:16px}
+.next li::before{content:counter(n);width:26px;height:26px;border:1px solid var(--leaf);border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--moss)}
+.form{background:var(--sage);padding:clamp(26px,4vw,44px);border-radius:6px}
+.form h3{font-size:23px;margin-bottom:6px}
+.form .sub{font-size:15px;color:var(--muted);margin-bottom:24px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:14px;font-weight:500;color:var(--ink);margin-bottom:7px}
+.field label em{font-style:normal;color:var(--olive)}
+.field input,.field select,.field textarea{width:100%;font-family:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 14px;min-height:50px;transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--moss);outline:none;box-shadow:0 0 0 3px rgba(121,149,11,.16)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick label{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;background:#fff;border:1px solid var(--line);border-radius:4px;font-size:15px;font-weight:400;color:var(--ink);cursor:pointer;margin:0;transition:border-color .2s,background .2s}
+.pick input{width:16px;height:16px;min-height:0;accent-color:var(--forest);flex:none}
+.pick label:has(input:checked){border-color:var(--moss);background:#fbfcf8}
+.field .err{display:none;font-size:13px;color:#b23b2a;margin-top:6px}
+.field.bad input{border-color:#b23b2a}
+.field.bad .err{display:block}
+.form .btn{width:100%;margin-top:6px;min-height:58px;font-size:17px;font-weight:600}
+.form .note{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+.thanks{display:none;text-align:center;padding:40px 10px}
+.thanks svg{width:54px;height:54px;color:var(--leaf);margin:0 auto 16px}
+.thanks h3{font-size:26px;margin-bottom:10px}
+
+/* footer */
+.ftr{background:var(--forest);color:#b8c6b3;padding:52px 0 32px;font-size:15px}
+.ftr .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.ftr img{height:54px;width:auto}
+.ftr nav{display:flex;flex-wrap:wrap;gap:24px}
+.ftr nav a:hover{color:#fff}
+.ftr .copy{flex-basis:100%;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.mbar{position:fixed;z-index:60;left:50%;bottom:22px;transform:translateX(-50%);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.mbar .btn{min-height:58px;padding:0 34px;font-size:17px;font-weight:600;background:var(--forest);box-shadow:0 14px 34px -10px rgba(23,39,28,.55);white-space:nowrap;animation:pulse 2.6s var(--ease) 1.5s infinite}
+.mbar .btn:hover{background:var(--moss)}
+.mbar.hide{opacity:0;pointer-events:none;transform:translate(-50%,16px)}
+@keyframes pulse{0%,100%{box-shadow:0 14px 34px -10px rgba(23,39,28,.55),0 0 0 0 rgba(128,181,65,.55)}60%{box-shadow:0 14px 34px -10px rgba(23,39,28,.55),0 0 0 12px rgba(128,181,65,0)}}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.type img,.btn svg{transition:none}.mbar .btn{animation:none}}
+
+@media (max-width:1040px){
+  .nav{display:none}
+  .issues{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr);row-gap:40px}
+}
+@media (max-width:860px){
+  body{font-size:16px}
+  .hdr .wrap{height:68px}
+  .logo img{height:42px}
+  .hdr-phone,.hdr .btn{display:none}
+  .hero-top,.height-top,.build,.about,.contact-grid{grid-template-columns:1fr}
+  .types{grid-template-columns:1fr;gap:48px}
+  .facts .wrap{grid-template-columns:repeat(2,1fr);padding:0}
+  .fact{padding:24px var(--pad)}
+  .fact:nth-child(2){border-left:0}
+  .fact:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .gal{columns:2;column-gap:12px}
+  .gal figure{margin-bottom:12px}
+  .about-photo{max-width:320px}
+  .row{grid-template-columns:1fr;gap:0}
+  .mbar{left:0;right:0;bottom:0;transform:none;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+  .mbar.hide{transform:translateY(16px)}
+  .mbar .btn{width:100%;min-height:56px;padding:0 16px}
+  body{padding-bottom:80px}
+}
+@media (max-width:560px){
+  .issues{grid-template-columns:1fr}
+  .issue{padding:28px 22px}
+  .steps{grid-template-columns:1fr}
+  .blist{columns:1}
+  .gal{columns:1}
+  .pick{grid-template-columns:1fr}
+  .hero-media figcaption span:last-child{display:none}
+}
+.mat{background:var(--sage)}
+.mat-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(36px,5vw,56px)}
+.mat h2{font-size:clamp(30px,3.8vw,46px);margin-top:16px}
+.mat-head p{font-size:18px;color:var(--text);max-width:48ch}
+.mat-list{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-right:1px solid var(--line);background:#fff}
+.mat-list li{padding:28px 22px 30px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mat-list b{display:block;font-size:20px;font-weight:500;color:var(--forest);margin-bottom:6px}
+.mat-list span{font-size:15px;color:var(--muted)}
+@media (max-width:860px){.mat-head{grid-template-columns:1fr}.mat-list{grid-template-columns:repeat(2,1fr)}.mat-list li:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WN9MQQVK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
+    <symbol id="i-layers" viewBox="0 0 36 36"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 22l14 7 14-7"/><path d="M4 16l14 7 14-7"/><path d="M4 10l14-6 14 6-14 7z"/></g></symbol>
+    <symbol id="i-drop" viewBox="0 0 36 36"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M18 4c5 7 9 11.5 9 17a9 9 0 0 1-18 0c0-5.5 4-10 9-17z"/><path d="M13 22a5 5 0 0 0 5 5"/></g></symbol>
+    <symbol id="i-wind" viewBox="0 0 36 36"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 13h18a4 4 0 1 0-4-4"/><path d="M4 19h24a4 4 0 1 1-4 4"/><path d="M4 25h11"/></g></symbol>
+    <symbol id="i-timer" viewBox="0 0 36 36"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="18" cy="20" r="12"/><path d="M18 13v7l5 3M14 4h8"/></g></symbol>
+    <symbol id="i-bulb" viewBox="0 0 36 36"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M13 25h10M14 29h8M18 4a9 9 0 0 0-5 16.5V25h10v-4.5A9 9 0 0 0 18 4z"/></g></symbol>
+    <symbol id="i-building" viewBox="0 0 36 36"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 32V5h14v27M22 13h7v19M4 32h28"/><path d="M12 10h2M16 10h2M12 15h2M16 15h2M12 20h2M16 20h2M14 32v-6h2v6"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="hdr" id="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="נוי-לי פרויקטים, לראש העמוד"><img src="assets/logo.jpg" alt="נוי-לי פרויקטים: בינוי, פיתוח, גינון" width="1058" height="589"></a>
+    <nav class="nav" aria-label="ניווט ראשי">
+      <a href="#spaces">גג, פנטהאוז, מרפסת</a>
+      <a href="#height">תכנון לגובה</a>
+      <a href="#faq">שאלות</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="hdr-phone" href="tel:0544964501"><svg><use href="#phone"/></svg>054-496-4501</a>
+      <a class="btn btn-primary" href="#contact">פגישת ייעוץ</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <span class="kicker rv">גינות גג · מרפסות פנטהאוז · מרפסות שמש</span>
+        <h1 class="rv d1">גינות גג ומרפסות.<b>תכנון והקמה מקצה לקצה.</b></h1>
+      </div>
+      <div>
+        <p class="hero-lead rv d2">גינה על גג או במרפסת מחייבת תכנון הנדסי לצד תכנון הגינה: עומסים, איטום, ניקוז, השקיה וחשמל. נוי-לי פרויקטים מבצעת את שני התחומים בצוות אחד, מאז 1994.</p>
+        <div class="hero-actions rv d3">
+          <a class="btn btn-primary" href="#contact">לתיאום פגישת ייעוץ <svg><use href="#arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#spaces">לפתרונות שלנו</a>
+        </div>
+        <div class="spaces rv d3"><span>דירת גג</span><span>פנטהאוז</span><span>מרפסת שמש</span><span>מרפסת סגורה</span></div>
+      </div>
+    </div>
+    <figure class="hero-media rv">
+      <img src="assets/roof-city.jpg" alt="גינת גג בפנטהאוז: אדניות עץ כהות עם צמחייה פורחת וצמחים נשפכים, מול נוף העיר" width="1800" height="1012" fetchpriority="high">
+      <figcaption><span><b>גינת גג בפנטהאוז</b> · אדניות בהתאמה, השקיה ותאורה</span><span>כל התמונות מעבודות של נוי-לי</span></figcaption>
+    </figure>
+  </div>
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact rv"><strong>1994</strong><span>שנת ההקמה</span></div>
+      <div class="fact rv d1"><strong>+1,000</strong><span>גינות שהקמנו</span></div>
+      <div class="fact rv d2"><strong>3</strong><span>דורות של גננים</span></div>
+      <div class="fact rv d3"><strong>1</strong><span>צוות לבינוי ולגינון</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="spaces" aria-labelledby="sp-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker rv">גג · פנטהאוז · מרפסת</span>
+      <h2 id="sp-h" class="rv d1">פתרון מותאם <b>לכל מרחב</b></h2>
+      <p class="rv d2">לכל מרחב תנאי חשיפה, עומס ושימוש שונים. התכנון נעשה בהתאם לנתוני השטח בפועל.</p>
+    </div>
+    <div class="types">
+      <article class="type rv">
+        <figure><img src="assets/roof-view.jpg" alt="אדניות עץ גבוהות עם צמחייה פורחת על גג מול קו הרקיע" width="1600" height="900" loading="lazy"></figure>
+        <span class="tag">גג ודירת גג</span>
+        <h3>חשיפה מלאה לשמש ולרוח</h3>
+        <p>גינה שמוקמת מעל מבנה מגורים, ונדרשים בה תכנון עומסים, שמירה על האיטום וניקוז מבוקר.</p>
+        <ul><li>אדניות על גבי הריצוף, ללא פגיעה באיטום</li><li>מצע קל וניקוז מתוכנן לכל אדנית</li><li>צמחייה עמידה לשמש ולרוח</li></ul>
+      </article>
+      <article class="type rv d1">
+        <figure><img src="assets/penthouse-planters.jpg" alt="מרפסת פנטהאוז רחבה עם אדניות עץ בהירות ועצים צעירים מול נוף פתוח" width="1400" height="1050" loading="lazy"></figure>
+        <span class="tag">מרפסת פנטהאוז</span>
+        <h3>מרחב אירוח פתוח</h3>
+        <p>מרחב לאירוח ולשהייה לאורך כל השנה, הכולל הצללה, פרטיות ותאורה.</p>
+        <ul><li>פרגולה, דק ופינות ישיבה</li><li>צמחייה ליצירת פרטיות</li><li>תאורה מתוכננת לערב</li></ul>
+      </article>
+      <article class="type rv d2">
+        <figure><img src="assets/balcony-front.jpg" alt="אדניות מעקה עם פרחים סגולים וצמחים נשפכים על חזית מרפסת" width="1100" height="729" loading="lazy"></figure>
+        <span class="tag">מרפסת שמש ומרפסת סגורה</span>
+        <h3>פתרונות למרחב מצומצם</h3>
+        <p>ניצול הקירות והמעקות לגינון, כך שהרצפה נשארת פנויה לשימוש.</p>
+        <ul><li>אדניות תלויות ואדניות קיר</li><li>אדניות מעקה ואדניות צרות לאורך הקיר</li><li>צמחים לצל חלקי ולמרפסת סגורה</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section height" id="height" aria-labelledby="h-h">
+  <div class="wrap">
+    <div class="height-top">
+      <div>
+        <span class="kicker rv">תכנון לגובה</span>
+        <h2 id="h-h" class="rv d1">בינוי וגינון<br><b>באחריות צוות אחד.</b></h2>
+      </div>
+      <p class="quote rv d2">גינה בגובה נמדדת לאורך זמן: לאחר עונת קיץ, עונת חורף ורוחות חזקות. לכן כל שלב בה מתוכנן מראש.</p>
+    </div>
+    <div class="issues">
+      <div class="issue rv"><span class="n">01</span><svg><use href="#i-layers"/></svg><h3>משקל ואיטום</h3><p>בדיקת הגג לפני התכנון, שימוש במצע גידול קל ואדניות המוצבות מעל שכבת האיטום, ללא חדירה אליה.</p></div>
+      <div class="issue rv d1"><span class="n">02</span><svg><use href="#i-drop"/></svg><h3>ניקוז מבוקר</h3><p>שכבת ניקוז ומוצא מים בכל אדנית, והכוונת המים העודפים אל נקודות הניקוז הקיימות.</p></div>
+      <div class="issue rv d2"><span class="n">03</span><svg><use href="#i-wind"/></svg><h3>רוח ושמש מלאה</h3><p>בחירת צמחייה לפי כיוון, גובה ועוצמת רוח, וקיבוע עצים, פרגולות ואדניות לעמידה בתנאי מזג אוויר קיצוניים.</p></div>
+      <div class="issue rv"><span class="n">04</span><svg><use href="#i-timer"/></svg><h3>השקיה אוטומטית</h3><p>מחשב השקיה וטפטוף לכל אדנית, בכיוון עונתי, כך שהגינה מושקית גם בהיעדרכם.</p></div>
+      <div class="issue rv d1"><span class="n">05</span><svg><use href="#i-bulb"/></svg><h3>תשתיות מים וחשמל</h3><p>תכנון נקודות מים וחשמל להשקיה ולתאורה כחלק מתכנון הגינה, והתקנת תאורת מתח נמוך לפני השתילה.</p></div>
+      <div class="issue rv d2"><span class="n">06</span><svg><use href="#i-building"/></svg><h3>עבודה בבניין מאוכלס</h3><p>תיאום מראש של העלאת החומרים ושעות העבודה, הגנה על השטחים המשותפים וניקיון בסיום כל יום עבודה.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="b-h">
+  <div class="wrap build">
+    <div class="build-media rv">
+            <img src="assets/roof-corner.jpg" alt="פינת מרפסת גג עם אדניות כהות, עצים וצמחים פורחים" width="1600" height="900" loading="lazy">
+    </div>
+    <div>
+      <span class="kicker rv">תחומי עבודה</span>
+      <h2 class="rv d1">כל מרכיבי הגינה, <b>תחת קורת גג אחת.</b></h2>
+      <ul class="blist rv d2">
+        <li><b>אדניות בייצור עצמי</b><span>אלומיניום, מתכת, עץ, אבן ופלסטיק, בהתאמה למידות המרפסת</span></li>
+        <li><b>השקיה אוטומטית</b><span>מחשב השקיה וטפטוף לכל צמח</span></li>
+        <li><b>דקים וחיפויים</b><span>משטחי ישיבה ושהייה</span></li>
+        <li><b>פרגולות והצללה</b><span>מקובעות לעמידה ברוח</span></li>
+        <li><b>תאורת גינה</b><span>מתח נמוך לצמחים, לשבילים ולפינות</span></li>
+        <li><b>עצים ושיחי פרטיות</b><span>להצללה ולפרטיות</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section mat" aria-labelledby="m-h">
+  <div class="wrap">
+    <div class="mat-head">
+      <div>
+        <span class="kicker rv">ייצור אדניות</span>
+        <h2 id="m-h" class="rv d1">אדניות בייצור עצמי, <b>ללא פשרות על חומרי הגלם.</b></h2>
+      </div>
+      <p class="rv d2">האדניות מיוצרות אצלנו לפי מידות המרפסת וסגנון הבית, בחמישה חומרים. אנחנו עובדים רק עם חומרי גלם איכותיים, שמתאימים לשמש, לרוח ולמים לאורך שנים.</p>
+    </div>
+    <ul class="mat-list rv d2">
+      <li><b>אלומיניום</b><span>קל משקל ועמיד לחלודה</span></li>
+      <li><b>מתכת</b><span>קווים נקיים ומראה מודרני</span></li>
+      <li><b>עץ</b><span>מראה חם וטבעי</span></li>
+      <li><b>אבן</b><span>יציבות ומראה יוקרתי</span></li>
+      <li><b>פלסטיק</b><span>פתרון קל וגמיש לכל מידה</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section process" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker rv">תהליך העבודה</span>
+      <h2 id="pr-h" class="rv d1">מסיור בשטח <b>ועד מסירת הגינה</b></h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="num">01</span><h3>סיור בשטח</h3><p>בדיקת חשיפה, ניקוז, נקודות מים וחשמל ודרכי הגישה להעלאת חומרים.</p></div>
+      <div class="step rv d1"><span class="num">02</span><h3>תוכנית והצעה</h3><p>תוכנית מותאמת למרחב והצעת מחיר מפורטת לפי סעיפים.</p></div>
+      <div class="step rv d2"><span class="num">03</span><h3>ביצוע</h3><p>הקמת התשתיות: אדניות, ניקוז, השקיה ותאורה, ולאחר מכן שתילה.</p></div>
+      <div class="step rv d3"><span class="num">04</span><h3>מסירה</h3><p>מסירת הגינה והדרכה על הפעלת מערכת ההשקיה.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="a-h">
+  <div class="wrap about">
+    <figure class="about-photo rv">
+      <img src="assets/kobi.jpg" alt="קובי ברן, הבעלים של נוי-לי פרויקטים" width="1000" height="1500" loading="lazy">
+      <figcaption><b>קובי ברן</b>, בעלים ומייסד</figcaption>
+    </figure>
+    <div>
+      <span class="kicker rv">מי אנחנו</span>
+      <h2 id="a-h" class="rv d1">עסק משפחתי, <b>דור שלישי של גננים.</b></h2>
+      <p class="rv d2">נוי-לי פרויקטים נוסדה ב-1994, ומנוהלת היום בידי קובי ותבור ברן. החברה החלה את דרכה בגינון והתרחבה לבינוי ולפיתוח, כך שכל שלבי הפרויקט מבוצעים בצוות אחד.</p>
+      <p class="rv d2">קובי, בעל רקע בעיצוב, מלווה את הפרויקטים באופן אישי. צוות קבוע מלווה כל פרויקט מתחילתו ועד המסירה.</p>
+      <div class="chips rv d3"><span>מאז 1994</span><span>+1,000 גינות</span><span>בינוי · פיתוח · גינון</span><span>צוות כחול-לבן</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="f-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker rv">שאלות נפוצות</span>
+      <h2 id="f-h" class="rv d1">שאלות <b>ותשובות</b></h2>
+    </div>
+    <div class="faq rv d1">
+      <details><summary>האם האדניות פוגעות באיטום הגג?<i></i></summary><p>האדניות מוצבות על גבי הריצוף ואינן מקובעות דרך שכבת האיטום. לפני התכנון נבדקים מצב הגג והניקוז, וכל ליקוי קיים מדווח לפני תחילת העבודה.</p></details>
+      <details><summary>כיצד מטופלים המים העודפים מההשקיה?<i></i></summary><p>בכל אדנית שכבת ניקוז ומוצא מים, והמים מוכוונים לנקודות הניקוז של המרפסת. ההשקיה בטפטוף ובכיוון עונתי מצמצמת עודפי מים.</p></details>
+      <details><summary>האם ניתן להקים גינה במרפסת קטנה?<i></i></summary><p>כן. במרפסות קטנות הגינון מתוכנן לגובה: אדניות מעקה, אדניות תלויות ואדניות צרות לאורך הקיר, כך שהרצפה נשארת פנויה.</p></details>
+      <details><summary>מה קורה בתקופות שאיננו בבית?<i></i></summary><p>מערכת ההשקיה האוטומטית פועלת באופן עצמאי ומכוונת לפי עונות השנה, כך שהגינה מושקית גם בהיעדרכם.</p></details>
+      <details><summary>כיצד מועלים החומרים לקומות גבוהות?<i></i></summary><p>בסיור המקדים נבדקות המעלית ודרכי הגישה, והעלאת החומרים ושעות העבודה מתואמות מראש מול הבניין.</p></details>
+      <details><summary>מאילו חומרים עשויות האדניות?<i></i></summary><p>אנחנו מייצרים אדניות מאלומיניום, מתכת, עץ, אבן ופלסטיק, בהתאמה למידות המרפסת ולסגנון הבית. אין פשרות על חומרי הגלם: כל החומרים מותאמים לשמש, לרוח ולהשקיה.</p></details>
+      <details><summary>מהי עלות הקמת הגינה?<i></i></summary><p>העלות נקבעת לפי גודל המרחב, החומרים והפתרונות הנדרשים. לאחר הסיור נמסרת הצעת מחיר מפורטת לפי סעיפים.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact" aria-labelledby="c-h">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="kicker rv">פגישת ייעוץ</span>
+      <h2 id="c-h" class="rv d1">לתיאום <b>פגישת ייעוץ</b></h2>
+      <p class="contact-lead rv d2">התקשרו או השאירו פרטים, ונחזור אליכם לתיאום סיור בשטח.</p>
+      <a class="call rv d3" href="tel:0544964501">
+        <span class="ic"><svg><use href="#phone"/></svg></span>
+        <span><small>התקשרו לקובי ברן</small><strong>054-496-4501</strong></span>
+        <svg class="go"><use href="#arrow"/></svg>
+      </a>
+      <p class="alt-phone rv d3">טלפון נוסף: <a href="tel:0546649044">054-664-9044</a></p>
+      <p class="next-t rv d3" style="margin-top:38px;padding-top:26px;border-top:1px solid var(--line)">השלבים הבאים</p>
+      <ol class="next rv d3" style="margin-top:14px;padding-top:0;border-top:0">
+        <li>שיחת היכרות קצרה.</li>
+        <li>סיור בגג או במרפסת.</li>
+        <li>תוכנית והצעת מחיר מפורטת.</li>
+      </ol>
+    </div>
+    <div class="form rv d1">
+      <form id="leadForm" novalidate>
+        <h3>השאירו פרטים</h3>
+        <p class="sub">נחזור אליכם לתיאום פגישת ייעוץ.</p>
+        <div class="row">
+          <div class="field"><label for="f-name">שם מלא <em>*</em></label><input id="f-name" name="name" autocomplete="name" required><div class="err">נא למלא שם</div></div>
+          <div class="field"><label for="f-phone">טלפון <em>*</em></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required><div class="err">נא למלא מספר טלפון תקין</div></div>
+        </div>
+        <div class="field">
+          <span style="display:block;font-size:14px;font-weight:500;color:var(--ink);margin-bottom:7px">איפה הגינה?</span>
+          <div class="pick" role="radiogroup">
+            <label><input type="radio" name="space" value="גג / דירת גג">גג / דירת גג</label>
+            <label><input type="radio" name="space" value="מרפסת פנטהאוז">מרפסת פנטהאוז</label>
+            <label><input type="radio" name="space" value="מרפסת שמש">מרפסת שמש</label>
+            <label><input type="radio" name="space" value="מרפסת סגורה">מרפסת סגורה</label>
+          </div>
+        </div>
+        <div class="field"><label for="f-city">עיר</label><input id="f-city" name="city" autocomplete="address-level2"></div>
+        <button class="btn btn-primary" type="submit">לתיאום סיור <svg><use href="#arrow"/></svg></button>
+        <p class="note">הפרטים נשמרים אצלנו בלבד ומשמשים לחזרה אליכם.</p>
+      </form>
+      <div class="thanks" id="thanks" role="status" aria-live="polite">
+        <svg><use href="#check"/></svg>
+        <h3>תודה, הפרטים התקבלו.</h3>
+        <p>נחזור אליכם בהקדם. לפנייה טלפונית: <a href="tel:0544964501" dir="ltr">054-496-4501</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <img src="assets/logo-white.png" alt="נוי-לי פרויקטים" width="277" height="146" loading="lazy">
+    <nav aria-label="ניווט תחתון">
+      <a href="#spaces">גג, פנטהאוז, מרפסת</a>
+      <a href="#faq">שאלות</a>
+      <a href="#contact">צרו קשר</a>
+    </nav>
+    <div class="copy"><span>נוי-לי פרויקטים · בינוי | פיתוח | גינון · מאז 1994</span><span dir="ltr">054-496-4501 · 054-664-9044</span></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn btn-primary" href="#contact">השארת פרטים לפגישת ייעוץ <svg><use href="#arrow"/></svg></a></div>
+
+<script>
+(function(){
+  var hdr=document.querySelector('.hdr');
+  addEventListener('scroll',function(){hdr.classList.toggle('scrolled',scrollY>8)},{passive:true});
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+
+  var mbar=document.getElementById('mbar'),ct=document.getElementById('contact');
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){mbar.classList.toggle('hide',es[0].isIntersecting)},{threshold:.15}).observe(ct);
+  // phone click -> GTM "לחיצה על טלפון | TB" (Click URL starts with tel:) -> Google Ads "Lead | לחיצה על טלפון | TB"
+  window.dataLayer=window.dataLayer||[];
+
+  var HOOK='https://hook.eu2.make.com/bb3tf1ivookkvpgkq8oyeuxhog1xc1l4';
+  var f=document.getElementById('leadForm');
+  function check(id,ok){var el=document.getElementById(id).closest('.field');el.classList.toggle('bad',!ok);return ok}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=f.name.value.trim(), phone=f.phone.value.replace(/[^\d+]/g,'');
+    var ok=check('f-name',name.length>1) & check('f-phone',/^(\+?972|0)\d{8,9}$/.test(phone));
+    if(!ok){f.querySelector('.bad input').focus();return}
+    var sp=(f.querySelector('input[name=space]:checked')||{}).value||'';
+    var q=new URLSearchParams(location.search);
+    var data={name:name,phone:phone,city:f.city.value,email:'',
+      subject:'גינת גג / מרפסת'+(sp?' – '+sp:''),
+      message:sp?('מרחב: '+sp):'',
+      form:'roof-balcony-landing',page:location.href,
+      utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',
+      utm_content:q.get('utm_content')||'',utm_term:q.get('utm_term')||'',gclid:q.get('gclid')||'',fbclid:q.get('fbclid')||''};
+    if(q.has('preview')){console.log('preview: not sent',data)}else{
+      try{
+        var sent=navigator.sendBeacon&&navigator.sendBeacon(HOOK,new Blob([JSON.stringify(data)],{type:'application/json'}));
+        if(!sent)fetch(HOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      }catch(err){}
+      // GTM trigger "CF7 שליחת טופס | TB" (event cf7_submit) -> Google Ads "Lead | טופס | TB"
+      dataLayer.push({event:'cf7_submit',form:'roof-balcony-landing'});
+      if(window.fbq)fbq('track','Lead');
+    }
+    dataLayer.push({event:'lead_submit',form:'roof-balcony-landing',preview:q.has('preview')});
+    f.style.display='none';document.getElementById('thanks').style.display='block';
+  });
+  ['f-name','f-phone'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){this.closest('.field').classList.remove('bad')})});
+})();
+</script>
+</body>
+</html>

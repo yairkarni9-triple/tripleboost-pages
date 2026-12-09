@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//VixiV//Webinar//HE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:vixiv-webinar-20261223@yuli-lev-webinar.netlify.app
+DTSTAMP:20261207T120000Z
+DTSTART:20261223T163000Z
+DTEND:20261223T174500Z
+SUMMARY:וובינר חי עם יולי לב
+DESCRIPTION:הקישור לשידור יגיע אליכם בוואטסאפ ובמייל. בלחיצה עליו מצטרפים.
+LOCATION:שידור חי, בקישור שיגיע בוואטסאפ
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:הוובינר עם יולי לב מתחיל בעוד חצי שעה
+END:VALARM
+END:VEVENT
+END:VCALENDAR

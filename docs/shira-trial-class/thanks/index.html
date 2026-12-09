@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>נרשמתם לשיעור הניסיון! | שירה בן אלול</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@700;900&display=swap" rel="stylesheet">
+
+<!-- Meta Pixel Code: PageView + Purchase (once per payment) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1175723258471370');fbq('track','PageView');
+(function(){
+  var PRICE=70, q=new URLSearchParams(location.search);
+  // Grow may append the paid sum / transaction id; fall back to one trial class at 70
+  var sum=parseFloat(q.get('sum')||q.get('amount')||q.get('total')||q.get('paymentSum')||'');
+  var value=(sum>0&&sum<100000)?sum:PRICE;
+  var txn=q.get('transactionId')||q.get('transaction_id')||q.get('asmachta')||q.get('paymentId')||q.get('processId')||q.get('transactionCode')||'';
+  var key='trial_purchase_'+(txn||new Date().toISOString().slice(0,13));
+  var done=false;try{done=!!localStorage.getItem(key)}catch(e){}
+  if(!done){
+    fbq('track','Purchase',{value:value,currency:'ILS',num_items:1,content_name:'שיעור ניסיון במשחק',content_type:'product'},txn?{eventID:'grow_'+txn}:undefined);
+    try{localStorage.setItem(key,'1')}catch(e){}
+    // WhatsApp alert to Shira via Make (scenario 10246392). Name/phone only if Grow passes them.
+    function pick(keys){for(var i=0;i<keys.length;i++){var v=q.get(keys[i]);if(v)return v.trim()}return ''}
+    var fd=new URLSearchParams();
+    fd.set('name',pick(['fullName','full_name','payerFullName','payer_name','payerName','clientName','name','customerName']));
+    fd.set('phone',pick(['payerPhone','phone','payer_phone','phoneNumber','clientPhone']));
+    fd.set('email',pick(['payerEmail','email','payer_email','clientEmail']));
+    fd.set('sum',String(value));
+    fd.set('txn',txn);
+    fd.set('query',location.search.slice(0,1500));
+    try{fetch('https://hook.eu2.make.com/jl3dqxdjdls1uxun1po6kf0jenl6tsz2',{method:'POST',mode:'no-cors',keepalive:true,body:fd})}catch(e){}
+  }
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1175723258471370&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+
+<style>
+:root{--ink:#fff;--ink2:rgba(255,255,255,.78);--red:#c9070b;--red-hi:#e3141a;--gold:#d4a24c;--gold2:#f0c674}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;display:grid;place-items:center;padding:28px 18px;background:radial-gradient(60% 50% at 50% 0%,rgba(240,198,116,.2),transparent 70%),#000;color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:18px;line-height:1.6}
+.card{max-width:600px;width:100%;text-align:center}
+.brand{font-family:Rubik;font-weight:900;font-size:20px}
+.brand span{display:block;font-family:Assistant;font-weight:600;font-size:14px;color:rgba(255,255,255,.6)}
+.check{width:84px;height:84px;margin:30px auto 0;border-radius:50%;display:grid;place-items:center;background:var(--red);box-shadow:0 0 0 10px rgba(201,7,11,.18),0 20px 50px -10px rgba(201,7,11,.7);animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+.check svg{width:40px;height:40px}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+h1{font-family:Rubik;font-weight:900;font-size:clamp(32px,8vw,46px);line-height:1.15;margin:26px 0 12px}
+p{color:var(--ink2);max-width:46ch;margin:0 auto 10px}
+.box{margin:26px auto 0;padding:20px 22px;border:1px solid rgba(212,162,76,.3);border-radius:18px;background:rgba(255,255,255,.03);text-align:right;display:grid;gap:10px}
+.box div{display:flex;gap:12px}
+.box b{color:var(--gold2);min-width:62px;font-family:Rubik}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.6em;border-radius:999px;font-family:Rubik;font-weight:700;text-decoration:none;font-size:17px;color:#fff}
+.btn-red{background:var(--red);box-shadow:0 10px 30px -8px rgba(201,7,11,.7)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.3)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.check{animation:none}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">שירה בן אלול<span>בית הספר למשחק ואומנויות הבמה</span></div>
+  <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1>נרשמתם! הבמה מחכה</h1>
+  <p>התשלום התקבל ואישור נשלח אליכם למייל.</p>
+  <p>בקרוב נשלח לכם בוואטסאפ הודעה מסודרת עם כל מה שצריך לדעת לפני השיעור.</p>
+  <div class="box">
+    <div><b>מתי</b><span>יום רביעי, 2.12.2026</span></div>
+    <div><b>שעה</b><span>כיתות ה'–ו': <span dir="ltr">17:00–18:00</span><br>כיתות ז'–יב': <span dir="ltr">18:15–19:15</span></span></div>
+    <div><b>איפה</b><span>אשכול הפיס, גילה, ירושלים</span></div>
+    <div><b>למי</b><span>כיתות ה'–יב'</span></div>
+  </div>
+  <div class="btns">
+    <a class="btn btn-red" href="https://wa.me/972528392898" target="_blank" rel="noopener">שאלה? כתבו לנו בוואטסאפ</a>
+    <a class="btn btn-ghost" href="https://www.shira-ben-elul-acting-school.com/">לאתר בית הספר</a>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Motomea | נתונים בזמן אמת</title>
+<meta property="og:title" content="Motomea | נתונים בזמן אמת">
+<meta property="og:description" content="האתר, האאוטריץ' והלינקדאין של Motomea במקום אחד. TripleBoost">
+<meta property="og:image" content="/assets/motomea-logo.png">
+<link rel="icon" href="/assets/motomea-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f4f6fb; --surface: #ffffff; --fg: #111a33; --muted: #5b6480; --line: #e0e5f0;
+  --accent: #1a3cff; --accent-2: #12b8ea; --accent-soft: #e8edff;
+  --good: #14804f; --good-soft: #e3f4ec; --warn: #b26a00; --warn-soft: #fbf0dc; --bad: #c0392b; --bar: #c9d1e6;
+  --f-display: "Rubik", "Arial Hebrew", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans Hebrew", "Arial Hebrew", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--f-body); font-size: 15px; line-height: 1.6;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 30px; }
+h1, h2 { font-family: var(--f-display); margin: 0; line-height: 1.25; text-wrap: balance; }
+h1 { font-size: clamp(24px, 4vw, 34px); font-weight: 700; }
+h2 { font-size: 20px; font-weight: 600; }
+p { margin: 0; }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.view { display: flex; flex-direction: column; gap: 30px; }
+.view[hidden], section[hidden], .title-row[hidden], .state[hidden] { display: none; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.note { color: var(--muted); font-size: 13.5px; }
+
+.top { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.top-band { height: 6px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+.top-in { padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 16px; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.brand .tb { height: 30px; width: auto; }
+.brand .client { height: 26px; width: auto; }
+.views { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 12px; width: fit-content; max-width: 100%; }
+.views button { font: inherit; cursor: pointer; border: 0; background: transparent; padding: 8px 18px; border-radius: 9px; color: var(--muted); font-weight: 500; font-size: 15px; }
+.views button[aria-selected="true"] { background: var(--surface); color: var(--fg); font-weight: 600; box-shadow: 0 1px 3px rgba(17,26,51,.12); }
+.views button:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.title-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 4px; }
+.live { display: inline-flex; align-items: center; gap: 7px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 0 rgba(20,128,79,.5); animation: pulse 2s infinite; }
+.dot.daily { background: var(--accent-2); animation: none; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(20,128,79,0); } 100% { box-shadow: 0 0 0 0 rgba(20,128,79,0); } }
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+
+.bar-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.refresh { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+.refresh button { font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; padding: 7px 16px; border-radius: 99px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); display: inline-flex; gap: 7px; align-items: center; }
+.refresh button:hover { background: var(--accent-soft); }
+.refresh button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.refresh button[disabled] { opacity: .65; cursor: wait; }
+.refresh .ic { display: inline-block; font-size: 16px; line-height: 1; }
+.refresh button.spin .ic { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(-360deg); } }
+.rnote { font-size: 12.5px; color: var(--muted); margin-top: -6px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs button { font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; padding: 7px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kpi .l { font-size: 13px; color: var(--muted); }
+.kpi .v { font-family: var(--f-display); font-size: 28px; font-weight: 700; }
+.kpi .h { font-size: 12.5px; color: var(--muted); }
+.kpi.hero { background: linear-gradient(135deg, var(--accent), #2a6cff 60%, var(--accent-2)); border-color: transparent; color: #fff; }
+.kpi.hero .l, .kpi.hero .h { color: rgba(255,255,255,.85); }
+.kpis.small .kpi { padding: 12px 14px; }
+.kpis.small .v { font-size: 20px; font-weight: 600; }
+.up { color: var(--good); font-weight: 600; }
+.down { color: var(--bad); font-weight: 600; }
+.kpi.hero .up, .kpi.hero .down { color: #fff; }
+
+.funnel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+.fstep { display: grid; grid-template-columns: 170px minmax(0, 1fr) 130px; gap: 12px; align-items: center; font-size: 14px; }
+.fstep .track { height: 26px; border-radius: 6px; background: var(--bg); overflow: hidden; }
+.fstep .fill { height: 100%; border-radius: 6px; background: linear-gradient(270deg, var(--accent-2), var(--accent)); min-width: 3px; }
+.fstep .val { font-weight: 600; text-align: end; }
+.fstep .val small { color: var(--muted); font-weight: 400; margin-inline-start: 6px; }
+
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px 12px; }
+.chart .legend { display: flex; gap: 18px; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; flex-wrap: wrap; }
+.chart .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-inline-end: 6px; }
+.chart .legend i.mk { background: var(--good); border-radius: 50%; }
+.bc { position: relative; }
+.bc-plot { position: relative; height: 210px; margin: 16px 0 28px; padding-inline-start: 42px; }
+.bc-grid { position: absolute; inset-inline: 0; height: 0; border-top: 1px dashed var(--line); }
+.bc-grid.base { border-top: 1px solid var(--bar); }
+.bc-grid span { position: absolute; inset-inline-start: 0; top: -8px; font-size: 11.5px; line-height: 1; color: var(--muted); background: var(--surface); padding-inline-end: 6px; font-variant-numeric: tabular-nums; }
+.bc-bars { position: relative; height: 100%; display: flex; align-items: flex-end; gap: 2px; }
+.bc-col { position: relative; flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.bc-bar { display: block; width: 70%; max-width: 40px; background: var(--accent); border-radius: 4px 4px 0 0; transition: background .15s; }
+.bc-col:hover .bc-bar, .bc-col.on .bc-bar { background: var(--accent-2); }
+.bc-mark { position: absolute; left: 50%; transform: translateX(-50%); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--good); color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+.bc-x { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.bc-tip { position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, -100%); background: #111a33; color: #fff; font-size: 12.5px; line-height: 1.55; padding: 7px 11px; border-radius: 8px; white-space: nowrap; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(17,26,51,.18); }
+.bc-tip[hidden] { display: none; }
+@media (max-width: 600px) { .bc-plot { height: 170px; padding-inline-start: 34px; } .bc-bars { gap: 1px; } }
+.empty { color: var(--muted); font-size: 14px; padding: 18px 0; text-align: center; }
+
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 10px 14px; text-align: start; white-space: nowrap; }
+thead th { font-size: 12.5px; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line); }
+tbody td { border-bottom: 1px solid var(--line); }
+tbody tr:last-child td { border-bottom: 0; }
+td.n, th.n { text-align: end; font-variant-numeric: tabular-nums; }
+td.n span { direction: ltr; unicode-bidi: isolate; }
+.name { font-weight: 500; white-space: normal; min-width: 170px; }
+.post { white-space: normal; min-width: 260px; max-width: 460px; direction: ltr; text-align: left; font-size: 13.5px; }
+.post a { color: var(--fg); text-decoration: none; }
+.post a:hover { color: var(--accent); text-decoration: underline; }
+tr.total td { font-weight: 600; background: var(--accent-soft); }
+.yes { color: var(--good); font-weight: 600; }
+.no { color: #b7bdd0; }
+
+h2.part { font-family: var(--f-display); font-size: 22px; font-weight: 700; margin: 34px 0 -4px; padding-top: 22px; border-top: 2px solid var(--line); }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card h3 { font-family: var(--f-display); font-size: 16px; font-weight: 600; margin: 0; }
+.brow { display: grid; grid-template-columns: 130px minmax(0, 1fr) 96px; gap: 10px; align-items: center; font-size: 13.5px; }
+.brow .k { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brow .track { height: 18px; background: var(--bg); border-radius: 5px; overflow: hidden; }
+.brow .fill { height: 100%; background: linear-gradient(270deg, var(--accent-2), var(--accent)); border-radius: 5px; }
+.brow .val { text-align: end; color: var(--muted); }
+.brow .val b { color: var(--fg); font-weight: 600; }
+
+.state { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 30px; text-align: center; color: var(--muted); }
+.banner { background: var(--accent-soft); color: var(--accent); border-radius: 12px; padding: 12px 16px; font-size: 14px; }
+.loading .kpi .v { color: transparent; background: linear-gradient(90deg, #eef1f7, #f7f8fb, #eef1f7); border-radius: 6px; }
+footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .fstep { grid-template-columns: 110px minmax(0, 1fr) 104px; font-size: 13px; }
+  .top-in { padding: 18px; }
+}
+@media (max-width: 460px) {
+  .kpi .v { font-size: 23px; }
+  .brand .tb { height: 24px; } .brand .client { height: 20px; }
+  .views { width: 100%; } .views button { flex: 1; padding: 8px 8px; font-size: 14px; }
+  .brow { grid-template-columns: 96px minmax(0, 1fr) 80px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-band"></div>
+    <div class="top-in">
+      <div class="brand">
+        <img class="client" src="/assets/motomea-logo.png" alt="Motomea">
+        <img class="tb" src="/assets/tb-logo.png" alt="TripleBoost">
+      </div>
+      <div class="bar-row">
+        <div class="views" role="tablist" aria-label="דשבורדים">
+          <button role="tab" id="tab-out" data-v="out" aria-controls="v-out">אאוטריץ'</button>
+          <button role="tab" id="tab-li" data-v="li" aria-controls="v-li">לינקדאין</button>
+          <button role="tab" id="tab-site" data-v="site" aria-controls="v-site">האתר</button>
+        </div>
+        <div class="refresh">
+          <button id="refresh" type="button" title="טוען מחדש את כל הנתונים"><span class="ic" aria-hidden="true">↻</span>רענון</button>
+          <span id="r-status" aria-live="polite"></span>
+        </div>
+      </div>
+      <p class="rnote">האתר והאאוטריץ' מתעדכנים לבד כל כמה דקות, ולינקדאין כל בוקר. הדף מתרענן לבד כל 2 דקות, והכפתור מרענן מיד.</p>
+
+      <div class="title-row" data-for="site" hidden>
+        <div>
+          <h1>מה עושים הגולשים באתר</h1>
+          <div class="meta"><span class="live"><span class="dot"></span>לייב מ־motomea.com</span><span id="s-updated"></span></div>
+        </div>
+        <div class="tabs" role="group" aria-label="טווח תאריכים">
+          <button data-p="today">היום</button>
+          <button data-p="yesterday">אתמול</button>
+          <button data-p="last_7d">7 ימים</button>
+          <button data-p="last_30d">30 ימים</button>
+          <button data-p="maximum">מתחילת המדידה</button>
+        </div>
+      </div>
+      <div class="title-row" data-for="out">
+        <div>
+          <h1>פניות במייל לקהלי היעד</h1>
+          <div class="meta"><span class="live"><span class="dot"></span>מתעדכן לבד ממערכת האאוטריץ'</span><span id="o-updated"></span></div>
+        </div>
+      </div>
+      <div class="title-row" data-for="li" hidden>
+        <div>
+          <h1>עמוד החברה בלינקדאין</h1>
+          <div class="meta"><span class="live"><span class="dot daily"></span>מתעדכן לבד כל בוקר ישירות מלינקדאין</span><span id="l-updated"></span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Site ===== -->
+  <div class="view" id="v-site" role="tabpanel" aria-labelledby="tab-site">
+    <div id="s-err" class="state" hidden>הנתונים לא זמינים כרגע. נסו לרענן בעוד כמה דקות.</div>
+    <div id="s-new" class="banner" hidden></div>
+    <section><div class="kpis loading" id="s-kpis"></div></section>
+    <section><div class="kpis small" id="s-kpis2"></div></section>
+    <section>
+      <h2>מכניסה ועד השארת פרטים</h2>
+      <div class="funnel" id="s-funnel"></div>
+    </section>
+    <section>
+      <h2>יום אחר יום</h2>
+      <p class="note">כמה נכנסו לאתר בכל יום. העיגול הירוק מראה כמה לידים היו באותו יום.</p>
+      <div class="chart" id="s-chart"></div>
+    </section>
+    <section>
+      <h2>מאיפה הגיעו</h2>
+      <div class="tbl"><table id="s-sources"></table></div>
+    </section>
+    <section>
+      <div class="split">
+        <div class="card"><h3>מאילו מדינות</h3><div id="s-countries"></div></div>
+        <div class="card"><h3>על מה לחצו</h3><div id="s-clicks"></div></div>
+      </div>
+    </section>
+    <section>
+      <h2>העמודים שנצפו הכי הרבה</h2>
+      <div class="tbl"><table id="s-pages"></table></div>
+    </section>
+    <section>
+      <div class="split">
+        <div class="card"><h3>כמה זמן נשארו באתר</h3><div id="s-time"></div></div>
+        <div class="card"><h3>מכשיר</h3><div id="s-device"></div></div>
+      </div>
+    </section>
+    <section>
+      <h2>כניסות אחרונות</h2>
+      <p class="note">20 הכניסות האחרונות בטווח. בלי פרטים מזהים של גולשים.</p>
+      <div class="tbl"><table id="s-recent"></table></div>
+    </section>
+  </div>
+
+  <!-- ===== Outreach ===== -->
+  <div class="view" id="v-out" role="tabpanel" aria-labelledby="tab-out" hidden>
+    <div id="o-err" class="state" hidden>הנתונים לא זמינים כרגע.</div>
+    <section><div class="kpis" id="o-kpis"></div></section>
+    <section>
+      <h2>יום אחר יום</h2>
+      <p class="note">כמה מיילים יצאו בכל יום. העיגול הירוק מראה כמה ענו באותו יום.</p>
+      <div class="chart" id="o-chart"></div>
+    </section>
+    <section>
+      <h2>לפי קהל יעד</h2>
+      <div class="tbl"><table id="o-aud"></table></div>
+      <p class="note">המיילים יוצאים בהדרגה כל יום, כדי לשמור על תיבות דואר בריאות. "התקדמות" היא החלק מהרשימה שכבר קיבל מייל ראשון.</p>
+    </section>
+  </div>
+
+  <!-- ===== LinkedIn ===== -->
+  <div class="view" id="v-li" role="tabpanel" aria-labelledby="tab-li" hidden>
+    <div id="l-err" class="state" hidden>הנתונים לא זמינים כרגע.</div>
+    <section><div class="kpis" id="l-kpis"></div></section>
+    <section>
+      <h2>חשיפות יום אחר יום</h2>
+      <p class="note">כמה פעמים הפוסטים של מוטומיה הוצגו בלינקדאין בכל יום. מעבר על עמודה מציג את המספר.</p>
+      <div class="chart" id="l-chart"></div>
+    </section>
+    <section>
+      <div class="split">
+        <div class="card"><h3>מאילו מדינות העוקבים</h3><div id="l-locations"></div></div>
+        <div class="card"><h3>מה התפקיד של העוקבים</h3><div id="l-functions"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span>TripleBoost · נתונים של Motomea</span>
+    <span>האתר והאאוטריץ' בזמן אמת · לינקדאין כל בוקר</span>
+  </footer>
+</div>
+
+<script>
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nf = new Intl.NumberFormat("he-IL");
+const n0 = (v) => nf.format(Math.round(v || 0));
+const pct = (a, b) => (b ? (Math.round((a / b) * 1000) / 10) + "%" : "0%");
+const dur = (s) => { s = Math.round(s || 0); return s < 60 ? `${s} שנ׳` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} דק׳`; };
+const N = (v) => `<span class="num">${v}</span>`;
+let regionNames; try { regionNames = new Intl.DisplayNames(["he"], { type: "region" }); } catch (e) {}
+const country = (cc) => (!cc || cc === "??" ? "לא ידוע" : (regionNames && regionNames.of(cc)) || cc);
+const dmy = (d) => { const [y, m, dd] = d.split("-"); return `${dd}.${m}`; };
+const when = (ms) => new Date(ms).toLocaleString("he-IL", { timeZone: "Asia/Jerusalem", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+// Only a rise is shown. No change or a drop shows the fallback text instead.
+const trend = (t, fallback = "", label = "לעומת 30 הימים הקודמים") => t > 0 ? `<span class="up">▲ ${N(t + "%")}</span> ${label}` : fallback;
+const kpi = (l, v, h = "", hero = false) => `<div class="kpi${hero ? " hero" : ""}"><span class="l">${l}</span><span class="v">${v}</span><span class="h">${h}</span></div>`;
+const brows = (rows, total) => {
+  if (!rows.length) return `<p class="empty">עוד אין נתונים</p>`;
+  const max = Math.max(...rows.map((r) => r.n), 1);
+  return rows.map((r) => `<div class="brow"><span class="k" title="${esc(r.k)}">${esc(r.k)}</span><span class="track"><span class="fill" style="width:${(r.n / max) * 100}%;display:block"></span></span><span class="val"><b>${n0(r.n)}</b>${total ? " · " + pct(r.n, total) : r.extra || ""}</span></div>`).join("");
+};
+// Rounds the top of the scale up to a clean number (95 -> 100, 3 -> 5).
+const niceMax = (m) => { const p = Math.pow(10, Math.floor(Math.log10(m))), f = m / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; };
+// Daily bars in plain HTML, so the text stays readable on phones. Oldest day on the right, newest on the left.
+// series[0] is the bars. series[1] (optional) is a small green count above the bar, only on days it is above zero.
+// Exact numbers show on hover (or tap), not on every bar.
+function barChart(el, days, series, opts = {}) {
+  if (!days.length || days.every((d) => series.every((s) => !d[s.key]))) { el.innerHTML = `<p class="empty">עוד אין נתונים בטווח הזה</p>`; return; }
+  const [main, mark] = series;
+  const top = niceMax(Math.max(1, ...days.map((d) => d[main.key] || 0)));
+  const ticks = [top, top / 2].filter((t) => Number.isInteger(t));
+  const step = Math.max(1, Math.ceil(days.length / 5)), last = days.length - 1; // at most 5 dates, so they never overlap on a phone
+  const cols = days.map((d, i) => {
+    const v = d[main.key] || 0, h = (v / top) * 100, m = mark ? d[mark.key] || 0 : 0;
+    return `<div class="bc-col" data-i="${i}"><span class="bc-bar" style="height:${h}%"></span>` +
+      (m ? `<span class="bc-mark" style="bottom:calc(${h}% + 5px)">${n0(m)}</span>` : "") +
+      ((last - i) % step === 0 ? `<span class="bc-x">${dmy(d.d)}</span>` : "") + `</div>`;
+  }).join("");
+  const grid = ticks.map((t) => `<div class="bc-grid" style="bottom:${(t / top) * 100}%"><span>${n0(t)}</span></div>`).join("") + `<div class="bc-grid base" style="bottom:0"><span>0</span></div>`;
+  const legend = mark ? `<div class="legend"><span><i style="background:var(--accent)"></i>${main.label}</span><span><i class="mk"></i>${mark.label}</span></div>` : "";
+  el.innerHTML = legend + `<div class="bc" role="img" aria-label="${esc(opts.label || "")}"><div class="bc-plot">${grid}<div class="bc-bars">${cols}</div></div><div class="bc-tip" hidden></div></div>`;
+  const bc = el.querySelector(".bc"), tip = el.querySelector(".bc-tip");
+  const showTip = (col) => {
+    el.querySelectorAll(".bc-col.on").forEach((c) => c.classList.remove("on"));
+    if (!col) { tip.hidden = true; return; }
+    const d = days[+col.dataset.i];
+    col.classList.add("on");
+    tip.innerHTML = `<b>${dmy(d.d)}</b>` + series.map((s) => `<span>${s.label}: ${n0(d[s.key])}</span>`).join("");
+    tip.hidden = false;
+    const r = col.getBoundingClientRect(), b = bc.getBoundingClientRect(), bar = col.querySelector(".bc-bar").getBoundingClientRect();
+    const w = tip.offsetWidth, x = Math.min(Math.max(r.left - b.left + r.width / 2, w / 2), b.width - w / 2);
+    tip.style.left = x + "px"; tip.style.top = (bar.top - b.top - 8) + "px";
+  };
+  bc.addEventListener("pointerover", (e) => showTip(e.target.closest(".bc-col")));
+  bc.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") showTip(null); });
+}
+
+/* ---------- Site ---------- */
+let range = "last_7d";
+const LEAD_NAMES = { contact: "טופס צור קשר", brochure: "הורדת ברושור" };
+async function loadSite() {
+  document.querySelectorAll('[data-for="site"] .tabs button').forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.p === range)));
+  try {
+    const r = await fetch(`/api/data?range=${range}`, { cache: "no-store" });
+    if (!r.ok) throw 0;
+    const d = await r.json();
+    document.getElementById("s-err").hidden = true;
+    renderSite(d);
+  } catch (e) { document.getElementById("s-err").hidden = false; }
+}
+function renderSite(d) {
+  const k = d.kpis, S = k.sessions;
+  document.getElementById("s-updated").textContent = "עודכן " + when(d.updated);
+  const nb = document.getElementById("s-new");
+  if (d.first) {
+    const days = Math.round((Date.now() - new Date(d.first + "T00:00:00").getTime()) / 864e5);
+    nb.hidden = days > 14;
+    nb.textContent = `המדידה באתר התחילה ב־${dmy(d.first)}. הנתונים יתמלאו ככל שיגיעו גולשים.`;
+  } else { nb.hidden = false; nb.textContent = "המדידה באתר התחילה היום. הנתונים יופיעו כאן מהגולש הראשון."; }
+  const lb = Object.entries(k.leadsBy || {}).map(([t, n]) => `${n0(n)} ${LEAD_NAMES[t] || t}`).join(" · ");
+  const el = document.getElementById("s-kpis"); el.classList.remove("loading");
+  el.innerHTML =
+    kpi("כניסות לאתר", N(n0(S)), `${N(n0(k.visitors))} גולשים שונים`, true) +
+    kpi("זמן ממוצע באתר", N(dur(k.avgSec)), `${N(k.pagesPer)} עמודים בכל כניסה`) +
+    kpi("השאירו פרטים", N(n0(k.leads)), lb || `${pct(k.leads, S)} מהכניסות`) +
+    kpi("לחצו Contact us", N(n0(k.contactClick)), `${pct(k.contactClick, S)} מהכניסות`);
+  document.getElementById("s-kpis2").innerHTML =
+    kpi("התחילו למלא טופס", N(n0(k.formStart)), `${pct(k.formStart, S)} מהכניסות`) +
+    kpi("הגיעו לעמוד צור קשר", N(n0(k.contactPage)), `${pct(k.contactPage, S)} מהכניסות`) +
+    kpi("גללו לפחות חצי עמוד", N(n0(k.scroll50)), `${pct(k.scroll50, S)} מהכניסות`) +
+    kpi("יצאו תוך 10 שניות", N(n0(k.bounce)), `${pct(k.bounce, S)} מהכניסות`);
+  const steps = [["נכנסו לאתר", S], ["ראו יותר מעמוד אחד", k.multi], ["הגיעו לעמוד צור קשר", k.contactPage], ["התחילו למלא טופס", k.formStart], ["השאירו פרטים", k.leads]];
+  document.getElementById("s-funnel").innerHTML = steps.map(([l, v], i) => `<div class="fstep"><span>${l}</span><span class="track"><span class="fill" style="display:block;width:${S ? (v / S) * 100 : 0}%"></span></span><span class="val">${N(n0(v))}${i ? `<small>${pct(v, S)}</small>` : ""}</span></div>`).join("");
+  barChart(document.getElementById("s-chart"), d.daily.map((x) => ({ d: x.d, s: x.s, l: x.l })), [{ key: "s", label: "כניסות" }, { key: "l", label: "לידים" }], { label: "כניסות ולידים לפי יום" });
+  const src = d.sources;
+  document.getElementById("s-sources").innerHTML = src.length
+    ? `<thead><tr><th>מקור</th><th class="n">כניסות</th><th class="n">זמן ממוצע</th><th class="n">לידים</th><th class="n">המרה</th></tr></thead><tbody>${src.map((r) => `<tr><td class="name">${esc(r.name)}</td><td class="n"><span>${n0(r.s)}</span></td><td class="n"><span>${dur(r.avgSec)}</span></td><td class="n"><span>${n0(r.l)}</span></td><td class="n"><span>${pct(r.l, r.s)}</span></td></tr>`).join("")}</tbody>`
+    : `<tbody><tr><td class="empty">עוד אין נתונים</td></tr></tbody>`;
+  document.getElementById("s-countries").innerHTML = brows(d.countries.map((c) => ({ k: country(c.cc), n: c.s, extra: c.l ? ` · ${c.l} לידים` : "" })), 0);
+  document.getElementById("s-clicks").innerHTML = brows(d.clicks.map((c) => ({ k: c.n, n: c.s })), S);
+  document.getElementById("s-pages").innerHTML = d.pages.length
+    ? `<thead><tr><th>עמוד</th><th class="n">צפיות</th><th class="n">זמן ממוצע</th></tr></thead><tbody>${d.pages.map((p) => `<tr><td class="name"><span dir="ltr">${esc(p.title || p.p)}</span></td><td class="n"><span>${n0(p.v)}</span></td><td class="n"><span>${dur(p.avgSec)}</span></td></tr>`).join("")}</tbody>`
+    : `<tbody><tr><td class="empty">עוד אין נתונים</td></tr></tbody>`;
+  const TB = ["עד 10 שנ׳", "10 עד 30 שנ׳", "חצי דקה עד דקה", "1 עד 3 דק׳", "יותר מ־3 דק׳"];
+  document.getElementById("s-time").innerHTML = S ? brows(d.tbuckets.map((n, i) => ({ k: TB[i], n })), S) : `<p class="empty">עוד אין נתונים</p>`;
+  const DEV = { mobile: "נייד", desktop: "מחשב" };
+  document.getElementById("s-device").innerHTML = brows(Object.entries(d.devices).map(([k2, n]) => ({ k: DEV[k2] || "אחר", n })).sort((a, b) => b.n - a.n), S);
+  const rec = d.recent.slice(0, 20);
+  document.getElementById("s-recent").innerHTML = rec.length
+    ? `<thead><tr><th>מתי</th><th>מקור</th><th>מדינה</th><th>מכשיר</th><th>עמוד כניסה</th><th class="n">עמודים</th><th class="n">זמן</th><th>ליד</th></tr></thead><tbody>${rec.map((r) => `<tr><td>${when(r.t)}</td><td>${esc(r.src)}</td><td>${esc(country(r.c))}</td><td>${DEV[r.dev] || "?"}</td><td dir="ltr" style="text-align:right">${esc(r.land).slice(0, 40)}</td><td class="n"><span>${r.pages}</span></td><td class="n"><span>${dur(r.sec)}</span></td><td>${r.lead ? `<span class="yes">${esc(LEAD_NAMES[r.lead] || r.lead)}</span>` : `<span class="no">לא</span>`}</td></tr>`).join("")}</tbody>`
+    : `<tbody><tr><td class="empty">עוד אין כניסות בטווח הזה</td></tr></tbody>`;
+}
+
+/* ---------- Outreach ---------- */
+async function loadOut() {
+  try {
+    // Live from the outreach platform via /api/outreach; the old static file is only a fallback if that is down.
+    let r = await fetch("/api/outreach", { cache: "no-store" });
+    if (!r.ok) r = await fetch("/data/outreach.json", { cache: "no-store" });
+    const d = await r.json();
+    const t = d.totals;
+    document.getElementById("o-err").hidden = true;
+    document.getElementById("o-updated").textContent = "עודכן " + when(Date.parse(d.updated));
+    document.getElementById("o-kpis").innerHTML =
+      kpi("מיילים שנשלחו", N(n0(t.sent)), `ל־${N(n0(t.contacted))} אנשים מתוך רשימה של ${N(n0(t.list))}`, true) +
+      kpi("ענו", N(n0(t.replied)), `${pct(t.replied, t.contacted)} מהאנשים שקיבלו מייל`) +
+      kpi("מתעניינים", N(n0(t.interested)), `מתוך ${N(n0(t.replied))} שענו`) +
+      kpi("כתובות שחזרו", N(n0(t.bounced)), `${pct(t.bounced, t.sent)} מהמיילים · ${N(n0(t.unsubscribed))} הסירו את עצמם`);
+    barChart(document.getElementById("o-chart"), d.daily.map((x) => ({ d: x.d, s: x.sent, r: x.replied })), [{ key: "s", label: "מיילים שנשלחו" }, { key: "r", label: "תשובות" }], { label: "מיילים ותשובות לפי יום" });
+    const A = d.audiences;
+    const tot = A.reduce((o, a) => { for (const k of ["list", "contacted", "sent", "replied", "interested", "bounced"]) o[k] = (o[k] || 0) + a[k]; return o; }, {});
+    const row = (a, cls = "") => `<tr class="${cls}"><td class="name">${esc(a.name)}</td><td class="n"><span>${n0(a.list)}</span></td><td class="n"><span>${n0(a.sent)}</span></td><td class="n"><span>${pct(a.contacted, a.list)}</span></td><td class="n"><span>${n0(a.replied)}</span></td><td class="n"><span>${n0(a.interested)}</span></td><td class="n"><span>${n0(a.bounced)}</span></td></tr>`;
+    document.getElementById("o-aud").innerHTML = `<thead><tr><th>קהל</th><th class="n">ברשימה</th><th class="n">נשלחו</th><th class="n">התקדמות</th><th class="n">ענו</th><th class="n">מתעניינים</th><th class="n">חזרו</th></tr></thead><tbody>${A.map((a) => row(a)).join("")}${row({ name: "סה״כ", ...tot }, "total")}</tbody>`;
+  } catch (e) { document.getElementById("o-err").hidden = false; }
+}
+
+/* ---------- LinkedIn ---------- */
+async function loadLi() {
+  try {
+    const r = await fetch("/api/snapshot?k=linkedin", { cache: "no-store" });
+    if (!r.ok) throw 0;
+    const d = await r.json();
+    const f = d.followers || {};
+    const pd = (s) => { const [y, m, dd] = String(s).split("-"); return `${dd}.${m}`; };
+    document.getElementById("l-updated").textContent = "עודכן " + when(Date.parse(d.updated)) + (d.period ? ` · נתוני ${pd(d.period.from)} עד ${pd(d.period.to)}` : "");
+    const eng = (d.likes || 0) + (d.comments || 0) + (d.shares || 0);
+    document.getElementById("l-kpis").innerHTML =
+      kpi("חשיפות ב־30 יום", N(n0(d.impressions)), trend(d.impressionsTrend, `${N(n0(d.clicks))} קליקים על הפוסטים`), true) +
+      kpi("עוקבים", N(n0(f.total)), `${N("+" + n0(f.new30))} חדשים ב־30 יום` + (f.newTrend > 0 ? ` <span class="up">▲</span>` : "")) +
+      kpi("צפיות בעמוד ב־30 יום", N(n0(d.pageViews)), trend(d.pageViewsTrend, "בעמוד החברה")) +
+      kpi("לייקים ותגובות", N(n0(eng)), `${N(n0(d.likes))} לייקים · ${N(n0(d.comments))} תגובות`);
+    barChart(document.getElementById("l-chart"), (d.daily || []).map((x) => ({ d: x.d, s: x.imp })), [{ key: "s", label: "חשיפות" }], { label: "חשיפות לפי יום" });
+    document.getElementById("l-locations").innerHTML = brows((f.countries || []).map((x) => ({ k: x.name, n: x.n, extra: x.pct != null ? ` · ${x.pct}%` : "" })), 0);
+    document.getElementById("l-functions").innerHTML = brows((f.functions || []).map((x) => ({ k: x.name, n: x.n, extra: x.pct != null ? ` · ${x.pct}%` : "" })), 0);
+    document.getElementById("l-err").hidden = true;
+  } catch (e) { document.getElementById("l-err").hidden = false; }
+}
+/* ---------- Views and refresh ---------- */
+function show(v) {
+  if (!["out", "li", "site"].includes(v)) v = "out";
+  document.querySelectorAll(".views button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.v === v)));
+  document.querySelectorAll(".view").forEach((el) => (el.hidden = el.id !== "v-" + v));
+  document.querySelectorAll(".title-row").forEach((el) => (el.hidden = el.dataset.for !== v));
+  try { history.replaceState(null, "", v === "out" ? location.pathname : "?v=" + v); } catch (e) {}
+}
+const btn = document.getElementById("refresh"), rstat = document.getElementById("r-status");
+async function refreshAll(manual) {
+  if (manual) { btn.disabled = true; btn.classList.add("spin"); rstat.textContent = "מרענן…"; }
+  await Promise.all([loadOut(), loadLi(), loadSite()]);
+  const t = new Date().toLocaleTimeString("he-IL", { timeZone: "Asia/Jerusalem", hour: "2-digit", minute: "2-digit" });
+  rstat.textContent = `נטען מחדש ב־${t}`;
+  if (manual) { btn.disabled = false; btn.classList.remove("spin"); }
+}
+btn.addEventListener("click", () => refreshAll(true));
+document.querySelectorAll(".views button").forEach((b) => b.addEventListener("click", () => show(b.dataset.v)));
+document.querySelectorAll('[data-for="site"] .tabs button').forEach((b) => b.addEventListener("click", () => { range = b.dataset.p; loadSite(); }));
+show(new URLSearchParams(location.search).get("v") || "out");
+refreshAll(false);
+setInterval(() => refreshAll(false), 120000);
+</script>
+</body>
+</html>

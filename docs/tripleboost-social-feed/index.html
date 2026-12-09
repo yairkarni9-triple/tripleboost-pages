@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ניהול פיד סושיאל</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Heebo',Arial,sans-serif;background:#f4f6fa;color:#1a1f2e;line-height:1.5}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 18px 60px}
+  h1{font-size:28px;margin:0 0 6px}
+  .sub{color:#5b6475;margin:0 0 24px}
+  .card{background:#fff;border:1px solid #e3e7ef;border-radius:14px;padding:20px;margin-bottom:16px}
+  .card h2{font-size:19px;margin:0 0 14px;color:#1d4ed8}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .row:last-child{margin-bottom:0}
+  label{display:block;font-size:14px;font-weight:500;margin-bottom:4px;color:#374151}
+  input{width:100%;padding:11px 12px;border:1px solid #d1d6e0;border-radius:9px;font:inherit;font-size:15px;background:#fbfcfe}
+  input:focus{outline:none;border-color:#1d4ed8;background:#fff}
+  input[type=url]{direction:ltr;text-align:left}
+  .top{margin-bottom:16px}
+  button{width:100%;padding:15px;border:0;border-radius:11px;background:#1d4ed8;color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.6;cursor:default}
+  .msg{text-align:center;margin-top:14px;font-weight:500}
+  .ok{color:#15803d}.err{color:#b91c1c}
+  @media (max-width:560px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ניהול פיד סושיאל</h1>
+  <p class="sub">ממלאים פרויקט ומוצר לכל שבוע, עם קישור לדרייב, ולוחצים שלח.</p>
+
+  <form id="f">
+    <div id="weeks"></div>
+    <button type="submit" id="send">שלח</button>
+    <div class="msg" id="msg"></div>
+  </form>
+</div>
+
+<script>
+const HOOK = 'https://hook.eu2.make.com/328u9u1ipz9jtyccgq9bwmyh5kiqgsnn';
+const weeks = document.getElementById('weeks');
+for (let w = 1; w <= 4; w++) {
+  weeks.insertAdjacentHTML('beforeend', `
+  <div class="card">
+    <h2>שבוע ${w}</h2>
+    <div class="row">
+      <div><label>פרויקט</label><input name="w${w}_project" type="text"></div>
+      <div><label>קישור לדרייב (פרויקט)</label><input name="w${w}_project_link" type="url" placeholder="https://drive.google.com/..."></div>
+    </div>
+    <div class="row">
+      <div><label>מוצר</label><input name="w${w}_product" type="text"></div>
+      <div><label>קישור לדרייב (מוצר)</label><input name="w${w}_product_link" type="url" placeholder="https://drive.google.com/..."></div>
+    </div>
+  </div>`);
+}
+
+const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cell = (text, link) => {
+  const t = esc(text) || '<span style="color:#999">—</span>';
+  const l = link ? `<br><a href="${esc(link)}" style="color:#1d4ed8">קישור לדרייב</a>` : '';
+  return `<td style="padding:10px;border:1px solid #e3e7ef;vertical-align:top">${t}${l}</td>`;
+};
+
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const msg = document.getElementById('msg'), btn = document.getElementById('send');
+  let filled = false, rows = '';
+  for (let w = 1; w <= 4; w++) {
+    const p = fd.get(`w${w}_project`), pl = fd.get(`w${w}_project_link`),
+          d = fd.get(`w${w}_product`), dl = fd.get(`w${w}_product_link`);
+    if (p || pl || d || dl) filled = true;
+    rows += `<tr><td style="padding:10px;border:1px solid #e3e7ef;font-weight:bold;white-space:nowrap">שבוע ${w}</td>${cell(p, pl)}${cell(d, dl)}</tr>`;
+  }
+  if (!filled) { msg.className = 'msg err'; msg.textContent = 'צריך למלא לפחות שדה אחד.'; return; }
+  const client = '';
+  const html = `<div dir="rtl" style="font-family:Arial,sans-serif;text-align:right;color:#1a1f2e">
+    <h2 style="margin:0 0 12px">ניהול פיד סושיאל${client ? ' – ' + esc(client) : ''}</h2>
+    <table style="border-collapse:collapse;width:100%;max-width:640px;font-size:14px">
+      <tr style="background:#f1f4fa"><th style="padding:10px;border:1px solid #e3e7ef">שבוע</th><th style="padding:10px;border:1px solid #e3e7ef">פרויקט</th><th style="padding:10px;border:1px solid #e3e7ef">מוצר</th></tr>
+      ${rows}
+    </table></div>`;
+  btn.disabled = true; btn.textContent = 'שולח...'; msg.textContent = '';
+  try {
+    const r = await fetch(HOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subject: 'ניהול פיד סושיאל' + (client ? ' – ' + client : ''), html, client }) });
+    if (!r.ok) throw new Error(r.status);
+    msg.className = 'msg ok'; msg.textContent = 'נשלח בהצלחה ✓';
+    e.target.reset();
+  } catch (err) {
+    msg.className = 'msg err'; msg.textContent = 'השליחה נכשלה, נסו שוב.';
+  }
+  btn.disabled = false; btn.textContent = 'שלח';
+});
+</script>
+</body>
+</html>

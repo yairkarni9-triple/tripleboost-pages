@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>פניות קרות · Domasa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#fff;--bg2:#fafafa;--hover:#f2f2f2;--line:#eaeaea;--line2:#d4d4d4;--fg:#171717;--muted:#666;--faint:#767676;--inv:#fff;--blue:#0068d6;
+--ok-bg:#e8f7ec;--ok:#0f7b35;--warn-bg:#fff4dc;--warn:#9c5700;--bad-bg:#ffebeb;--bad:#c62a2f;--info-bg:#e9f2ff;--info:#0058b8;
+--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.06);--overlay:rgba(0,0,0,.25)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--bg2:#111;--hover:#1a1a1a;--line:#262626;--line2:#3a3a3a;--fg:#ededed;--muted:#a1a1a1;--faint:#8a8a8a;--inv:#0a0a0a;--blue:#52a8ff;--ok-bg:#0f2a19;--ok:#5fd48a;--warn-bg:#2e2108;--warn:#f5b444;--bad-bg:#2e1012;--bad:#ff6b6f;--info-bg:#0c2240;--info:#6db3ff;--shadow:0 0 0 1px #262626,0 8px 30px rgba(0,0,0,.6);--overlay:rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a0a;--bg2:#111;--hover:#1a1a1a;--line:#262626;--line2:#3a3a3a;--fg:#ededed;--muted:#a1a1a1;--faint:#8a8a8a;--inv:#0a0a0a;--blue:#52a8ff;--ok-bg:#0f2a19;--ok:#5fd48a;--warn-bg:#2e2108;--warn:#f5b444;--bad-bg:#2e1012;--bad:#ff6b6f;--info-bg:#0c2240;--info:#6db3ff;--shadow:0 0 0 1px #262626,0 8px 30px rgba(0,0,0,.6);--overlay:rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg2);color:var(--fg);font-family:Rubik,system-ui,sans-serif;font-size:14px;line-height:1.5;padding:16px}
+button,textarea,input{font:inherit;color:inherit} button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.app{max-width:1320px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 32px);position:relative}
+.side{border-inline-end:1px solid var(--line);background:var(--bg2);padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px;font-weight:600}
+.mark{width:26px;height:26px;border-radius:7px;background:var(--fg);color:var(--inv);display:grid;place-items:center;font-size:14px}
+.sec{font-size:12px;color:var(--faint);padding:8px 8px 4px}
+.nav{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;border:0;background:none;text-align:start;color:var(--muted);width:100%}
+.nav:hover{background:var(--hover);color:var(--fg)} .nav[aria-current="page"]{background:var(--hover);color:var(--fg);font-weight:500}
+.nav svg{width:16px;height:16px;flex:none} .nav .count{margin-inline-start:auto;font-size:12px;color:var(--faint)}
+.main{display:flex;flex-direction:column;min-width:0}
+.top{display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.crumb{color:var(--muted)} .crumb b{color:var(--fg);font-weight:500}
+.icon-btn{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.icon-btn:hover{background:var(--hover)} .icon-btn svg{width:16px;height:16px}
+.view{padding:24px 20px 32px;display:flex;flex-direction:column;gap:20px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:26px;font-weight:600} .sub{color:var(--muted);margin:4px 0 0}
+h2{margin:0;font-size:15px;font-weight:500}
+.btn{border:1px solid var(--line2);background:var(--bg);border-radius:6px;padding:6px 12px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--hover)} .btn.p{background:var(--fg);color:var(--inv);border-color:var(--fg)} .btn.p:hover{opacity:.88}
+.btn[disabled]{opacity:.5;cursor:default} .btn.sm{font-size:13px;padding:4px 10px} .btn.on{background:var(--hover);border-color:var(--fg)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;min-width:0}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{padding:16px} .stat small{color:var(--muted);font-size:13px}
+.stat .v{display:block;font-family:"Geist Mono",monospace;font-size:26px;font-weight:500;margin:6px 0 2px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.stat .s{color:var(--faint);font-size:12px}
+.bar{height:8px;background:var(--hover);border-radius:999px;overflow:hidden} .bar i{display:block;height:100%;background:var(--fg)}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-new{background:var(--info-bg);color:var(--info)}.b-ok{background:var(--ok-bg);color:var(--ok)}.b-warn{background:var(--warn-bg);color:var(--warn)}.b-bad{background:var(--bad-bg);color:var(--bad)}.b-mute{background:var(--hover);color:var(--muted)}
+.chip{border:1px dashed var(--line2);background:var(--bg);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted)}
+.chip[aria-pressed="true"]{border-style:solid;color:var(--fg);background:var(--hover)}
+.inbox{display:grid;grid-template-columns:320px minmax(0,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden;min-height:600px;background:var(--bg)}
+.list{border-inline-end:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.filters{display:flex;gap:6px;padding:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rows{overflow:auto;flex:1}
+.row{border:0;background:none;width:100%;text-align:start;display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.row:hover{background:var(--bg2)} .row[aria-current="true"]{background:var(--hover)}
+.row .t{min-width:0;flex:1} .row .n{display:flex;justify-content:space-between;gap:8px} .row b{font-weight:500}
+.row .pv{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:500;flex:none;background:var(--hover);border:1px solid var(--line)}
+.conv{display:flex;flex-direction:column;min-width:0}
+.msgs{flex:1;padding:20px;display:flex;flex-direction:column;gap:14px;overflow:auto;max-height:62vh}
+.msg{border:1px solid var(--line);border-radius:8px;padding:14px 16px} .msg.out{background:var(--bg2)}
+.msg .mh{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:13px} .msg .mh b{font-weight:500}
+.msg .body{white-space:pre-line;overflow-wrap:anywhere}
+.composer{border-top:1px solid var(--line);padding:12px 20px;display:flex;flex-direction:column;gap:8px;background:var(--bg2)}
+textarea,.input{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--bg);min-width:0}
+textarea{resize:vertical}
+.empty{padding:48px 24px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--fg);font-weight:500;font-size:15px;margin-bottom:4px}
+.tbl{overflow-x:auto} table{width:100%;border-collapse:collapse;min-width:640px}
+th{font-weight:400;color:var(--muted);font-size:12.5px;text-align:start;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg2);white-space:nowrap}
+td{padding:11px 16px;border-bottom:1px solid var(--line);white-space:nowrap} tbody tr:hover td{background:var(--bg2)}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;gap:8px;flex-wrap:wrap}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.frow:last-child{border-bottom:0} .frow h3{margin:0;font-size:14px;font-weight:500} .frow p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.mail{padding:16px;white-space:pre-line}
+.toast{position:fixed;bottom:24px;inset-inline-end:24px;background:var(--fg);color:var(--inv);padding:10px 14px;border-radius:8px;z-index:9;box-shadow:var(--shadow)}
+.skel{color:var(--faint);padding:24px}
+.back{display:none}
+@media (max-width:980px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.frow{grid-template-columns:1fr;gap:8px}}
+@media (max-width:760px){
+  body{padding:0}.app{grid-template-columns:1fr;border-radius:0;min-height:100vh}
+  .side{flex-direction:row;overflow-x:auto;border-inline-end:0;border-bottom:1px solid var(--line);padding:8px}
+  .sec,.nav .count{display:none}.brand{padding:4px 8px}.nav{width:auto;white-space:nowrap}
+  .inbox{grid-template-columns:1fr}.inbox.open .list{display:none}.inbox:not(.open) .conv{display:none}.back{display:inline-flex}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><span class="mark">פ</span>פניות קרות</div>
+    <div class="sec" id="acct">…</div>
+    <button class="nav" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>סקירה</button>
+    <button class="nav" data-view="inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12h-5l-3 3-3-3H4z"/></svg>תיבה<span class="count mono" id="cnt-inbox"></span></button>
+    <button class="nav" data-view="halls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"/></svg>אולמות<span class="count mono" id="cnt-halls"></span></button>
+    <button class="nav" data-view="campaign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>הקמפיין</button>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <span class="crumb">פניות לאולמות / <b id="crumb">סקירה</b></span>
+      <span id="status-badge"></span>
+      <button class="icon-btn" id="refresh" aria-label="רענון" style="margin-inline-start:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
+      <button class="icon-btn" id="theme" aria-label="מצב כהה או בהיר"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </div>
+    <div class="view" id="view"><div class="skel">טוען…</div></div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+const API = "https://bbupowzicprgtfltyepd.supabase.co/functions/v1/clientOutreach";
+const KEY = location.hash.slice(1) || new URLSearchParams(location.search).get("k") || "";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const S = { view: "overview", ov: null, threads: null, halls: null, cur: null, thread: null, filter: "all", q: "", hallFilter: "all", page: 0 };
+const CAT = { new: ["חדש", "b-new"], interested: ["מעוניין", "b-ok"], info: ["ביקש פרטים", "b-new"], later: ["לא עכשיו", "b-warn"], remove: ["ביקש הסרה", "b-bad"] };
+const HALL = { queued: ["בתור", "b-mute"], sent: ["נשלח", "b-new"], replied: ["ענה", "b-ok"], interested: ["מעוניין", "b-ok"], info: ["ביקש פרטים", "b-new"], later: ["לא עכשיו", "b-warn"], remove: ["ביקש הסרה", "b-bad"], stopped: ["נעצר", "b-mute"], blocked: ["חסום", "b-bad"] };
+const STATUS = { DRAFTED: ["מוכן, עוד לא הופעל", "b-warn"], ACTIVE: ["פעיל", "b-ok"], PAUSED: ["מושהה", "b-warn"], COMPLETED: ["הסתיים", "b-mute"], STOPPED: ["נעצר", "b-mute"] };
+const badge = (m, k) => { const [t, c] = m[k] || m.new || ["", "b-mute"]; return `<span class="badge ${c}">${esc(t)}</span>`; };
+const fmt = (iso) => { if (!iso) return ""; const d = new Date(iso), now = new Date();
+  return d.toDateString() === now.toDateString() ? d.toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString("he-IL", { day: "2-digit", month: "2-digit" }) + " " + d.toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" }); };
+const init2 = (n) => esc(String(n || "?").replace(/["'״]/g, "").trim().slice(0, 2));
+let tt; function toast(t) { const el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(tt); tt = setTimeout(() => (el.hidden = true), 2600); }
+
+async function api(action, extra = {}) {
+  const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: KEY, action, ...extra }) });
+  const d = await r.json().catch(() => ({ error: "שגיאת רשת" }));
+  if (!r.ok || d.error) throw new Error(d.error || "שגיאה");
+  return d;
+}
+
+function go(view) {
+  S.view = view; S.page = 0;
+  document.querySelectorAll(".nav").forEach((b) => b.setAttribute("aria-current", b.dataset.view === view ? "page" : "false"));
+  $("#crumb").textContent = { overview: "סקירה", inbox: "תיבה", halls: "אולמות", campaign: "הקמפיין" }[view];
+  render(); load(view);
+}
+
+async function load(view, force) {
+  try {
+    if ((view === "overview" || view === "campaign") && (!S.ov || force)) { S.ov = await api("overview"); paintHeader(); }
+    if ((view === "overview" || view === "inbox") && (!S.threads || force)) { S.threads = (await api("inbox")).threads; $("#cnt-inbox").textContent = S.threads.length || ""; }
+    if (view === "halls" && (!S.halls || force)) { S.halls = (await api("halls")).halls; $("#cnt-halls").textContent = S.halls.length; }
+    render();
+  } catch (e) { $("#view").innerHTML = `<div class="empty"><b>לא הצלחנו לטעון</b>${esc(e.message)}</div>`; }
+}
+
+function paintHeader() {
+  $("#acct").textContent = S.ov.name;
+  $("#status-badge").innerHTML = badge(STATUS, S.ov.status);
+}
+
+function render() {
+  const v = $("#view");
+  if (S.view === "overview") v.innerHTML = overview();
+  if (S.view === "inbox") v.innerHTML = inbox();
+  if (S.view === "halls") v.innerHTML = halls();
+  if (S.view === "campaign") v.innerHTML = campaign();
+}
+
+function overview() {
+  if (!S.ov) return `<div class="skel">טוען…</div>`;
+  const s = S.ov.stats, th = S.threads || [];
+  const pct = s.total ? Math.round((s.sent / s.total) * 100) : 0;
+  const days = S.ov.daily ? Math.ceil((s.total - s.sent) / S.ov.daily) : 0;
+  const warm = th.filter((t) => t.category === "interested" || t.category === "info").length;
+  const recent = th.slice(0, 6).map((t) => `<li style="display:flex;gap:10px;padding:10px 16px"><span style="width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none;background:var(--${t.category === "remove" ? "bad" : t.category === "interested" ? "ok" : "info"})"></span><div><p style="margin:0">${esc(t.name)} ${t.awaiting ? "קיבל מייל" : "ענה"}${t.city ? " · " + esc(t.city) : ""}</p><small class="mono" style="color:var(--faint)">${fmt(t.replied_at)}</small></div></li>`).join("");
+  return `<div class="head"><div><h1>סקירה</h1><p class="sub">מה יצא לאולמות ומי ענה.</p></div><div style="display:flex;gap:8px"><button class="btn" data-go="campaign">הקמפיין</button><button class="btn p" data-go="inbox">לתיבה</button></div></div>
+  ${(S.ov.approval || {}).status !== "approved" ? `<div class="card" style="padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>${(S.ov.approval || {}).status === "rejected" ? "קיבלנו את ההערות שלך על המיילים ונעדכן." : "המיילים לאולמות מחכים לאישור שלך."}</span><button class="btn p" data-go="campaign">לעבור על המיילים</button></div>` : ""}
+  <div class="stats">
+    <div class="card stat"><small>נשלחו</small><span class="v">${s.sent}</span><span class="s">מתוך <span class="mono">${s.total}</span> אולמות</span></div>
+    <div class="card stat"><small>ענו</small><span class="v">${s.replied}</span><span class="s">${s.sent ? `<span class="mono">${Math.round((s.replied / s.sent) * 100)}%</span> מהנשלחים` : "עוד לא נשלח"}</span></div>
+    <div class="card stat"><small>מעוניינים</small><span class="v">${warm}</span><span class="s">מסומנים מעוניין או ביקשו פרטים</span></div>
+    <div class="card stat"><small>ביום</small><span class="v">${S.ov.daily || 0}</span><span class="s">אולמות חדשים, ראשון עד חמישי</span></div>
+  </div>
+  <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between"><h2>התקדמות הרשימה</h2><span class="mono" style="color:var(--muted)">${s.sent} / ${s.total}</span></div><div class="bar"><i style="width:${pct}%"></i></div><small style="color:var(--muted)">${S.ov.status === "DRAFTED" ? "הקמפיין מוכן ויתחיל לשלוח ברגע שנפעיל אותו." : days ? `עוד כ־<span class="mono">${days}</span> ימי שליחה עד סוף הרשימה.` : "כל הרשימה נשלחה."}</small></div>
+  <div class="card"><div class="card-h"><h2>תשובות אחרונות</h2><button class="btn sm" data-go="inbox">לכל התיבה</button></div>${recent ? `<ul style="list-style:none;margin:0;padding:6px 0">${recent}</ul>` : `<div class="empty"><b>עוד אין תשובות</b>כשאולם יענה, התשובה תופיע כאן ובתיבה.</div>`}</div>`;
+}
+
+function inbox() {
+  if (!S.threads) return `<div class="skel">טוען את התיבה…</div>`;
+  const f = { all: () => true, open: (t) => ["new", "interested", "info"].includes(t.category), later: (t) => t.category === "later", remove: (t) => t.category === "remove" }[S.filter];
+  const list = S.threads.filter(f);
+  const chips = [["all", "הכל"], ["open", "פתוחות"], ["later", "לא עכשיו"], ["remove", "הסרה"]].map(([k, l]) => `<button class="chip" data-filter="${k}" aria-pressed="${S.filter === k}">${l}</button>`).join("");
+  const rows = list.map((t) => `<button class="row" data-thread="${esc(t.email)}" aria-current="${S.cur === t.email}"><span class="av">${init2(t.name)}</span><span class="t"><span class="n"><b>${esc(t.name)}</b><small class="mono" style="color:var(--faint)">${fmt(t.replied_at)}</small></span><span class="pv">${esc(t.city || t.email)}</span><span style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">${t.awaiting ? badge({ x: ["נשלח, מחכה לתשובה", "b-mute"] }, "x") : badge(CAT, t.category)}${t.test ? badge({ x: ["טסט", "b-new"] }, "x") : ""}</span></span></button>`).join("");
+  return `<div class="head"><div><h1>תיבה</h1><p class="sub">כל תשובות האולמות במקום אחד. עונים מכאן, והמייל יוצא מאותה תיבה שפנתה לאולם.</p></div></div>
+  <div class="inbox ${S.cur ? "open" : ""}">
+    <div class="list"><div class="filters">${chips}</div><div class="rows">${rows || `<div class="empty"><b>${S.threads.length ? "אין שיחות בסינון הזה" : "עוד אין תשובות"}</b>${S.threads.length ? "" : "התשובות של האולמות ייכנסו לכאן."}</div>`}</div></div>
+    <div class="conv">${conv()}</div>
+  </div>`;
+}
+
+function conv() {
+  if (!S.cur) return `<div class="empty" style="margin:auto"><b>בחרו שיחה</b>לחצו על אולם מהרשימה כדי לראות את השיחה ולענות.</div>`;
+  const t = S.thread;
+  if (!t || t.email !== S.cur) return `<div class="skel">טוען שיחה…</div>`;
+  const marks = [["interested", "מעוניין"], ["info", "ביקש פרטים"], ["later", "לא עכשיו"], ["remove", "הסרה"]].map(([k, l]) => `<button class="btn sm ${t.category === k ? "on" : ""}" data-mark="${k}" aria-pressed="${t.category === k}">${l}</button>`).join("");
+  const msgs = t.messages.map((m) => `<div class="msg ${m.dir}"><div class="mh"><b>${m.dir === "in" ? esc(t.name) : "אנחנו · " + esc(m.from)}</b><small class="mono" style="color:var(--faint)">${fmt(m.time)}</small></div>${m.subject && m.dir === "out" ? `<div style="color:var(--muted);font-size:13px;margin-bottom:6px">${esc(m.subject)}</div>` : ""}<div class="body">${esc(m.text)}</div></div>`).join("");
+  return `<div class="card-h" style="border-radius:0"><div style="display:flex;gap:10px;align-items:center"><button class="btn sm back" data-back>חזרה</button><div><h2>${esc(t.name)}</h2><small style="color:var(--faint)">${esc(t.city)}${t.phone ? ` · <a class="mono" href="tel:${esc(t.phone)}" style="color:var(--blue)">${esc(t.phone)}</a>` : ""} · <span class="mono">${esc(t.email)}</span></small></div></div><div style="display:flex;gap:6px;flex-wrap:wrap">${marks}</div></div>
+  <div class="msgs" id="msgs">${msgs || `<div class="empty">אין הודעות בשיחה הזו.</div>`}</div>
+  <div class="composer">
+    <label for="reply" style="font-size:13px;color:var(--muted)">תשובה ל${esc(t.name)}${t.mailbox ? ` · יוצאת מ־<span class="mono">${esc(t.mailbox)}</span>` : ""}</label>
+    <textarea id="reply" rows="4" placeholder="כתבו תשובה…"></textarea>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <input class="input" id="note" placeholder="הערה פנימית (רק אצלנו)" value="${esc(t.note)}" style="flex:1;min-width:180px">
+      <div style="display:flex;gap:8px"><button class="btn" data-save-note>שמירת הערה</button><button class="btn p" data-send>שליחה</button></div>
+    </div>
+  </div>`;
+}
+
+function halls() {
+  if (!S.halls) return `<div class="skel">טוען את רשימת האולמות…</div>`;
+  const q = S.q.trim();
+  const counts = {}; S.halls.forEach((h) => (counts[h.status] = (counts[h.status] || 0) + 1));
+  let list = S.halls.filter((h) => (S.hallFilter === "all" || h.status === S.hallFilter) && (!q || (h.name + " " + h.city + " " + h.email).includes(q)));
+  const per = 50, pages = Math.max(1, Math.ceil(list.length / per)); S.page = Math.min(S.page, pages - 1);
+  const shown = list.slice(S.page * per, S.page * per + per);
+  const chips = [["all", "הכל", S.halls.length], ...Object.keys(HALL).filter((k) => counts[k]).map((k) => [k, HALL[k][0], counts[k]])].map(([k, l, n]) => `<button class="chip" data-hf="${k}" aria-pressed="${S.hallFilter === k}">${l} <span class="mono">${n}</span></button>`).join("");
+  return `<div class="head"><div><h1>אולמות</h1><p class="sub">כל האולמות ברשימה. כל אולם מקבל מייל אחד בלבד.</p></div></div>
+  <div class="card" style="overflow:hidden">
+    <div style="display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center"><input class="input" id="q" aria-label="חיפוש" placeholder="חיפוש לפי שם, עיר או מייל" value="${esc(S.q)}" style="min-width:240px">${chips}</div>
+    <div class="tbl"><table><thead><tr><th>אולם</th><th>עיר</th><th>טלפון</th><th>מייל</th><th>סטטוס</th></tr></thead><tbody>
+    ${shown.map((h) => `<tr><td><div style="display:flex;align-items:center;gap:10px"><span class="av">${init2(h.name)}</span>${esc(h.name)}</div></td><td>${esc(h.city)}</td><td class="mono">${esc(h.phone)}</td><td class="mono" style="color:var(--muted)">${esc(h.email)}</td><td>${badge(HALL, h.status)}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">אין תוצאות</td></tr>`}
+    </tbody></table></div>
+    <div class="foot"><span>מוצגים <span class="mono">${shown.length}</span> מתוך <span class="mono">${list.length}</span></span><span style="display:flex;gap:6px;align-items:center"><button class="btn sm" data-pg="-1" ${S.page ? "" : "disabled"}>הקודם</button><span class="mono">${S.page + 1} / ${pages}</span><button class="btn sm" data-pg="1" ${S.page < pages - 1 ? "" : "disabled"}>הבא</button></span></div>
+  </div>`;
+}
+
+function campaign() {
+  if (!S.ov) return `<div class="skel">טוען…</div>`;
+  const o = S.ov, canRun = ["ACTIVE", "PAUSED"].includes(o.status);
+  const sch = o.schedule || {}, dayN = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
+  const days = (sch.days || []).map((d) => dayN[d]).join(", ");
+  const n = o.emails.length, share = n === 1 ? "כל האולמות" : n === 2 ? "חצי מהאולמות" : `<span class="mono">${Math.round(100 / n)}%</span> מהאולמות`;
+  return `<div class="head"><div><h1>הקמפיין</h1><p class="sub">מה נשלח לאולמות, מתי ומאילו תיבות.</p></div><div style="display:flex;gap:8px;align-items:center">${badge(STATUS, o.status)}${o.emails.length < 8 && o.emails.every((e) => e.id) && !S.edit ? `<button class="btn" data-edit="new">מייל חדש</button>` : ""}${canRun ? `<button class="btn" data-run="${o.status === "ACTIVE" ? 0 : 1}">${o.status === "ACTIVE" ? "השהיה" : "המשך שליחה"}</button>` : ""}</div></div>
+  ${approvalCard(o)}
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px">
+    ${o.emails.map((e) => S.edit === String(e.id) ? editor(e) : `<div class="card"><div class="card-h"><h2>מייל ${esc(e.label)}</h2><div style="display:flex;gap:8px;align-items:center"><small style="color:var(--muted)">${share}</small>${e.id ? `<button class="btn" data-edit="${e.id}">עריכה</button>` : ""}</div></div><div style="padding:16px 16px 0"><small style="color:var(--muted)">נושא</small><p style="margin:2px 0 0;font-weight:500">${esc(e.subject)}</p></div><div class="mail">${esc(e.body)}</div></div>`).join("")}
+    ${S.edit === "new" ? editor({ label: "חדש", subject: "", body: "היי,\n\n\nסשה בן מויאל\nבשם Domasa" }) : ""}
+  </div>
+  <small style="color:var(--muted)">כל אולם מקבל אחד מהמיילים, בחלוקה שווה. שינוי במייל חל רק על אולמות שעוד לא קיבלו מייל.</small>
+  <div class="card">
+    <div class="frow"><div><h3>קצב</h3><p>כמה אולמות חדשים מקבלים מייל בכל יום</p></div><div style="align-self:center"><span class="mono">${o.daily}</span> ביום</div></div>
+    <div class="frow"><div><h3>ימים ושעות</h3><p>לפי שעון ישראל</p></div><div style="align-self:center">${esc(days)}, <span class="mono">${esc(sch.startHour)}–${esc(sch.endHour)}</span></div></div>
+    <div class="frow"><div><h3>תיבות שולחות</h3><p>כל אולם מקבל מייל מתיבה אחת, והתשובה חוזרת אליה</p></div><div style="align-self:center;display:flex;flex-direction:column;gap:2px">${o.mailboxes.map((m) => `<span class="mono">${esc(m)}</span>`).join("")}</div></div>
+    <div class="frow"><div><h3>פולואפ</h3><p>אין תזכורות אוטומטיות</p></div><div style="align-self:center">מייל אחד לכל אולם</div></div>
+  </div>`;
+}
+
+function approvalCard(o) {
+  const a = o.approval || { status: "pending" };
+  const when = a.at ? new Date(a.at).toLocaleString("he-IL", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+  if (S.rejecting) return `<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><h2>מה לשנות?</h2>
+    <textarea id="ap-note" rows="4" placeholder="למשל: במייל B להוריד את המשפט על הטלפון…"></textarea>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-ap-cancel>ביטול</button><button class="btn p" data-ap="0">שליחה</button></div></div>`;
+  const head = a.status === "approved" ? `${badge({ x: ["אושר", "b-ok"] }, "x")}<span>המיילים אושרו${when ? ` ב־<span class="mono">${esc(when)}</span>` : ""}. נעלה את הקמפיין לאוויר אחרי בדיקה אחרונה.</span>`
+    : a.status === "rejected" ? `${badge({ x: ["נשלח לתיקון", "b-bad"] }, "x")}<span>ביקשתם שינויים: ${esc(a.note)}</span>`
+    : `${badge({ x: ["מחכה לאישור", "b-warn"] }, "x")}<span>עברו על המיילים למטה. אפשר לערוך כל מייל, ובסוף לאשר.</span>`;
+  const btns = a.status === "approved" ? "" : `<button class="btn" data-ap-reject>לא מאשר</button><button class="btn p" data-ap="1">מאשר</button>`;
+  return `<div class="card" style="padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${head}</div><div style="display:flex;gap:8px">${btns}</div></div>`;
+}
+
+function editor(e) {
+  return `<div class="card"><div class="card-h"><h2>${e.id ? "עריכת מייל " + esc(e.label) : "מייל חדש"}</h2></div>
+  <div style="padding:16px;display:flex;flex-direction:column;gap:10px">
+    <label style="display:flex;flex-direction:column;gap:4px"><small style="color:var(--muted)">נושא</small><input class="input" id="ed-subject" value="${esc(e.subject)}"></label>
+    <label style="display:flex;flex-direction:column;gap:4px"><small style="color:var(--muted)">תוכן המייל</small><textarea id="ed-body" rows="16">${esc(e.body)}</textarea></label>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-edit-cancel>ביטול</button><button class="btn p" data-edit-save="${e.id || ""}">שמירה</button></div>
+  </div></div>`;
+}
+
+async function openThread(email) {
+  S.cur = email; S.thread = null; render();
+  try { S.thread = await api("thread", { email }); render(); const m = $("#msgs"); if (m) m.scrollTop = m.scrollHeight; }
+  catch (e) { toast(e.message); }
+}
+
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("button,[data-go]"); if (!b) return;
+  if (b.dataset.view) return go(b.dataset.view);
+  if (b.dataset.go) return go(b.dataset.go);
+  if (b.dataset.filter) { S.filter = b.dataset.filter; return render(); }
+  if (b.dataset.hf) { S.hallFilter = b.dataset.hf; S.page = 0; return render(); }
+  if (b.dataset.pg) { S.page += Number(b.dataset.pg); return render(); }
+  if (b.dataset.thread) return openThread(b.dataset.thread);
+  if (b.hasAttribute("data-back")) { S.cur = null; return render(); }
+  if (b.dataset.mark) {
+    const cat = S.thread.category === b.dataset.mark ? "none" : b.dataset.mark;
+    try { await api("mark", { email: S.cur, category: cat }); const v = cat === "none" ? "new" : cat; S.thread.category = v; const t = S.threads.find((x) => x.email === S.cur); if (t) t.category = v; render(); toast(cat === "none" ? "הסימון הוסר" : "סומן: " + CAT[v][0]); }
+    catch (err) { toast(err.message); }
+    return;
+  }
+  if (b.hasAttribute("data-save-note")) {
+    const note = $("#note").value;
+    try { await api("note", { email: S.cur, note }); S.thread.note = note; toast("ההערה נשמרה"); } catch (err) { toast(err.message); }
+    return;
+  }
+  if (b.hasAttribute("data-send")) {
+    const text = $("#reply").value.trim(); if (!text) return toast("כתבו תשובה קודם");
+    b.disabled = true; b.textContent = "שולח…";
+    try { const r = await api("reply", { email: S.cur, text }); S.thread.messages.push({ dir: "out", from: r.from || S.thread.mailbox, time: new Date().toISOString(), text }); render(); toast("התשובה נשלחה"); }
+    catch (err) { toast(err.message); b.disabled = false; b.textContent = "שליחה"; }
+    return;
+  }
+  if (b.dataset.edit) { S.edit = b.dataset.edit; render(); const f = $("#ed-subject"); if (f) f.focus(); return; }
+  if (b.hasAttribute("data-edit-cancel")) { S.edit = null; return render(); }
+  if (b.dataset.editSave !== undefined) {
+    const subject = $("#ed-subject").value.trim(), body = $("#ed-body").value.trim();
+    if (!subject || !body) return toast("חסר נושא או תוכן");
+    b.disabled = true; b.textContent = "שומר…";
+    try { await api("save_email", { id: b.dataset.editSave ? Number(b.dataset.editSave) : null, subject, body }); S.edit = null; toast(b.dataset.editSave ? "המייל עודכן" : "המייל נוסף"); await load("campaign", true); }
+    catch (err) { toast(err.message); b.disabled = false; b.textContent = "שמירה"; }
+    return;
+  }
+  if (b.hasAttribute("data-ap-reject")) { S.rejecting = true; render(); const n = $("#ap-note"); if (n) n.focus(); return; }
+  if (b.hasAttribute("data-ap-cancel")) { S.rejecting = false; return render(); }
+  if (b.dataset.ap !== undefined) {
+    const ok = b.dataset.ap === "1", note = ok ? "" : ($("#ap-note")?.value || "").trim();
+    if (!ok && !note) return toast("כתבו מה לשנות");
+    b.disabled = true;
+    try { await api("approve", { ok, note }); S.rejecting = false; toast(ok ? "המיילים אושרו, תודה!" : "ההערות נשלחו"); await load("campaign", true); }
+    catch (err) { toast(err.message); b.disabled = false; }
+    return;
+  }
+  if (b.dataset.run !== undefined) {
+    try { await api("run", { on: b.dataset.run === "1" }); toast(b.dataset.run === "1" ? "השליחה ממשיכה" : "הקמפיין הושהה"); await load("campaign", true); } catch (err) { toast(err.message); }
+  }
+});
+document.addEventListener("input", (e) => { if (e.target.id === "q") { S.q = e.target.value; S.page = 0; const pos = e.target.selectionStart; render(); const q = $("#q"); q.focus(); q.setSelectionRange(pos, pos); } });
+$("#refresh").onclick = () => { S.ov = S.threads = S.halls = null; if (S.cur) openThread(S.cur); go(S.view); toast("עודכן"); };
+$("#theme").onclick = () => { const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; r.dataset.theme = dark ? "light" : "dark"; };
+if (!KEY) $("#view").innerHTML = `<div class="empty"><b>חסר מפתח בקישור</b>פתחו את הקישור המלא שקיבלתם.</div>`;
+else go("overview");
+</script>
+</body>
+</html>

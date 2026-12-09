@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motomea LinkedIn Month Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: navy masthead, then a calm white document; every post is a real LinkedIn mockup with short Hebrew notes beside it. Single light theme on purpose (it mirrors LinkedIn's light feed). */
+:root{
+  --paper:#FFFFFF; --ink:#0D2431; --navy:#034963; --coral:#E5352B; --mist:#F2F4F6; --line:#DCE2E7; --chip:#E3EEF3; --li:#191919;
+  --he:"Assistant","Arial Hebrew","Noto Sans Hebrew",system-ui,sans-serif;
+  --sys:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--he);font-size:17px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mast{background:var(--navy);color:#fff}
+.mast .wrap{padding-block:44px 40px;display:grid;gap:14px}
+.mast .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:#A9CBD8;direction:ltr;text-align:right}
+.mast h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0;font-weight:800;text-wrap:balance}
+.mast p{margin:0;max-width:64ch;font-size:19px}
+section{padding-block:48px 8px}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;margin:0 0 6px;color:var(--navy);text-wrap:balance}
+.lead{margin:0 0 26px;max-width:68ch}
+h3.week{font-size:21px;font-weight:800;margin:34px 0 14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h3.week span{font-weight:400;font-size:16px}
+/* insight boxes */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.facts div{padding:18px 20px;border-inline-start:1px solid var(--line);min-width:0}
+.facts div:first-child{border-inline-start:0}
+.facts b{display:block;color:var(--navy);font-size:18px;margin-bottom:4px}
+.facts p{margin:0;font-size:16px}
+.src{font-size:14px;color:#5A6670;margin-top:10px}
+/* page basics */
+.page-mock{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;max-width:760px}
+.page-mock .cover{display:block;width:100%;height:auto}
+.page-mock .id{display:flex;gap:14px;align-items:flex-end;padding:0 18px 16px;margin-top:-30px;direction:ltr;font-family:var(--sys);color:var(--li)}
+.page-mock .id img{width:72px;height:72px;border-radius:8px;border:3px solid #fff;background:#fff;object-fit:contain;position:relative}
+.page-mock .id b{font-size:19px;display:block}
+.page-mock .id span{font-size:14px}
+.rows{display:grid;margin-top:22px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:190px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row > div{min-width:0}
+.row .k{font-weight:800;color:var(--navy)}
+.en{direction:ltr;text-align:left;font-family:var(--sys);font-size:15.5px;color:var(--li);background:var(--mist);border-radius:8px;padding:12px 14px;white-space:pre-line;margin:0 0 6px}
+.note{margin:0}
+.before-after{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.before-after figure{margin:0;min-width:0}
+.before-after img{display:block;width:100%;border-radius:6px;border:1px solid var(--line)}
+.before-after figcaption{font-size:14px;margin-top:4px}
+/* gantt */
+.gantt-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table.gantt{border-collapse:collapse;width:100%;min-width:720px;font-size:16px}
+.gantt th,.gantt td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:right;vertical-align:top}
+.gantt thead th{background:var(--mist);font-weight:800;color:var(--navy)}
+.gantt tbody th{font-weight:800;width:150px}
+.gantt tbody th span{display:block;font-weight:400;font-size:14px}
+.gantt tr:last-child th,.gantt tr:last-child td{border-bottom:0}
+.gantt a{color:var(--ink);text-decoration:none;display:block}
+.gantt a:hover b,.gantt a:focus-visible b{text-decoration:underline}
+.gantt .f{display:inline-block;margin-top:4px;font-size:13px;background:var(--chip);color:var(--navy);border-radius:20px;padding:1px 10px}
+.cal td{width:17%;height:96px}
+.cal td.off{background:var(--mist)}
+.cal b{display:block}
+.cal .paid{background:#FCE9E7;color:#B3261E}
+/* post cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:30px}
+.card{display:grid;gap:12px;align-content:start;min-width:0;scroll-margin-top:16px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:800}
+.meta .f{font-weight:600;font-size:14px;background:var(--chip);color:var(--navy);border-radius:20px;padding:2px 12px}
+.why{display:grid;gap:4px}
+.why p{margin:0}
+.why b{color:var(--navy)}
+/* LinkedIn mockup */
+.li{direction:ltr;text-align:left;font-family:var(--sys);color:var(--li);background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(13,36,49,.06)}
+.li-head{display:flex;gap:10px;align-items:center;padding:12px 14px 6px}
+.li-head img{width:44px;height:44px;border-radius:6px;object-fit:contain;border:1px solid var(--line);background:#fff;flex:none}
+.li-head b{font-size:14.5px;display:block;line-height:1.25}
+.li-head span{font-size:12.5px;display:block;line-height:1.3;color:#666}
+.li-text{padding:4px 14px 12px;font-size:14px;line-height:1.45;white-space:pre-line}
+.li-text .tag{color:#0A66C2;font-weight:600}
+.li-media img{display:block;width:100%;height:auto}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:6px;background:#F3F2EF}
+.strip img{width:150px;flex:none;border-radius:4px;height:auto}
+.pages{font-size:12px;padding:6px 14px;color:#666;border-top:1px solid var(--line)}
+.li-cta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:#EEF3F8}
+.li-cta b{font-size:14px}
+.li-cta span{font-size:12px;display:block;color:#555}
+.li-cta .btn{border:1px solid #0A66C2;color:#0A66C2;border-radius:16px;padding:4px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.form{direction:ltr;text-align:left;font-family:var(--sys);font-size:13.5px;border:1px dashed var(--line);border-radius:8px;padding:10px 12px;color:var(--li)}
+.form b{display:block;margin-bottom:4px}
+/* paid */
+.offer{border:2px solid var(--coral);border-radius:12px;padding:20px 22px;display:grid;gap:8px;max-width:820px;margin-bottom:26px}
+.offer .en{background:#FDF1F0}
+.vs-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:30px}
+table.vs{border-collapse:collapse;width:100%;min-width:640px;font-size:16px}
+.vs th,.vs td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.vs thead th{background:var(--mist);color:var(--navy)}
+.vs tbody th{width:150px}
+.vs tr:last-child th,.vs tr:last-child td{border-bottom:0}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:30px}
+.flow div{padding:16px 18px;border-inline-start:1px solid var(--line);min-width:0}
+.flow div:first-child{border-inline-start:0}
+.flow b{display:block;color:var(--navy);font-size:17px}
+.flow p{margin:4px 0 0;font-size:15.5px}
+.approve{counter-reset:a;display:grid;gap:0;border-top:1px solid var(--line);padding:0;margin:0;list-style:none}
+.approve li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:34px 1fr;gap:10px}
+.approve li::before{counter-increment:a;content:counter(a);font-family:var(--mono);color:var(--coral);font-weight:500}
+.end{margin-top:46px;border-top:1px solid var(--line);padding-block:22px 46px;font-weight:600}
+a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media (max-width:640px){
+  .row{grid-template-columns:1fr;gap:6px}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow div{border-inline-start:0;border-bottom:1px solid var(--line)}
+  .facts div{border-inline-start:0;border-top:1px solid var(--line)}
+  .before-after{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<div dir="rtl">
+<header class="mast"><div class="wrap">
+  <img src="img/avatar.png" alt="Motomea" style="width:46px;height:46px;border-radius:8px;background:#fff">
+  <div class="eyebrow">LINKEDIN · MONTH 1 · DRAFT FOR APPROVAL</div>
+  <h1>Motomea בלינקדאין: התוכנית לחודש קדימה</h1>
+  <p>מה עולה בעמוד בכל שבוע, ומה רץ בממומן. כל הטקסטים וכל הקריאייטיבים במסמך מוכנים לעלייה, ומחכים לאישור שלכם.</p>
+</div></header>
+
+<main class="wrap">
+
+
+
+
+
+<section>
+  <h2>לפני הפוסט הראשון: תיקונים קטנים בעמוד</h2>
+  <p class="lead">רוב מה שכתוב היום בעמוד נשאר. מתקנים רק את מה שלא מדויק, כדי שמי שמגיע מפוסט, ממודעה או ממייל יראה עמוד נכון.</p>
+  <div class="page-mock">
+    <img class="cover" src="img/cover.jpg" alt="">
+    <div class="id"><img src="img/avatar.png" alt=""><div><b>Motomea</b><span>Developer of fast, reliable testing solutions &amp; dynamometers for EV motors, EOL, R&amp;D, and Standards Institutes</span></div></div>
+  </div>
+  <div class="rows">
+    <div class="row"><div class="k">כותרת העמוד</div><div><p class="en">Developer of fast, reliable testing solutions &amp; dynamometers for EV motors, EOL, R&amp;D, and Standards Institutes</p><p class="note">אותה כותרת, בלי המילה patented ובלי סימן הקריאה. הפטנט הוגש ב 1998, ולכן בינתיים כותבים עליו בלשון עבר. 110 תווים מתוך 120.</p></div></div>
+    <div class="row"><div class="k">תיאור החברה</div><div><p class="en">Motomea, formerly known as MEA Testing Systems, is renowned for its innovation (...)
+(...) and the Inertial Dynamometer System (IDS), based on the method we developed and patented in 1998.</p><p class="note">התיאור נשאר. שלושה תיקונים: בלי global leader, הפטנט בלשון עבר ועם השנה, ו Motomea's במקום MEA's בשני מקומות.</p></div></div>
+    <div class="row"><div class="k">אתר</div><div><p class="note">https://motomea.com במקום http://www.motomea.com.</p></div></div>
+    <div class="row"><div class="k">באנר</div><div><p class="note">הבאנר החדש למעלה: הסלוגן שלכם Develop. Test. Predict. נשאר, ובמקום מנוע הסילון ה IDS שלכם.</p></div></div>
+    <div class="row"><div class="k">פוסט נעוץ</div><div><p class="note">הקרוסלה על IDS, מהיום שהיא עולה.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>החודש במבט אחד</h2>
+  <p class="lead">שמונה פוסטים, שניים בשבוע בימים ג׳ וה׳, ואף פעם לא שני פוסטים ברצף. IDS פותח את החודש, וכל שבוע פונה לקהל אחר מתוך התחומים שלכם. לחיצה על פוסט מובילה אליו.</p>
+  <div class="gantt-scroll">
+  <table class="gantt cal">
+    <thead><tr><th>שבוע</th><th>ב׳</th><th>ג׳</th><th>ד׳</th><th>ה׳</th><th>ו׳</th></tr></thead>
+    <tbody>
+      <tr><th>שבוע 1<span>בדיקה מלאה בשניות</span></th><td class="off"></td><td><a href="#p1"><b>איך IDS עובד</b><span class="f">קרוסלה</span></a></td><td class="off"></td><td><a href="#p2"><b>מדגם מול כל מנוע</b><span class="f">תמונה</span></a></td><td class="off"></td></tr>
+      <tr><th>שבוע 2<span>הערך לקו הייצור</span></th><td class="off"></td><td><a href="#p3"><b>פחות לקנות, פחות להמתין</b><span class="f">תמונה</span></a></td><td class="off"></td><td><a href="#p4"><b>ממעבדה לקו ייצור</b><span class="f">תמונה</span></a></td><td class="off"></td></tr>
+      <tr><th>שבוע 3<span>פיתוח והנעה</span></th><td class="off"></td><td><a href="#p5"><b>הסרוו של הרובוט</b><span class="f">תמונה</span></a></td><td class="off"></td><td><a href="#p6"><b>הכול מתחיל במנוע</b><span class="f">תמונה</span></a></td><td class="off"></td></tr>
+      <tr><th>שבוע 4<span>מעבדות והוכחה</span></th><td class="off"></td><td><a href="#p7"><b>בדיקות של שעות</b><span class="f">תמונה</span></a></td><td class="off"></td><td><a href="#p8"><b>70,000 סל״ד</b><span class="f">תמונה</span></a></td><td class="off"></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="src">הממומן רץ במקביל לאורך כל החודש, בנפרד מהפוסטים (פירוט בסוף המסמך).</p>
+</section>
+
+<section>
+  <h2>הפוסטים בעמוד</h2>
+  <p class="lead">כל פוסט עם הטקסט המלא כפי שיעלה, באנגלית כמו שאר העמוד, והקריאייטיב שלו. כל מספר מגיע מהמצגת שלכם, מעמודי המוצר באתר או ממקור שמצוין לידו.</p>
+
+  <h3 class="week">שבוע 1: <span>בדיקה מלאה בתוך שניות</span></h3>
+  <div class="grid">
+    <article class="card" id="p1">
+      <div class="meta">שבוע 1, יום ג׳ <span class="f">קרוסלה, 6 עמודים</span><span class="f">יצרני מנועים</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>Motomea</b><span>835 followers</span></div></div>
+        <div class="li-text">How do you test an electric motor's full performance without a load motor?
+You let the motor do the work. It accelerates, runs free and decelerates, and its own inertia gives you the whole curve, from stall to no-load, in a few seconds.
+That's the inertial dynamometer. We developed the method in 1998. Swipe through how it works.
+<span class="tag">#MotorTesting #ElectricMotors</span></div>
+        <div class="li-media"><img src="img/O1_carousel_1.jpg" alt="Carousel cover: A full motor test. A few seconds. No load motor."></div>
+        <div class="strip"><img src="img/O1_carousel_2.jpg" alt="" loading="lazy"><img src="img/O1_carousel_3.jpg" alt="" loading="lazy"><img src="img/O1_carousel_4.jpg" alt="" loading="lazy"><img src="img/O1_carousel_5.jpg" alt="" loading="lazy"><img src="img/O1_carousel_6.jpg" alt="" loading="lazy"></div>
+        <div class="pages">6 pages · swipe</div>
+      </div>
+      <div class="why"><p><b>מה:</b> שישה עמודים שמסבירים איך IDS בודק מנוע שלם בתוך שניות: ההתקנה, הריצה (האצה, ריצה חופשית, האטה), מה מקבלים, מה עוד רואים, ולמה זה מתאים.</p><p><b>למה:</b> קרוסלה היא הפורמט שמקבל הכי הרבה חשיפה בעמודי חברה, וזה הדבר שמבדיל אתכם. העמוד האחרון אומר בכנות מתי צריך RDS, וזה בונה אמון אצל מהנדסים. נעוץ בראש העמוד.</p></div>
+    </article>
+
+    <article class="card" id="p2">
+      <div class="meta">שבוע 1, יום ה׳ <span class="f">תמונה</span><span class="f">ייצור ואיכות</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>Motomea</b><span>835 followers</span></div></div>
+        <div class="li-text">Many lines test a sample, because a full performance test on a load bench takes too long to run on every motor.
+When the full test takes a few seconds, every motor can get it: torque, current, efficiency, cogging and direction of rotation, checked before it ships.
+The motor your customer gets is a motor you tested.
+<span class="tag">#EndOfLineTesting #QualityControl</span></div>
+        <div class="li-media"><img src="img/O2_sample.jpg" alt="You test a sample. Your customer gets every motor." loading="lazy"></div>
+      </div>
+      <div class="why"><p><b>מה:</b> 100 מנועים. משמאל 3 שנבדקו במדגם, מימין כל ה 100. בלי צילום, רק הרעיון.</p><p><b>למה:</b> זה הערך במשפט אחד למנהלי ייצור, איכות וסוף קו: מה קורה עם בדיקה כזו ומה קורה בלעדיה. הוויזואל נקרא בחצי שנייה בפיד.</p></div>
+    </article>
+  </div>
+
+  <h3 class="week">שבוע 2: <span>הערך לקו הייצור</span></h3>
+  <div class="grid">
+    <article class="card" id="p3">
+      <div class="meta">שבוע 2, יום ג׳ <span class="f">תמונה</span><span class="f">יצרני מנועים ומוצרי חשמל</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>Motomea</b><span>835 followers</span></div></div>
+        <div class="li-text">Same motor, two benches.
+A conventional dynamometer needs a load motor, a precise coupling, alignment, a heavy holding device and someone who knows how to run it. The test cycle is long.
+An IDS needs power, a speed sensor and a simple fixture we supply. The test takes a few seconds, with no previous skills needed to run it.
+Less equipment to buy, less setup per motor, less time per test.
+<span class="tag">#MotorTesting #Dynamometer</span></div>
+        <div class="li-media"><img src="img/O3_compare.jpg" alt="Less to buy. Less to set up. Less to wait for." loading="lazy"></div>
+      </div>
+      <div class="why"><p><b>מה:</b> הטבלה מהאתר שלכם, IDS מול דינמומטר רגיל, בחמש שורות.</p><p><b>למה:</b> כאן החיסכון: פחות ציוד, פחות התקנה לכל מנוע ופחות זמן לכל בדיקה. בלי שם של מתחרה, רק "conventional dyno", כמו באתר.</p></div>
+    </article>
+
+    <article class="card" id="p4">
+      <div class="meta">שבוע 2, יום ה׳ <span class="f">תמונה</span><span class="f">יצרני מנועים</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>Motomea</b><span>835 followers</span></div></div>
+        <div class="li-text">It started with one IDS in the lab.
+A German BLDC motor manufacturer bought one system for its lab. After working with it, they ordered three more for end of line testing on their production lines, connected to SAP.
+At the end of the line, each motor gets a full performance test in a few seconds, with no load motor and no coupling to set up.
+<span class="tag">#EndOfLineTesting #BLDC</span></div>
+        <div class="li-media"><img src="img/O4_lab_to_line.jpg" alt="It started with one system in the lab. 1 to 3." loading="lazy"></div>
+      </div>
+      <div class="why"><p><b>מה:</b> הסיפור מהאתר על יצרן המנועים מגרמניה, בלי השם: מערכת אחת במעבדה, ואחר כך שלוש בקווי הייצור.</p><p><b>למה:</b> לקוח שחזר לקנות לקו הייצור הוא ההוכחה הכי טובה ל IDS. מנהלי ייצור מזהים את עצמם בשורה הראשונה.</p></div>
+    </article>
+  </div>
+
+  <h3 class="week">שבוע 3: <span>פיתוח והנעה</span></h3>
+  <div class="grid">
+    <article class="card" id="p5">
+      <div class="meta">שבוע 3, יום ג׳ <span class="f">תמונה</span><span class="f">רובוטיקה</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>Motomea</b><span>835 followers</span></div></div>
+        <div class="li-text">A robot arm moves only as smoothly as the servo motors in its joints.
+Cogging shows up as uneven motion at low speed. Torque ripple shows up as vibration. Friction shows up as lost power and heat. None of it is visible on a basic torque speed curve.
+One IDS run measures cogging torque, torque ripple and the friction spectrum, along with the full performance curve, in a few seconds. In development, and again at the end of the line.
+<span class="tag">#Robotics #ServoMotors</span></div>
+        <div class="li-media"><img src="img/O5_servo.jpg" alt="A robot arm moves only as smoothly as its servos." loading="lazy"></div>
+      </div>
+      <div class="why"><p><b>מה:</b> מנוע מפרק של רובוט (לפי התמונות ששלחתם) על עמדת IDS, עם שלוש נקודות על מה שהבדיקה רואה בו.</p><p><b>למה:</b> רובוטיקה היא הכיוון שמשה הכי מתלהב ממנו, ו IDS מודד בדיוק את מה שמפריע לרובוט לזוז חלק.</p></div>
+    </article>
+
+    <article class="card" id="p6">
+      <div class="meta">שבוע 3, יום ה׳ <span class="f">תמונה</span><span class="f">ביטחון ורחפנים</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>Motomea</b><span>835 followers</span></div></div>
+        <div class="li-text">Every drone, UAV and electric aircraft comes down to one part: the motor.
+Propulsion motors are tested in development and again before they fly: torque, thrust, speed, current, efficiency, back EMF, across the speed range, and how close each motor is to the next.
+"Reliable propulsion begins with rigorous engineering, measurement and validation." Moshe Goldbaum, CEO
+<span class="tag">#UAV #ElectricPropulsion</span></div>
+        <div class="li-media"><img src="img/O6_drone.jpg" alt="Every drone comes down to the motor." loading="lazy"></div>
+      </div>
+      <div class="why"><p><b>מה:</b> מנוע הנעה של רחפן על עמדת בדיקה קומפקטית, עם המשפט של משה על הנעה אמינה.</p><p><b>למה:</b> רחפנים מופיעים כתחום אחד מתוך שישה, באמצע החודש. והפוסט חוזר למה שמשה אמר: בסוף מטפלים במנוע.</p></div>
+    </article>
+  </div>
+
+  <h3 class="week">שבוע 4: <span>מעבדות והוכחה</span></h3>
+  <div class="grid">
+    <article class="card" id="p7">
+      <div class="meta">שבוע 4, יום ג׳ <span class="f">תמונה</span><span class="f">תחבורה חשמלית ומעבדות</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>Motomea</b><span>835 followers</span></div></div>
+        <div class="li-text">Some tests need hours, not seconds.
+A traction motor has to prove itself under load, through duty cycles, as it heats up. That's a job for a load dynamometer.
+Our RDS is a 4-quadrant load dynamometer, with capabilities to simulate the battery, to test energy efficiency (IEC 60034-2-1), and returns energy back into the system, reducing heat dissipation.
+Fast checks on the IDS, long runs on the RDS. Each tool for its job.
+<span class="tag">#EV #ElectricPowertrain</span></div>
+        <div class="li-media"><img src="img/O7_rds.jpg" alt="Some tests need hours. That's what the RDS is for." loading="lazy"></div>
+      </div>
+      <div class="why"><p><b>מה:</b> מערכת ה RDS: ארבעה רביעים, סימולציית סוללה, תקנים, והחזרת אנרגיה למערכת.</p><p><b>למה:</b> מי שמפתח מנוע הנעה צריך גם בדיקות ארוכות תחת עומס. הפוסט מסביר למה יש שתי מערכות, ומראה את כל המשפחה.</p></div>
+    </article>
+
+    <article class="card" id="p8">
+      <div class="meta">שבוע 4, יום ה׳ <span class="f">תמונה</span><span class="f">מחקר ומעבדות</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>Motomea</b><span>835 followers</span></div></div>
+        <div class="li-text">How do you validate a motor that spins at 70,000 rpm?
+Researchers at KERI, Korea's national electrotechnology research institute, compared three test methods on a high-speed motor for an electric turbocharger. One of them was an inertial dynamometer from MEA, as Motomea was then called.
+At 70,000 rpm, its efficiency result was within 0.4% of the reference data.
+Link to the open access paper in the first comment.
+<span class="tag">#MotorTesting</span></div>
+        <div class="li-media"><img src="img/O8_keri.jpg" alt="70,000 rpm. 0.4%." loading="lazy"></div>
+      </div>
+      <div class="why"><p><b>מה:</b> מאמר מדעי של מכון המחקר הלאומי לחשמל בקוריאה (2023), שבדק מנוע של 70,000 סל״ד גם בדינמומטר האינרציאלי שלכם.</p><p><b>למה:</b> מהנדסים סומכים על מאמר יותר מאשר על טענה של חברה. וקוריאה ברשימת המדינות הראשונות שלכם.</p></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>הממומן: ארבע מודעות לידים</h2>
+  <p class="lead">ארבע מודעות, כל אחת לקהל אחר ועם מסר אחד: מה המהנדס מרוויח. כולן מובילות לאותו טופס בתוך לינקדאין, שכבר ממולא מהפרופיל, ובכולן אותה הצעה. מי שממלא את הטופס הוא ליד, והוא נכנס ישר ל CRM ומגיע לדניאל.</p>
+
+  <div class="offer">
+    <b style="color:var(--coral);font-size:19px">ההצעה: שיחת ייעוץ חינם של 30 דקות עם מהנדס של Motomea</b>
+    <p class="en">Book a free 30-minute test consultation. Tell us about your motor and your line, and a Motomea engineer will show you what a full test would measure, and how long it would take.</p>
+    <p class="note">לא "הדגמה" ולא "תיאום שיחת מכירה": שיחה מקצועית על המנוע שלהם. המהנדס יוצא ממנה עם תשובה, וזה הכי קל להגיד לו כן. "Free" במודעה מוריד את החסם, ואם תעדיפו בלי, אפשר להשאיר רק "30-minute consultation".</p>
+  </div>
+
+  <div class="vs-scroll">
+  <table class="vs">
+    <thead><tr><th></th><th>אורגני (הפוסטים)</th><th>ממומן (המודעות)</th></tr></thead>
+    <tbody>
+      <tr><th>המטרה</th><td>שמי שמגיע לעמוד יבין מה Motomea עושה ויסמוך עליה</td><td>ליד: שם, מייל וחברה בטופס</td></tr>
+      <tr><th>מי רואה</th><td>העוקבים, ומי שהמייל שלנו שלח לעמוד</td><td>קהל ממוקד לפי תפקיד, תעשייה ומדינה, ומי שכבר ביקר באתר או קיבל מייל</td></tr>
+      <tr><th>המסר</th><td>מסביר: איך הבדיקה עובדת, הוכחות, תחומים</td><td>תועלת אחת לקהל אחד, במשפט אחד</td></tr>
+      <tr><th>בתמונה</th><td>הסבר, נתון או סיפור</td><td>כותרת התועלת, המוצר, וההצעה בתווית אדומה</td></tr>
+      <tr><th>הקריאה לפעולה</th><td>בלי לחץ. הקישור בתגובה הראשונה</td><td>כפתור בטופס: Book a free consultation</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="flow">
+    <div><b>1. ריטרגטינג</b><p>מי שביקר באתר, ומהעובדים בחברות שקיבלו מייל (מעלים את רשימת החברות ללינקדאין).</p></div>
+    <div><b>2. קהל קר</b><p>התפקידים שסימנתם בעדיפות ראשונה, בתעשיות ובמדינות מהמסמכים שלכם.</p></div>
+    <div><b>3. הטופס</b><p>ממולא מראש מהפרופיל, עם שאלה אחת: מה אתם בודקים.</p></div>
+    <div><b>4. אחרי</b><p>הליד נכנס ל CRM. מי שפתח את הטופס ולא שלח רואה שוב את המודעה במשך שבועיים.</p></div>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <div class="meta">מודעה 1 <span class="f">ייצור, איכות וסוף קו</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>Motomea</b><span>Promoted</span></div></div>
+        <div class="li-text">You test a sample. Your customer gets every motor. A Motomea IDS gives each motor a full performance test at the end of the line in a few seconds, with high accuracy and no load motor. Book a free 30-minute consultation: tell us about your motor and your line, and our engineer will show you what a full test would look like.</div>
+        <div class="li-media"><img src="img/P1_every_motor.jpg" alt="Every motor tested. Not just a few samples." loading="lazy"></div>
+        <div class="li-cta"><div><b>Test every motor, not just a few samples</b><span>Free 30-minute consultation with a Motomea engineer</span></div><span class="btn">Sign up</span></div>
+      </div>
+      <div class="why"><p><b>למי:</b> מנהלי ייצור, איכות, הנדסת ייצור ובדיקות סוף קו אצל יצרני מנועים ומוצרי חשמל.</p><p><b>למה:</b> הערך הכי ברור: כל מנוע נבדק, והקו לא מחכה.</p></div>
+    </article>
+
+    <article class="card">
+      <div class="meta">מודעה 2 <span class="f">NPI והנדסת ייצור</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>Motomea</b><span>Promoted</span></div></div>
+        <div class="li-text">How fast could your motor be fully tested? Send us its specs. In a free 30-minute call, a Motomea engineer walks you through what an IDS run would measure on it, from stall to no-load, and how long it takes.</div>
+        <div class="li-media"><img src="img/P2_how_fast.jpg" alt="How fast could your motor be fully tested?" loading="lazy"></div>
+        <div class="li-cta"><div><b>How fast could your motor be tested?</b><span>Free 30-minute consultation with a Motomea engineer</span></div><span class="btn">Sign up</span></div>
+      </div>
+      <div class="why"><p><b>למי:</b> מנהלי NPI ומי שמעביר מנוע חדש לייצור. הם צריכים לבנות בדיקה לקו חדש.</p><p><b>למה:</b> שאלה שכל אחד מהם רוצה לדעת עליה את התשובה, על המנוע שלו. זו ההצעה הכי אישית מבין הארבע.</p></div>
+    </article>
+
+    <article class="card">
+      <div class="meta">מודעה 3 <span class="f">פיתוח ו Validation</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>Motomea</b><span>Promoted</span></div></div>
+        <div class="li-text">Know what your motor really does before it goes into the product. One IDS run maps the full performance curves, stall to no-load, including cogging level, torque ripple, and back EMF, in a few seconds. From the inventors of the inertial dynamometer. Book a free 30-minute consultation with a Motomea engineer.</div>
+        <div class="li-media"><img src="img/P3_rnd.jpg" alt="Know the motor before it goes into the product." loading="lazy"></div>
+        <div class="li-cta"><div><b>Know the motor before it goes in</b><span>Free 30-minute consultation with a Motomea engineer</span></div><span class="btn">Sign up</span></div>
+      </div>
+      <div class="why"><p><b>למי:</b> מהנדסי פיתוח, Validation, Powertrain ו E Drive, ברכב חשמלי, ברובוטיקה ובמנועים לרחפנים.</p><p><b>למה:</b> לפני שהמנוע נכנס למוצר, המהנדס רוצה לדעת מה הוא עושה באמת, ומהר.</p></div>
+    </article>
+
+    <article class="card">
+      <div class="meta">מודעה 4 <span class="f">מעבדות ומכוני תקנים</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>Motomea</b><span>Promoted</span></div></div>
+        <div class="li-text">Efficiency testing to IEC 60034-2-1 runs under load, and a conventional loading bench generates heat. The Motomea 4-quadrant RDS recycles power back into the system, and tests to IEC 60034-2-1 and similar (i.e. CSA, IEEE, IS). More than 350 Motomea systems in 31 countries since 1998. Book a free 30-minute consultation with our engineers.</div>
+        <div class="li-media"><img src="img/P4_labs.jpg" alt="Test to IEC 60034-2-1. Recycle the energy back into the system while testing." loading="lazy"></div>
+        <div class="li-cta"><div><b>Test to the standard. Recycle the energy.</b><span>Free 30-minute consultation with a Motomea engineer</span></div><span class="btn">Sign up</span></div>
+      </div>
+      <div class="why"><p><b>למי:</b> מנהלי מעבדות, מכוני תקנים ומחלקות להנדסת חשמל באוניברסיטאות.</p><p><b>למה:</b> מעבדה שבודקת נצילות לפי התקן משלמת על החשמל ועל החום. המספרים מהמצגת.</p></div>
+    </article>
+  </div>
+
+  <div class="form" style="margin-top:28px;max-width:820px">
+    <b>Lead form (one form for all four ads), pre filled from LinkedIn</b>
+    First name · Last name · Work email · Company · Job title · Country<br>
+    What do you test? R&amp;D and validation · Incoming inspection · End of line · Lab and standards · Other<br>
+    Motor type and power range (optional)
+  </div>
+</section>
+
+
+
+</main>
+</div>
+</body>
+</html>

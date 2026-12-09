@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//PIVOT//Rina Asraf lecture//HE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rina-pivot-lecture-20270119@rina-asraf-pivot.netlify.app
+DTSTAMP:20261201T000000Z
+DTSTART:20270119T180000Z
+DTEND:20270119T193000Z
+SUMMARY:לשלוט בדרך ולא בתוצאה · הרצאה עם רינה אסרף
+LOCATION:בית חלוצי האור\, בית הבראה ארזה 1\, מוצא עילית
+DESCRIPTION:20:00 התכנסות · 20:30–21:30 הרצאה\nחניה בשטח המתחם
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:ההרצאה של רינה הערב
+END:VALARM
+END:VEVENT
+END:VCALENDAR

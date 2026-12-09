@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תוכנית עבודה ואסטרטגיה</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* House style (TripleBoost strategy decks): black hero + alternating white/gray numbered sections, one purple accent. Single fixed look in both themes. */
+  :root {
+    --purple: #605FFB;
+    --purple-light: rgba(96,95,251,0.10);
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-light: #f7f7fd;
+    --gray-mid: #e2e2f0;
+    --gray-text: #62627a;
+    --amber: #9a5418;
+    --font: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--white); color: var(--black); direction: rtl; overflow-x: hidden; font-size: 15px; }
+
+  .progress-bar { position: fixed; top: env(safe-area-inset-top, 0px); right: 0; height: 4px; background: var(--purple); z-index: 1000; width: 0%; transition: width 0.15s linear; }
+  .nav-dots { position: fixed; left: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 999; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gray-mid); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+  .nav-dot.active { background: var(--purple); transform: scale(1.5); }
+
+  .hero { background: var(--black); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-block: 110px 90px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 65% 55% at 50% 45%, rgba(96,95,251,0.22) 0%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-block; background: var(--purple); color: var(--white); font-size: 12px; font-weight: 700; letter-spacing: 2.5px; padding: 7px 20px; border-radius: 2px; margin-bottom: 30px; position: relative; }
+  .hero h1 { color: var(--white); font-size: clamp(34px, 5.5vw, 66px); font-weight: 900; line-height: 1.1; max-width: 860px; position: relative; margin-bottom: 18px; text-wrap: balance; }
+  .hero h1 span { color: var(--purple); }
+  .hero-sub { color: rgba(255,255,255,0.6); font-size: clamp(15px, 1.8vw, 18px); max-width: 640px; line-height: 1.7; position: relative; margin-bottom: 40px; }
+  .hero-chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; position: relative; }
+  .hero-chip { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.7); font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 20px; }
+
+  .sec { display: flex; justify-content: center; padding-block: 90px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .sec.white { background: var(--white); }
+  .sec.gray  { background: var(--gray-light); }
+
+  .inner { max-width: 880px; width: 100%; display: grid; grid-template-columns: 90px 1fr; gap: 48px; align-items: start; }
+  .inner > div:last-child { min-width: 0; }
+  .left-col { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 8px; }
+  .big-num { font-size: clamp(80px, 11vw, 130px); font-weight: 900; color: var(--purple); line-height: 1; opacity: 0.13; user-select: none; }
+  .badge { background: var(--purple); color: var(--white); font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 5px 12px; border-radius: 20px; white-space: nowrap; text-align: center; }
+  .badge.amber { background: var(--amber); }
+
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: 3px; color: var(--purple); margin-bottom: 8px; }
+  .tag.amber { color: var(--amber); }
+  .title { font-size: clamp(26px, 4vw, 42px); font-weight: 900; line-height: 1.15; margin-bottom: 10px; text-wrap: balance; }
+  .title span { color: var(--purple); }
+  .title span.amber { color: var(--amber); }
+  .micro { font-size: 14.5px; color: var(--gray-text); line-height: 1.7; margin-bottom: 26px; max-width: 620px; }
+  .sub-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--gray-text); margin: 30px 0 12px; }
+
+  .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cards-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .card { border-radius: 14px; padding: 18px 20px; min-width: 0; }
+  .card.purple { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.25); }
+  .card.light  { background: var(--gray-light); border: 1.5px solid var(--gray-mid); }
+  .sec.gray .card.light { background: var(--white); }
+  .card-title { font-size: 14.5px; font-weight: 800; color: var(--black); margin-bottom: 5px; }
+  .card-desc  { font-size: 13px; color: var(--gray-text); line-height: 1.6; }
+  .stat { font-size: 30px; font-weight: 900; color: var(--purple); line-height: 1.1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+
+  /* campaign tree */
+  .tree { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .platform { background: var(--white); border: 1.5px solid var(--gray-mid); border-radius: 16px; padding: 18px; min-width: 0; }
+  .sec.white .platform { background: var(--gray-light); }
+  .platform-name { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--gray-text); margin-bottom: 10px; }
+  .camp { background: var(--black); color: var(--white); border-radius: 10px; padding: 12px 14px; }
+  .camp b { display: block; font-size: 10.5px; letter-spacing: 1.5px; color: rgba(255,255,255,0.5); margin-bottom: 3px; }
+  .camp span { font-size: 14px; font-weight: 800; }
+  .branch { margin-right: 14px; padding-right: 16px; border-right: 2px solid var(--gray-mid); display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
+  .leaf { position: relative; border-radius: 10px; padding: 10px 12px; }
+  .leaf::before { content: ''; position: absolute; right: -18px; top: 20px; width: 16px; height: 2px; background: var(--gray-mid); }
+  .leaf.p1 { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.3); }
+  .leaf.p2 { background: #fbf2ea; border: 1.5px solid #e9cdb2; }
+  .leaf b { display: block; font-size: 10.5px; letter-spacing: 1.5px; color: var(--gray-text); margin-bottom: 2px; }
+  .leaf .leaf-name { font-size: 14px; font-weight: 800; }
+  .leaf .leaf-sub { font-size: 12px; color: var(--gray-text); line-height: 1.5; margin-top: 2px; }
+
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fact { border-radius: 12px; padding: 13px 15px; min-width: 0; background: var(--gray-light); border: 1.5px solid var(--gray-mid); }
+  .sec.gray .fact { background: var(--white); }
+  .fact b { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--gray-text); margin-bottom: 5px; }
+  .fact span { font-size: 13.5px; line-height: 1.6; }
+  .fact.wide { grid-column: 1 / -1; }
+
+  /* ad groups */
+  .groups { display: flex; flex-direction: column; gap: 10px; }
+  .group { border-radius: 14px; padding: 16px 18px; background: var(--white); border: 1.5px solid var(--gray-mid); }
+  .sec.white .group { background: var(--gray-light); }
+  .group.season { border-color: #e9cdb2; background: #fbf2ea; }
+  .group-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .group-num { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: var(--purple); }
+  .group.season .group-num { color: var(--amber); }
+  .group-name { font-size: 16px; font-weight: 900; }
+  .group-note { font-size: 12.5px; color: var(--gray-text); }
+
+  .kw { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kw span { font-size: 12.5px; padding: 5px 11px; border-radius: 16px; background: var(--white); border: 1px solid var(--gray-mid); }
+  .sec.gray .group .kw span { background: var(--gray-light); }
+  .group.season .kw span { background: var(--white); }
+  .kw.neg span { text-decoration: line-through; color: var(--gray-text); background: var(--white); }
+
+  .ads { display: flex; flex-direction: column; gap: 8px; }
+  .ad { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: start; border-radius: 12px; padding: 12px 14px; background: var(--white); border: 1.5px solid var(--gray-mid); }
+  .sec.white .ad { background: var(--gray-light); }
+  .ad-kind { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: var(--purple); padding-top: 2px; }
+  .ad-hook { font-size: 14px; font-weight: 800; line-height: 1.5; }
+  .ad-note { font-size: 12.5px; color: var(--gray-text); line-height: 1.55; margin-top: 2px; }
+
+  .funnel { display: flex; flex-direction: column; gap: 3px; }
+  .funnel-step { border-radius: 10px; padding: 14px 20px; display: flex; align-items: center; gap: 14px; }
+  .funnel-step.s1 { background: #f0f0ff; border: 1px solid rgba(96,95,251,0.2); }
+  .funnel-step.s2 { background: #f0f4ff; border: 1px solid rgba(96,95,251,0.15); margin: 0 12px; }
+  .funnel-step.s3 { background: #f0f7ff; border: 1px solid rgba(96,95,251,0.12); margin: 0 24px; }
+  .funnel-step.s4 { background: linear-gradient(135deg,#605FFB,#4b4ae8); margin: 0 36px; }
+  .funnel-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--purple); color: var(--white); font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .funnel-step.s4 .funnel-icon { background: var(--white); color: var(--purple); }
+  .funnel-text { font-size: 14.5px; font-weight: 800; }
+  .funnel-sub  { font-size: 12.5px; color: var(--gray-text); line-height: 1.5; }
+  .funnel-step.s4 .funnel-text { color: var(--white); }
+  .funnel-step.s4 .funnel-sub  { color: rgba(255,255,255,0.75); }
+
+  .check-list { display: flex; flex-direction: column; gap: 9px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.55; }
+  .check::before { content: '✓'; flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px; background: var(--purple); color: var(--white); font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+
+  .table-wrap { overflow-x: auto; border-radius: 14px; border: 1.5px solid var(--gray-mid); background: var(--white); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 520px; }
+  th { text-align: right; font-size: 11px; letter-spacing: 1.5px; color: var(--gray-text); font-weight: 700; padding: 12px 16px; background: var(--gray-light); border-bottom: 1.5px solid var(--gray-mid); }
+  td { padding: 11px 16px; border-bottom: 1px solid var(--gray-mid); line-height: 1.5; vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
+  td code { font-family: var(--font); font-weight: 700; background: var(--purple-light); color: var(--black); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--purple-light); border: 1px solid rgba(96,95,251,0.2); color: var(--purple); font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; margin-top: 16px; line-height: 1.5; }
+
+  .fade-in { transition: transform 0.6s ease; }
+  .js .fade-in:not(.visible) { transform: translateY(16px); }
+  @media (prefers-reduced-motion: reduce) { .fade-in { transition: none; } .js .fade-in:not(.visible) { transform: none; } }
+
+  .logo-chip { display: flex; flex-direction: column; align-items: center; gap: 5px; background: var(--white); border: 1.5px solid var(--gray-mid); border-radius: 14px; padding: 10px 8px 8px; width: 84px; }
+  .logo-chip svg { width: 30px; height: 30px; }
+  .logo-chip span { font-size: 11px; font-weight: 800; color: var(--gray-text); white-space: nowrap; }
+  .hero-platforms { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; position: relative; margin-bottom: 22px; }
+  .hero-platform { display: inline-flex; align-items: center; gap: 9px; background: var(--white); color: var(--black); font-size: 14px; font-weight: 800; padding: 9px 18px; border-radius: 30px; }
+  .hero-platform svg { width: 22px; height: 22px; }
+  .hero-platform small { font-size: 12px; font-weight: 700; color: var(--amber); }
+  .tool-title { display: flex; align-items: center; gap: 8px; }
+  .mini-logo { display: inline-flex; width: 22px; height: 22px; background: var(--white); border-radius: 6px; align-items: center; justify-content: center; }
+  .mini-logo svg { width: 16px; height: 16px; }
+  .tree.one { grid-template-columns: 1fr; }
+  .card-num { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: var(--amber); margin-bottom: 6px; }
+
+  .action-sec { background: var(--black); display: flex; justify-content: center; padding-block: 90px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); position: relative; overflow: hidden; }
+  .action-sec::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(96,95,251,0.15) 0%, transparent 70%); pointer-events: none; }
+  .action-inner { max-width: 700px; width: 100%; position: relative; }
+  .tools-list { display: flex; flex-direction: column; gap: 10px; }
+  .tool-row { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px 20px; display: flex; align-items: flex-start; gap: 14px; }
+  .tool-num { width: 34px; height: 34px; background: var(--purple); color: var(--white); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; flex-shrink: 0; }
+  .tool-num.amber { background: var(--amber); }
+  .tool-title { font-size: 14.5px; font-weight: 800; color: var(--white); }
+  .tool-sub { font-size: 12.5px; color: rgba(255,255,255,0.55); margin-top: 2px; line-height: 1.55; }
+
+  footer { background: var(--black); border-top: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.4); text-align: center; padding-block: 28px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font-size: 13px; }
+
+  @media (max-width: 760px) {
+    .inner { grid-template-columns: 1fr; gap: 16px; }
+    .left-col { flex-direction: row; }
+    .big-num { font-size: 52px; }
+    .cards-grid, .cards-grid.three, .tree, .facts { grid-template-columns: 1fr; }
+    .ad { grid-template-columns: 1fr; gap: 4px; }
+    .funnel-step.s2, .funnel-step.s3, .funnel-step.s4 { margin: 0; }
+    .nav-dots { display: none; }
+    .sec { padding-block: 64px; }
+  }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav-dots" id="navDots" aria-label="ניווט בין פרקים"></nav>
+
+<!-- HERO -->
+<section data-index="0" class="hero">
+  <div class="hero-badge">התיאטרון שלנו × TRIPLEBOOST</div>
+  <h1>תוכנית עבודה<br><span>ואסטרטגיה</span></h1>
+  <p class="hero-sub">מתחילים בגוגל ובמטא כדי למכור כרטיסים לכל מופע בלוח. אחרי זה מוסיפים דיוור SMS.</p>
+  <div class="hero-platforms">
+    <div class="hero-platform"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Google</div>
+    <div class="hero-platform"><svg viewBox="0 0 64 32" aria-hidden="true"><defs><linearGradient id="mg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0064E0"/><stop offset="1" stop-color="#0082FB"/></linearGradient></defs><path d="M32 16C25 5 7 4 7 16s18 11 25 0 25-12 25 0-18 11-25 0z" fill="none" stroke="url(#mg)" stroke-width="5.5" stroke-linejoin="round"/></svg>Meta</div>
+    <div class="hero-platform"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h32a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H20l-9 7v-7H8a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#9a5418"/><circle cx="16" cy="22" r="2.6" fill="#fff"/><circle cx="24" cy="22" r="2.6" fill="#fff"/><circle cx="32" cy="22" r="2.6" fill="#fff"/></svg>SMS <small>בהמשך</small></div>
+  </div>
+  <div class="hero-chips">
+    <div class="hero-chip">גוגל: קמפיין לכל אזור</div>
+    <div class="hero-chip">גוגל: קמפיין מותג</div>
+    <div class="hero-chip">מטא: סט מודעות לכל מופע</div>
+    <div class="hero-chip">מטא: קרוסלת מופעים</div>
+    <div class="hero-chip">תכנים לכל מופע</div>
+    <div class="hero-chip">SMS בהמשך</div>
+  </div>
+</section>
+
+<!-- 1 — המבנה -->
+<section data-index="1" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">1</div><div class="badge">המבנה</div><div class="logo-chip"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span>Google</span></div></div>
+    <div class="fade-in">
+      <div class="tag">Google Ads · רשת החיפוש</div>
+      <div class="title">4 קמפיינים<br><span>אזור אחד בכל קמפיין</span></div>
+      <div class="micro">ההופעות מתחלפות כל חודש, אבל האזורים קבועים. לכן הקמפיין הוא אזור, ובתוכו קבוצות מודעות לפי מה שההורים מחפשים: הצגות ילדים באופן כללי, הצגה בעיר שלהם, או הצגה מסוימת בשמה. כשהלוח מתחלף, מעדכנים מודעות ולא בונים קמפיין חדש.</div>
+      <div class="tree">
+        <div class="platform">
+          <div class="platform-name">אזור · רוב ההופעות</div>
+          <div class="camp"><b>קמפיין</b><span>הצגות ילדים – מרכז | TB</span></div>
+          <div class="branch">
+            <div class="leaf p1"><b>קבוצה 1</b><div class="leaf-name">הצגות ילדים כללי</div></div>
+            <div class="leaf p1"><b>קבוצה 2</b><div class="leaf-name">תל אביב</div></div>
+            <div class="leaf p1"><b>קבוצה 3</b><div class="leaf-name">גבעתיים, רמת גן וחולון</div></div>
+            <div class="leaf p1"><b>קבוצה 4</b><div class="leaf-name">שרון ופתח תקווה</div></div>
+            <div class="leaf p1"><b>קבוצה 5</b><div class="leaf-name">שמות ההצגות</div></div>
+          </div>
+        </div>
+        <div class="platform">
+          <div class="platform-name">אזור · חיפה והקריות</div>
+          <div class="camp"><b>קמפיין</b><span>הצגות ילדים – צפון | TB</span></div>
+          <div class="branch">
+            <div class="leaf p1"><b>קבוצה 1</b><div class="leaf-name">הצגות ילדים כללי</div></div>
+            <div class="leaf p1"><b>קבוצה 2</b><div class="leaf-name">חיפה והקריות</div></div>
+            <div class="leaf p1"><b>קבוצה 3</b><div class="leaf-name">שמות ההצגות</div></div>
+          </div>
+        </div>
+        <div class="platform">
+          <div class="platform-name">אזור · גדרה והשפלה</div>
+          <div class="camp"><b>קמפיין</b><span>הצגות ילדים – דרום | TB</span></div>
+          <div class="branch">
+            <div class="leaf p1"><b>קבוצה 1</b><div class="leaf-name">הצגות ילדים כללי</div></div>
+            <div class="leaf p1"><b>קבוצה 2</b><div class="leaf-name">גדרה והסביבה</div></div>
+            <div class="leaf p1"><b>קבוצה 3</b><div class="leaf-name">שמות ההצגות</div></div>
+          </div>
+        </div>
+        <div class="platform">
+          <div class="platform-name">כל הארץ</div>
+          <div class="camp"><b>קמפיין</b><span>מותג – התיאטרון שלנו | TB</span></div>
+          <div class="branch">
+            <div class="leaf p1"><b>קבוצה 1</b><div class="leaf-name">שם התיאטרון</div></div>
+            <div class="leaf p1"><b>קבוצה 2</b><div class="leaf-name">לוח הופעות</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="sub-label">מה כל קמפיין אזורי מקבל</div>
+      <div class="cards-grid three">
+        <div class="card light"><div class="card-title">טרגוט לפי מיקום</div><div class="card-desc">רק מי שנמצא באזור רואה את המודעות, ברדיוס סביב האולמות שבהם מופיעים.</div></div>
+        <div class="card light"><div class="card-title">3 מודעות בכל קבוצה</div><div class="card-desc">מודעות טקסט רספונסיביות, עם הכותרות של אותה עיר או הצגה.</div></div>
+        <div class="card light"><div class="card-title">ההופעות של האזור</div><div class="card-desc">קישורי אתר להופעות הקרובות באותו אזור, עם תאריך ועיר.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 — מרכז -->
+<section data-index="2" class="sec gray">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">2</div><div class="badge">מרכז</div><div class="logo-chip"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span>Google</span></div></div>
+    <div class="fade-in">
+      <div class="tag">הצגות ילדים – מרכז | TB</div>
+      <div class="title">רוב ההופעות<br><span>5 קבוצות מודעות</span></div>
+      <div class="micro">תל אביב, גבעתיים, רמת גן, חולון, כפר סבא, הרצליה, גני תקווה ונווה ירק. כאן יש הכי הרבה הופעות, ולכן קבוצות הערים מפורטות יותר.</div>
+      <div class="groups">
+        <div class="group">
+          <div class="group-head"><span class="group-num">קבוצה 1</span><span class="group-name">הצגות ילדים כללי</span><span class="group-note">הורים שמחפשים מה לעשות עם הילדים</span></div>
+          <div class="kw"><span>הצגות ילדים</span><span>הצגה לילדים</span><span>תיאטרון ילדים</span><span>הצגות ילדים בשבת</span><span>הצגות ילדים בסופ"ש</span><span>מה עושים עם ילדים בשבת</span><span>הצגות ילדים קרוב אליי</span><span>הצגות לפעוטות</span><span>הצגות לגיל הגן</span></div>
+        </div>
+        <div class="group">
+          <div class="group-head"><span class="group-num">קבוצה 2</span><span class="group-name">תל אביב</span></div>
+          <div class="kw"><span>הצגות ילדים בתל אביב</span><span>הצגה לילדים תל אביב</span><span>הצגות ילדים במוזיאון תל אביב</span><span>תיאטרון ילדים תל אביב</span><span>הצגות ילדים בשבת תל אביב</span></div>
+        </div>
+        <div class="group">
+          <div class="group-head"><span class="group-num">קבוצה 3</span><span class="group-name">גבעתיים, רמת גן וחולון</span></div>
+          <div class="kw"><span>הצגות ילדים בגבעתיים</span><span>תיאטרון גבעתיים הצגות ילדים</span><span>הצגות ילדים ברמת גן</span><span>הצגות ילדים בחולון</span><span>הצגה לילדים בגבעתיים</span></div>
+        </div>
+        <div class="group">
+          <div class="group-head"><span class="group-num">קבוצה 4</span><span class="group-name">שרון ופתח תקווה</span></div>
+          <div class="kw"><span>הצגות ילדים בכפר סבא</span><span>הצגות ילדים בהרצליה</span><span>הצגות ילדים בגני תקווה</span><span>הצגות ילדים בפתח תקווה</span><span>הצגות ילדים ברעננה</span></div>
+        </div>
+        <div class="group">
+          <div class="group-head"><span class="group-num">קבוצה 5</span><span class="group-name">שמות ההצגות</span><span class="group-note">הורים שכבר מחפשים הצגה מסוימת</span></div>
+          <div class="kw"><span>עמי ותמי הצגה</span><span>הברווזון המכוער הצגה</span><span>דירה להשכיר הצגה</span><span>אנחנו כבר גדולים הצגה</span><span>חלומות של חתולים הצגה</span><span>בנצי הצגה</span><span>חורף וגשם מטפטף הצגה</span><span>איה אאוץ' אווה הצגה</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 — צפון -->
+<section data-index="3" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">3</div><div class="badge">צפון</div><div class="logo-chip"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span>Google</span></div></div>
+    <div class="fade-in">
+      <div class="tag">הצגות ילדים – צפון | TB</div>
+      <div class="title">חיפה והקריות<br><span>3 קבוצות מודעות</span></div>
+      <div class="micro">הטרגוט הוא סביב קריית ביאליק, חיפה והקריות. בקבוצת שמות ההצגות נמצאות רק ההצגות שמגיעות לצפון.</div>
+      <div class="groups">
+        <div class="group">
+          <div class="group-head"><span class="group-num">קבוצה 1</span><span class="group-name">הצגות ילדים כללי</span></div>
+          <div class="kw"><span>הצגות ילדים</span><span>הצגה לילדים</span><span>תיאטרון ילדים</span><span>הצגות ילדים בשבת</span><span>מה עושים עם ילדים בשבת</span></div>
+        </div>
+        <div class="group">
+          <div class="group-head"><span class="group-num">קבוצה 2</span><span class="group-name">חיפה והקריות</span></div>
+          <div class="kw"><span>הצגות ילדים בחיפה</span><span>הצגות ילדים בקריות</span><span>הצגות ילדים בקריית ביאליק</span><span>הצגות ילדים בקריון</span><span>הצגות ילדים בקריית מוצקין</span></div>
+        </div>
+        <div class="group">
+          <div class="group-head"><span class="group-num">קבוצה 3</span><span class="group-name">שמות ההצגות</span><span class="group-note">ההצגות שמגיעות לצפון</span></div>
+          <div class="kw"><span>אנחנו כבר גדולים הצגה</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 — דרום -->
+<section data-index="4" class="sec gray">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">4</div><div class="badge">דרום</div><div class="logo-chip"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span>Google</span></div></div>
+    <div class="fade-in">
+      <div class="tag">הצגות ילדים – דרום | TB</div>
+      <div class="title">גדרה והשפלה<br><span>3 קבוצות מודעות</span></div>
+      <div class="micro">הטרגוט הוא סביב גדרות, גדרה, רחובות, נס ציונה, יבנה ואשדוד. בקבוצת שמות ההצגות נמצאות רק ההצגות שמגיעות לדרום.</div>
+      <div class="groups">
+        <div class="group">
+          <div class="group-head"><span class="group-num">קבוצה 1</span><span class="group-name">הצגות ילדים כללי</span></div>
+          <div class="kw"><span>הצגות ילדים</span><span>הצגה לילדים</span><span>תיאטרון ילדים</span><span>הצגות ילדים בשבת</span></div>
+        </div>
+        <div class="group">
+          <div class="group-head"><span class="group-num">קבוצה 2</span><span class="group-name">גדרה והסביבה</span></div>
+          <div class="kw"><span>הצגות ילדים בגדרה</span><span>הצגות ילדים ברחובות</span><span>הצגות ילדים בנס ציונה</span><span>הצגות ילדים ביבנה</span><span>הצגות ילדים באשדוד</span></div>
+        </div>
+        <div class="group">
+          <div class="group-head"><span class="group-num">קבוצה 3</span><span class="group-name">שמות ההצגות</span><span class="group-note">ההצגות שמגיעות לדרום</span></div>
+          <div class="kw"><span>עמי ותמי הצגה</span><span>איה אאוץ' אווה הצגה</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 — מותג -->
+<section data-index="5" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">5</div><div class="badge">מותג</div><div class="logo-chip"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span>Google</span></div></div>
+    <div class="fade-in">
+      <div class="tag">מותג – התיאטרון שלנו | TB</div>
+      <div class="title">מי שכבר מכיר<br><span>מגיע ישר ללוח</span></div>
+      <div class="micro">הורים שכבר ראו הצגה או שמעו עלינו מחפשים את השם. הקמפיין רץ בכל הארץ, ומוודא שהם מגיעים ללוח ההופעות ולא לאתר אחר.</div>
+      <div class="groups">
+        <div class="group">
+          <div class="group-head"><span class="group-num">קבוצה 1</span><span class="group-name">שם התיאטרון</span></div>
+          <div class="kw"><span>התיאטרון שלנו</span><span>התיאטרון שלנו הצגות</span><span>התיאטרון שלנו כרטיסים</span><span>shelanu kids</span></div>
+        </div>
+        <div class="group">
+          <div class="group-head"><span class="group-num">קבוצה 2</span><span class="group-name">לוח הופעות</span></div>
+          <div class="kw"><span>התיאטרון שלנו לוח הופעות</span><span>הופעות התיאטרון שלנו</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 — המסלול והמדידה -->
+<section data-index="6" class="sec gray">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">6</div><div class="badge">מדידה</div><div class="logo-chip"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span>Google</span></div></div>
+    <div class="fade-in">
+      <div class="tag">מהחיפוש ועד הכרטיס</div>
+      <div class="title">כל קנייה נספרת<br><span>עם הסכום ששולם</span></div>
+      <div class="micro">כל הקמפיינים מפנים ללוח ההופעות באתר. משם ההורה עובר לסמארט טיקט וקונה כרטיס. הרכישה נספרת בגוגל יחד עם הסכום ששולם, והקמפיינים מכוונים להביא רכישות, לא רק כניסות לאתר.</div>
+      <div class="funnel">
+        <div class="funnel-step s1"><div class="funnel-icon">1</div><div><div class="funnel-text">חיפוש בגוגל</div><div class="funnel-sub">הצגות ילדים, הצגה בעיר, או שם של הצגה</div></div></div>
+        <div class="funnel-step s2"><div class="funnel-icon">2</div><div><div class="funnel-text">לוח ההופעות באתר</div><div class="funnel-sub">shelanu-kids.com/whats-on · בוחרים הצגה, עיר ותאריך</div></div></div>
+        <div class="funnel-step s3"><div class="funnel-icon">3</div><div><div class="funnel-text">סמארט טיקט</div><div class="funnel-sub">בחירת מושב ותשלום</div></div></div>
+        <div class="funnel-step s4"><div class="funnel-icon">4</div><div><div class="funnel-text">רכישת כרטיס נספרת</div><div class="funnel-sub">בגוגל ובמטה, עם הסכום ומספר הקבלה</div></div></div>
+      </div>
+
+      <div class="sub-label">מה נמדד באתר</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>פעולה</th><th>המרה ב-Google Ads</th><th>תפקיד</th></tr></thead>
+          <tbody>
+            <tr><td>קניית כרטיס</td><td><code>רכישת כרטיס / TripleBoost</code></td><td>ההמרה שהקמפיינים מכוונים אליה, עם הסכום</td></tr>
+            <tr><td>כניסה לסל בסמארט טיקט</td><td><code>התחלת תשלום / TripleBoost</code></td><td>למעקב, עם שווי הסל</td></tr>
+            <tr><td>לחיצה על ווטסאפ</td><td><code>התחלת שיחת ווטסאפ / TripleBoost</code></td><td>פניות לתיאטרון</td></tr>
+            <tr><td>לחיצה על הטלפון</td><td><code>שיחה לעסק / TripleBoost</code></td><td>פניות לתיאטרון</td></tr>
+            <tr><td>לחיצה על האימייל</td><td><code>שליחת אימייל לעסק / TripleBoost</code></td><td>פניות לתיאטרון</td></tr>
+            <tr><td>טופס צור קשר</td><td><code>השארת ליד / TripleBoost</code></td><td>פניות לתיאטרון</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 — מטא -->
+<section data-index="7" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">7</div><div class="badge">מטא</div><div class="logo-chip"><svg viewBox="0 0 64 32" aria-hidden="true"><defs><linearGradient id="mg7" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0064E0"/><stop offset="1" stop-color="#0082FB"/></linearGradient></defs><path d="M32 16C25 5 7 4 7 16s18 11 25 0 25-12 25 0-18 11-25 0z" fill="none" stroke="url(#mg7)" stroke-width="5.5" stroke-linejoin="round"/></svg><span>Meta</span></div></div>
+    <div class="fade-in">
+      <div class="tag">Meta · פייסבוק ואינסטגרם</div>
+      <div class="title">קמפיין מכירות אחד<br><span>סט מודעות לכל מופע</span></div>
+      <div class="micro">לכל מופע יש סט מודעות משלו עם התאריך שלו, כך שאפשר להעלות או להוריד תקציב לכל מופע בנפרד. כשנוסף מועד, מעדכנים את התאריכים.</div>
+      <div class="tree one">
+        <div class="platform">
+          <div class="platform-name">טרגוט רחב לפי תחומי עניין</div>
+          <div class="camp"><b>קמפיין</b><span>מכירות – התיאטרון שלנו | TB</span></div>
+          <div class="branch">
+            <div class="leaf p1"><b>סט מודעות</b><div class="leaf-name">מופע: הצגה · עיר · תאריך</div><div class="leaf-sub">מודעות ייעודיות למופע הזה</div></div>
+            <div class="leaf p1"><b>סט מודעות</b><div class="leaf-name">מופע: הצגה · עיר · תאריך</div><div class="leaf-sub">וכך לכל מופע בלוח</div></div>
+            <div class="leaf p2"><b>סט מודעות</b><div class="leaf-name">קרוסלה: המופעים הקרובים</div><div class="leaf-sub">כל כרטיס בקרוסלה הוא מופע, עם התאריך והמיקום שלו</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="sub-label">התכנים</div>
+      <div class="check-list">
+        <div class="check">לכל מופע מכינים תכנים ייעודיים.</div>
+        <div class="check">כשיש סרטונים, עורכים אותם ומוסיפים הנעה לפעולה.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 — SMS -->
+<section data-index="8" class="sec gray">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">8</div><div class="badge amber">בהמשך</div><div class="logo-chip"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h32a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H20l-9 7v-7H8a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#9a5418"/><circle cx="16" cy="22" r="2.6" fill="#fff"/><circle cx="24" cy="22" r="2.6" fill="#fff"/><circle cx="32" cy="22" r="2.6" fill="#fff"/></svg><span>SMS</span></div></div>
+    <div class="fade-in">
+      <div class="tag amber">SMS · השלב הבא</div>
+      <div class="title">אסטרטגיית SMS<br><span class="amber">להצגות</span></div>
+      <div class="micro">קודם מתחילים בגוגל ובמטא. במקביל אנחנו בודקים ממשק SMS, ואחרי שנבחר ממשק מריצים את שני אלה:</div>
+      <div class="cards-grid">
+        <div class="card light"><div class="card-num">1 · דיוור</div><div class="card-title">נפתחה הצגה</div><div class="card-desc">ברגע שנפתחת הצגה, שולחים SMS לקהל היעד באזור שבו היא מופיעה ומודיעים שהיא נפתחה.</div></div>
+        <div class="card light"><div class="card-num">2 · אוטומציה</div><div class="card-title">יצא מההצגה</div><div class="card-desc">ברגע שמישהו יוצא מההצגה, הוא מקבל SMS אוטומטי שמזמין אותו לרכוש כרטיס למופעים הבאים.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 — סדר העבודה -->
+<section data-index="9" class="action-sec">
+  <div class="action-inner fade-in">
+    <div class="tag">סדר העבודה</div>
+    <div class="title" style="color:var(--white);margin-bottom:28px;">מתחילים בגוגל ומטא<br><span>SMS בהמשך</span></div>
+    <div class="tools-list">
+      <div class="tool-row"><div class="tool-num">1</div><div><div class="tool-title"><span class="mini-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></span>גוגל</div><div class="tool-sub">3 קמפיינים אזוריים וקמפיין מותג. כולם מפנים ללוח ההופעות, וכל רכישה נמדדת</div></div></div>
+      <div class="tool-row"><div class="tool-num">2</div><div><div class="tool-title"><span class="mini-logo"><svg viewBox="0 0 64 32" aria-hidden="true"><defs><linearGradient id="mg9" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0064E0"/><stop offset="1" stop-color="#0082FB"/></linearGradient></defs><path d="M32 16C25 5 7 4 7 16s18 11 25 0 25-12 25 0-18 11-25 0z" fill="none" stroke="url(#mg9)" stroke-width="5.5" stroke-linejoin="round"/></svg></span>מטא</div><div class="tool-sub">קמפיין מכירות עם סט מודעות לכל מופע, וקרוסלה של המופעים הקרובים</div></div></div>
+      <div class="tool-row"><div class="tool-num">3</div><div><div class="tool-title">תכנים</div><div class="tool-sub">תכנים ייעודיים לכל מופע, וסרטונים ערוכים עם הנעה לפעולה</div></div></div>
+      <div class="tool-row"><div class="tool-num amber">4</div><div><div class="tool-title"><span class="mini-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h32a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H20l-9 7v-7H8a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#9a5418"/><circle cx="16" cy="22" r="2.6" fill="#fff"/><circle cx="24" cy="22" r="2.6" fill="#fff"/><circle cx="32" cy="22" r="2.6" fill="#fff"/></svg></span>SMS (בהמשך)</div><div class="tool-sub">אחרי בדיקת הממשק: דיוור כשנפתחת הצגה, ואוטומציה למי שיצא מהצגה</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>התיאטרון שלנו × TripleBoost · תוכנית עבודה ואסטרטגיה · אוקטובר 2026</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  var progress = document.getElementById('progressBar');
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  });
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.fade-in').forEach(function (el) { obs.observe(el); });
+  } else {
+    document.querySelectorAll('.fade-in').forEach(function (el) { el.classList.add('visible'); });
+  }
+  var sections = document.querySelectorAll('section[data-index]');
+  var nav = document.getElementById('navDots');
+  sections.forEach(function (s, i) {
+    var d = document.createElement('div');
+    d.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', function () { s.scrollIntoView({ behavior: 'smooth' }); });
+    nav.appendChild(d);
+  });
+  var dots = nav.querySelectorAll('.nav-dot');
+  if ('IntersectionObserver' in window) {
+    var dotObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var idx = parseInt(e.target.getAttribute('data-index'), 10);
+          dots.forEach(function (d, i) { d.classList.toggle('active', i === idx); });
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(function (s) { dotObs.observe(s); });
+  }
+</script>
+
+</body>
+</html>

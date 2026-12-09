@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תודה על ההזמנה! – אקשן!</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Meta Pixel: PageView + Purchase (once per order) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1175723258471370');fbq('track','PageView');
+(function(){
+  var PRICE=159, q=new URLSearchParams(location.search);
+  // Grow may append the paid sum / transaction id; fall back to one game at 159
+  var sum=parseFloat(q.get('sum')||q.get('amount')||q.get('total')||q.get('paymentSum')||'');
+  var value=(sum>0&&sum<100000)?sum:PRICE;
+  var qty=Math.max(1,Math.round(value/PRICE));
+  var txn=q.get('transactionId')||q.get('transaction_id')||q.get('asmachta')||q.get('paymentId')||q.get('processId')||q.get('transactionCode')||'';
+  var key='al_purchase_'+(txn||new Date().toISOString().slice(0,13));
+  var done=false;try{done=!!localStorage.getItem(key)}catch(e){}
+  if(!done){
+    fbq('track','Purchase',{value:value,currency:'ILS',num_items:qty,content_name:'אקשן! משחק קופסה',content_type:'product'},txn?{eventID:'grow_'+txn}:undefined);
+    try{localStorage.setItem(key,'1')}catch(e){}
+  }
+  window.AL_ORDER={value:value,qty:qty,txn:txn};
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1175723258471370&ev=PageView&noscript=1"/></noscript>
+<style>
+:root{--bg:#07071a;--ink:#fff;--ink2:#c9c8e6;--gold1:#fff1b8;--gold2:#f5c451;--gold3:#c58b22;
+  --gold:linear-gradient(180deg,var(--gold1) 0%,var(--gold2) 38%,var(--gold3) 72%,var(--gold1) 100%)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(1200px 700px at 50% -10%,#2a1a6b 0%,transparent 60%),var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:17px;line-height:1.65;display:grid;place-items:center;padding:24px 16px;min-height:100dvh}
+.card{max-width:560px;width:100%;text-align:center}
+.box{width:min(420px,90%);height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6));animation:pop .9s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{transform:translateY(24px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+.logo{font-family:Rubik;font-weight:900;font-size:1.6rem;margin-bottom:6px}
+.gold{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-family:Rubik;font-weight:900;font-size:clamp(2.2rem,8vw,3.2rem);line-height:1.1;margin:18px 0 10px}
+p{color:var(--ink2);margin:0 auto 10px;max-width:46ch}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.6em;border-radius:999px;font-family:Rubik;font-weight:700;text-decoration:none;font-size:1.05rem}
+.btn-gold{background:linear-gradient(180deg,#ffe58a,#f5c451 45%,#d9982a);color:#2a1a00;box-shadow:0 10px 30px -8px rgba(245,196,81,.6)}
+.btn-ghost{border:1.5px solid #ffffff40;color:#fff}
+@media (prefers-reduced-motion:reduce){.box{animation:none}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logo gold">אקשן!</div>
+  <img class="box" src="../assets/box-new.webp" width="1100" height="721" alt="קופסת המשחק אקשן!">
+  <h1 class="gold">תודה על ההזמנה!</h1>
+  <p>התשלום התקבל, ואישור נשלח אליכם למייל.</p>
+  <p>יש שאלה על ההזמנה? אנחנו זמינים בוואטסאפ.</p>
+  <div class="btns">
+    <a class="btn btn-gold" href="https://wa.me/972543392832" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a>
+    <a class="btn btn-ghost" href="../">חזרה לעמוד המשחק</a>
+  </div>
+</main>
+</body>
+</html>

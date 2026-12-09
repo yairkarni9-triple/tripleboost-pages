@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RT LinkedIn Month Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&display=swap">
+<style>
+/* Layout: navy masthead, then a calm white document; every post is a real LinkedIn mockup with two short Hebrew lines beside it. Single light theme on purpose (it mirrors LinkedIn's light feed). */
+:root{
+  --paper:#FFFFFF; --ink:#0E1733; --navy:#182A5A; --blue:#5898FF; --mist:#F3F5F9; --line:#DCE2EC; --chip:#E6EEFF; --li:#191919;
+  --he:"Assistant","Arial Hebrew","Noto Sans Hebrew",system-ui,sans-serif;
+  --sys:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--he);font-size:17px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mast{background:var(--navy);color:#fff}
+.mast .wrap{padding-block:44px 40px;display:grid;gap:14px}
+.mast img{height:30px;width:auto}
+.mast h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:6px 0 0;font-weight:800;text-wrap:balance}
+.mast p{margin:0;max-width:62ch;font-size:19px;color:#fff}
+section{padding-block:48px 8px}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;margin:0 0 6px;color:var(--navy);text-wrap:balance}
+.lead{margin:0 0 26px;max-width:66ch}
+h3.week{font-size:21px;font-weight:800;margin:34px 0 14px;color:var(--ink);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h3.week span{font-weight:400;font-size:16px}
+
+/* page basics */
+.page-mock{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;max-width:760px}
+.page-mock .cover{display:block;width:100%;height:auto}
+.page-mock .id{display:flex;gap:14px;align-items:flex-end;padding:0 18px 16px;margin-top:-34px;direction:ltr;font-family:var(--sys);color:var(--li)}
+.page-mock .id img{width:72px;height:72px;border-radius:8px;border:3px solid #fff;background:#fff;object-fit:contain}
+.page-mock .id b{font-size:19px;display:block}
+.page-mock .id span{font-size:14px}
+.rows{display:grid;gap:0;margin-top:22px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:190px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row > div{min-width:0}
+.row .k{font-weight:800;color:var(--navy)}
+.en{direction:ltr;text-align:left;font-family:var(--sys);font-size:15.5px;color:var(--li);background:var(--mist);border-radius:8px;padding:12px 14px;white-space:pre-line;margin:0 0 6px}
+.note{margin:0}
+
+/* gantt */
+.gantt-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table.gantt{border-collapse:collapse;width:100%;min-width:720px;font-size:16px}
+.gantt th,.gantt td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:right;vertical-align:top}
+.gantt thead th{background:var(--mist);font-weight:800;color:var(--navy)}
+.gantt tbody th{font-weight:800;width:170px}
+.gantt tbody th span{display:block;font-weight:400;font-size:14px}
+.gantt tr:last-child th,.gantt tr:last-child td{border-bottom:0}
+.gantt a{color:var(--ink);text-decoration:none;display:block}
+.gantt a:hover b,.gantt a:focus-visible b{text-decoration:underline}
+.gantt .f{display:inline-block;margin-top:4px;font-size:13px;background:var(--chip);color:var(--navy);border-radius:20px;padding:1px 10px}
+.cal td{width:17%;height:96px}
+.cal .d{display:block;font-size:13px;font-weight:800;color:var(--navy);margin-bottom:2px}
+.cal td.off{background:var(--mist)}
+.cal b{display:block}
+.cal .f.who{background:var(--navy);color:#fff;margin-inline-start:4px}
+.gantt td.empty{background:repeating-linear-gradient(135deg,#fff,#fff 8px,var(--mist) 8px,var(--mist) 16px)}
+
+/* post cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+.card{display:grid;gap:12px;align-content:start;min-width:0;scroll-margin-top:16px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:800}
+.meta .f{font-weight:600;font-size:14px;background:var(--chip);color:var(--navy);border-radius:20px;padding:2px 12px}
+.meta .who{font-weight:600;font-size:14px;background:var(--navy);color:#fff;border-radius:20px;padding:2px 12px}
+.why{display:grid;gap:4px}
+.why p{margin:0}
+.why b{color:var(--navy)}
+
+/* LinkedIn mockup */
+.li{direction:ltr;text-align:left;font-family:var(--sys);color:var(--li);background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(14,23,51,.06)}
+.li-head{display:flex;gap:10px;align-items:center;padding:12px 14px 6px}
+.li-head img,.li-head .ini{width:44px;height:44px;border-radius:6px;object-fit:contain;border:1px solid var(--line);background:#fff;flex:none}
+.li-head .ini{border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:700;font-size:15px;border:0}
+.li-head b{font-size:14.5px;display:block;line-height:1.25}
+.li-head span{font-size:12.5px;display:block;line-height:1.3}
+.li-text{padding:4px 14px 12px;font-size:14px;line-height:1.45;white-space:pre-line}
+.li-text .tag{color:#0A66C2;font-weight:600}
+.li-media{position:relative;background:#000}
+.li-media img{display:block;width:100%;height:auto}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play i{width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.play i::before{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.dur{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:2px 7px;border-radius:4px}
+.pages{position:absolute;right:10px;top:10px;background:rgba(14,23,51,.78);color:#fff;font-size:12px;padding:3px 9px;border-radius:12px}
+.multi{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#fff}
+.multi img:first-child{grid-column:1/-1;aspect-ratio:4/3;object-fit:cover}
+.multi img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.li-cta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:#EEF3F8}
+.li-cta b{font-size:14px}
+.li-cta span{font-size:12px;display:block}
+.li-cta .btn{border:1px solid #0A66C2;color:#0A66C2;border-radius:16px;padding:4px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.pagelist{direction:ltr;text-align:left;font-family:var(--sys);font-size:13.5px;margin:0;padding:10px 14px 10px 30px;background:var(--mist);border-radius:8px;color:var(--li)}
+.pagelist li{margin:6px 0;display:flex;align-items:center;gap:10px}.pagelist li img{width:64px;height:64px;object-fit:cover;border-radius:6px;flex:none}
+
+/* paid flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:30px}
+.flow div{padding:16px 18px;border-left:1px solid var(--line);min-width:0}
+.flow div:last-child{border-left:0}
+.flow b{display:block;color:var(--navy);font-size:18px}
+.flow p{margin:4px 0 0;font-size:15.5px}
+.stage{font-size:21px;font-weight:800;margin:34px 0 14px}
+.form{direction:ltr;text-align:left;font-family:var(--sys);font-size:13.5px;border:1px dashed var(--line);border-radius:8px;padding:10px 12px;color:var(--li)}
+.form b{display:block;margin-bottom:4px}
+.end{margin-top:46px;border-top:1px solid var(--line);padding-block:22px 46px;font-weight:600}
+@media (max-width:640px){
+  .row{grid-template-columns:1fr;gap:6px}
+  .flow{grid-template-columns:1fr}
+  .flow div{border-left:0;border-bottom:1px solid var(--line)}
+  .flow div:last-child{border-bottom:0}
+  .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+</style>
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<div dir="rtl" lang="he">
+
+<header class="mast">
+  <div class="wrap">
+    <img src="img/avatar.png" alt="RT" style="border-radius:6px;background:#fff;height:44px;width:44px;object-fit:contain">
+    <h1>RT בלינקדאין: התוכנית לחודש קדימה</h1>
+    <p>מה עולה בעמוד בכל שבוע, ומה רץ בממומן. כל תמונה וכל טקסט במסמך מוכנים לעלייה, ומחכים לאישור שלכם.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="page">
+  <h2>לפני הפוסט הראשון: ארבעה תיקונים קטנים בעמוד</h2>
+  <p class="lead">רוב מה שכתוב היום בעמוד טוב ונשאר כמו שהוא: התיאור, הבאנר ותחומי ההתמחות. מתקנים רק ארבע טעויות, כדי שמי שמגיע מפוסט או ממודעה יראה עמוד מדויק.</p>
+
+  <div class="page-mock">
+    <img class="cover" src="img/cover-current.jpg" alt="הבאנר הנוכחי של RT, נשאר">
+    <div class="id">
+      <img src="img/avatar.png" alt="">
+      <div><b>RT · Advanced Aerostat Systems</b><span>Creating Advanced Aerostat Systems</span></div>
+    </div>
+  </div>
+
+  <div class="rows">
+    <div class="row"><div class="k">כותרת העמוד</div><div><p class="en">Creating Advanced Aerostat Systems</p><p class="note">אותה כותרת, רק בלי טעות הכתיב (היום כתוב <bdi>Aaerostat</bdi>). האורך: 34 תווים מתוך 120.</p></div></div>
+    <div class="row"><div class="k">תיאור החברה</div><div><p class="en">A specialist in aerostat technologies, RT is a world class designer, developer and manufacturer of SkyStar aerostats, (...) supporting military and security users on five continents, (...)</p><p class="note">התיאור הנוכחי טוב ומפורט, ונשאר. רק שני תיקונים קטנים: פסיק אחרי <bdi>technologies</bdi>, ו <bdi>on five continents</bdi> במקום <bdi>in five continents</bdi>. האורך: 698 תווים מתוך 2,000.</p></div></div>
+    <div class="row"><div class="k">כתובת</div><div><p class="en">18 Hidekel St, Yavne, Israel</p><p class="note">היום בעמוד מופיעה הכתובת הישנה, 10 Nahal Snir. מעדכנים לכתובת שבדף יצירת הקשר באתר.</p></div></div>
+    <div class="row"><div class="k">תחומי התמחות</div><div><p class="note">נשארים כמו שהם. מורידים רק כפילות: Communications ו Communication מופיעים פעמיים, ומשאירים את Communications.</p></div></div>
+    <div class="row"><div class="k">באנר</div><div><p class="note">נשאר. צילומים אמיתיים של SkyGuard ו SkyStar, וזה בדיוק מה שצריך.</p></div></div>
+    <div class="row"><div class="k">פוסט נעוץ</div><div><p class="note">סרט התדמית, מהיום שהוא עולה.</p></div></div>
+  </div>
+</section>
+
+<section id="month">
+  <h2>החודש במבט אחד</h2>
+  <p class="lead">עשרה פוסטים בעמוד של RT לחודש קדימה, מפוזרים לאורך כל החודש: פוסט כל יומיים, ואף פעם לא שני פוסטים ברצף. לחיצה על פוסט מובילה אליו.</p>
+  <div class="gantt-scroll">
+    <table class="gantt cal">
+      <thead><tr><th>שבוע</th><th>ב׳</th><th>ג׳</th><th>ד׳</th><th>ה׳</th><th>ו׳</th></tr></thead>
+      <tbody><tr><th>שבוע 1<span>RT חוזרת לאוויר</span></th><td><a href="#p1"><b>סרט התדמית</b><span class="f">וידאו</span></a></td><td class="off"></td><td><a href="#p2"><b>30 שנה ל RT</b><span class="f">תמונה</span></a></td><td class="off"></td><td><a href="#p3"><b>72 שעות באוויר</b><span class="f">תמונה</span></a></td></tr><tr><th>שבוע 2<span>משפחה אחת</span></th><td class="off"></td><td><a href="#p4"><b>כל המשפחה</b><span class="f">קרוסלה</span></a></td><td class="off"></td><td><a href="#p5"><b>משלג ועד חום</b><span class="f">תמונה</span></a></td><td class="off"></td></tr><tr><th>שבוע 3<span>SkyStar 180</span></th><td><a href="#p6"><b>סרט SkyStar 180</b><span class="f">וידאו</span></a></td><td class="off"></td><td><a href="#p7"><b>הגנת גבולות, SkyStar 330</b><span class="f">תמונה</span></a></td><td class="off"></td><td><a href="#p8"><b>40 קשר של רוח</b><span class="f">תמונה</span></a></td></tr><tr><th>שבוע 4<span>הוכחה מהשטח</span></th><td class="off"></td><td><a href="#p9"><b>משטרת ישראל</b><span class="f">קרוסלת תמונות</span></a></td><td class="off"></td><td><a href="#p10"><b>Latin America</b><span class="f">תמונה</span></a></td><td class="off"></td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="organic">
+  <h2>הפוסטים בעמוד</h2>
+  <p class="lead">כל פוסט עם הטקסט המלא כפי שיעלה, באנגלית כמו שאר העמוד. כל מספר מגיע מהברושורים ומהאתר של RT.</p>
+
+  <h3 class="week">שבוע 1: RT חוזרת לאוויר</h3>
+  <div class="grid">
+    <article class="card" id="p1">
+      <div class="meta">שבוע 1, יום ב׳ <span class="f">וידאו 40 שניות</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>RT · Advanced Aerostat Systems</b><span>2,210 followers</span></div></div>
+        <div class="li-text">30 years of putting eyes in the sky.
+
+Patrols, city centers, major events, borders and strategic sites. Every mission needs a different view from above, so we build a family of aerostats sized for each one.
+
+Designed and built in house since 1996.
+<span class="tag">#RT #Aerostat #AerostatSystems #PersistentSurveillance #HomelandSecurity #DefenseIndustry</span></div>
+        <div class="li-media"><img src="img/brand-cover.jpg" alt="פריים מסרט התדמית"><div class="play"><i></i></div><span class="dur">0:40</span></div>
+      </div>
+      <div class="why"><p><b>מה:</b> סרט התדמית. משימה אחרי משימה, וכל משפחת המערכות.</p><p><b>למה:</b> פותחים בנכס הכי חזק. מי שנכנס לעמוד מבין תוך 40 שניות מה RT עושה.</p></div>
+    </article>
+
+    <article class="card" id="p2">
+      <div class="meta">שבוע 1, יום ד׳ <span class="f">תמונה</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>RT · Advanced Aerostat Systems</b><span>2,210 followers</span></div></div>
+        <div class="li-text">In 1996, RT set out to answer one question: how do you keep a sensor high above the ground, day and night, for as long as the mission needs?
+
+Thirty years later the question is the same. The answers have grown, from a system two people carry in a backpack to the SkyGuard family.
+
+This is the team that builds them.
+<span class="tag">#RT #AerostatSystems #DefenseIndustry #Engineering #Innovation</span></div>
+        <div class="li-media"><img src="img/team.jpg" alt="צוות RT מול אירוסטט מנופח"></div>
+      </div>
+      <div class="why"><p><b>מה:</b> 30 שנה ל RT, עם תמונת הצוות.</p><p><b>למה:</b> פנים אנושיות בעמוד. פוסטים עם אנשים מקבלים יותר תגובות מפוסטים של מוצר, וזה מראה מי עומד מאחורי המערכות.</p></div>
+    </article>
+
+    <article class="card" id="p3">
+      <div class="meta">שבוע 1, יום ו׳ <span class="f">תמונה</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>RT · Advanced Aerostat Systems</b><span>2,210 followers</span></div></div>
+        <div class="li-text">How long can you keep eyes on an area?
+
+With SkyStar 180: up to 72 hours at 1,000 ft, day and night, with stabilized 360° coverage. Everything travels on one trailer and one operator runs the ongoing watch.
+<span class="tag">#SkyStar #Aerostat #PersistentSurveillance #Surveillance #SituationalAwareness #HomelandSecurity</span></div>
+        <div class="li-media"><img src="img/L1.jpg" alt="SkyStar 180 באוויר, Up to 72 hours aloft"></div>
+      </div>
+      <div class="why"><p><b>מה:</b> SkyStar 180 באוויר, והמספר שכל קונה תצפית שואל עליו: כמה זמן זה נשאר למעלה.</p><p><b>למה:</b> מספר אחד שנקרא בחצי שנייה, בתבנית נקייה של כותרת, צילום ושם מוצר.</p></div>
+    </article>
+  </div>
+
+  <h3 class="week">שבוע 2: משפחה אחת</h3>
+  <div class="grid">
+    <article class="card" id="p4">
+      <div class="meta">שבוע 2, יום ג׳ <span class="f">קרוסלה, 7 עמודים</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>RT · Advanced Aerostat Systems</b><span>2,210 followers</span></div></div>
+        <div class="li-text">Five systems, one question: how high, how long and how mobile does the mission need to be?
+
+Swipe through the family, from the backpack to SkyGuard.
+<span class="tag">#RT #SkyStar #SkyGuard #AerostatSystems #DefenseIndustry #Defense</span></div>
+        <div class="li-media"><img src="img/L2.jpg" alt="עמוד הפתיחה של הקרוסלה: One family"><span class="pages">7 pages</span></div>
+      </div>
+      <ol class="pagelist">
+        <li>One family. Sized for the mission.</li>
+        <li><img src="img/car-100-110.jpg" alt="">SkyStar 100/110: in a backpack or on a pickup. Two people, 15 minutes to launch.</li>
+        <li><img src="img/car-120.jpg" alt="">SkyStar 120: on an ATV, for terrain without roads. Two people, 15 minutes.</li>
+        <li><img src="img/car-180.jpg" alt="">SkyStar 180: everything on one trailer. Up to 72 hours at 1,000 ft.</li>
+        <li><img src="img/car-330.jpg" alt="">SkyStar 330: up to 50 kg including air carrier at 1,500 ft, for up to 72 hours.</li>
+        <li><img src="img/car-skyguard.jpg" alt="">SkyGuard: large aerostats that reach up to 20,000 ft, stay aloft for several weeks and carry up to 2.5 tons.</li>
+        <li>Which one fits your mission? rt.co.il</li>
+      </ol>
+      <div class="why"><p><b>מה:</b> כל המשפחה, מהתרמיל ועד SkyGuard. עמוד לכל מערכת, עם הצילום הכי מרשים שלה ושתי עובדות. הצילומים שנבחרו מופיעים ליד כל עמוד.</p><p><b>למה:</b> קרוסלה היא הפורמט שמקבל הכי הרבה חשיפה בעמודי חברה, וכל קונה מוצא בה את המערכת שלו.</p></div>
+    </article>
+
+    <article class="card" id="p5">
+      <div class="meta">שבוע 2, יום ה׳ <span class="f">תמונה</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>RT · Advanced Aerostat Systems</b><span>2,210 followers</span></div></div>
+        <div class="li-text">Missions don't wait for the weather.
+
+SkyStar and SkyGuard aerostats operate from −35° to 60°. In the desert, one RT aerostat rode out a heavy sandstorm and came through without damage.
+<span class="tag">#Aerostat #SkyStar #SkyGuard #ForceProtection #BorderSecurity #Defense</span></div>
+        <div class="li-media"><img src="img/L3desert.jpg" alt="From snow to desert: SkyStar 330 בשלג מול אירוסטט של RT במדבר, −35° עד 60°"></div>
+      </div>
+      <div class="why"><p><b>מה:</b> שני הקצוות זה לצד זה: SkyStar 330 בשלג, ואירוסטט של RT במחנה במדבר (צילום אמיתי מטלי). מתחת לכל צילום המספר שלו, מינוס 35 ו-60 מעלות. המפעילים במדבר לא מופיעים, ולא כתוב איפה זה. בטקסט: הבלון שעבר סופת חול חזקה בלי נזק.</p><p><b>למה:</b> בתחום, פוסטים מתנאים קשים הם מהפוסטים שעובדים הכי טוב. צילום של חום ומדבר אמיתי מדבר גם לקהל באפריקה: מחנות, בסיסים ומכרות.</p></div>
+    </article>
+  </div>
+
+  <h3 class="week">שבוע 3: SkyStar 180</h3>
+  <div class="grid">
+    <article class="card" id="p6">
+      <div class="meta">שבוע 3, יום ב׳ <span class="f">וידאו 50 שניות</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>RT · Advanced Aerostat Systems</b><span>2,210 followers</span></div></div>
+        <div class="li-text">Major events, city centers, borders. They all need someone watching from above.
+
+Meet SkyStar 180: everything on one trailer, up to 72 hours aloft, day and night.
+<span class="tag">#SkyStar180 #SkyStar #Aerostat #PersistentSurveillance #HomelandSecurity #PublicSafety</span></div>
+        <div class="li-media"><img src="img/s180-cover.jpg" alt="פריים מסרט SkyStar 180"><div class="play"><i></i></div><span class="dur">0:50</span></div>
+      </div>
+      <div class="why"><p><b>מה:</b> סרט המוצר של SkyStar 180.</p><p><b>למה:</b> אחרי שבועיים של היכרות עם החברה, מראים מערכת אחת לעומק.</p></div>
+    </article>
+
+    <article class="card" id="p7">
+      <div class="meta">שבוע 3, יום ד׳ <span class="f">תמונה</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>RT · Advanced Aerostat Systems</b><span>2,210 followers</span></div></div>
+        <div class="li-text">A border runs through forest, farmland and river valleys. From the ground, a patrol sees only the next stretch of road.
+
+SkyStar 330 lifts up to 50 kg including air carrier to 1,500 ft and keeps a stabilized view along the line, day and night, for up to 72 hours.
+<span class="tag">#BorderSecurity #BorderControl #SkyStar #SkyStar330 #Aerostat #PersistentSurveillance</span></div>
+        <div class="li-media"><img src="img/B1v2.jpg" alt="SkyStar 330 מעל גבול ביער, Watch the whole line"></div>
+      </div>
+      <div class="why"><p><b>מה:</b> הגנת גבולות: SkyStar 330 מעל גדר גבול ביער ושדות בבוקר קר. כך השבוע מציג שתי מערכות: ה-180 בסרט של יום ב׳, וה-330 בפוסט הזה. הנוף נראה כמו מזרח אירופה, בלי לכתוב מדינה ובלי להזכיר את המלחמה.</p><p><b>למה:</b> מזרח אירופה הוא שוק צומח להגנת גבולות. מי שמנהל גבול כזה מזהה את הנוף שלו מיד, והמסר פשוט: צוות על הקרקע רואה קטע אחד, האירוסטט רואה את כל הקו.</p></div>
+    </article>
+
+    <article class="card" id="p8">
+      <div class="meta">שבוע 3, יום ו׳ <span class="f">תמונה</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>RT · Advanced Aerostat Systems</b><span>2,210 followers</span></div></div>
+        <div class="li-text">Wind is where an aerostat proves itself.
+
+SkyStar systems fly in winds of up to 40 knots, over land and at sea, keeping a stabilized view of the ground below.
+<span class="tag">#SkyStar #Aerostat #MaritimeSecurity #CoastalSecurity #PersistentSurveillance #Surveillance</span></div>
+        <div class="li-media"><img src="img/L4.jpg" alt="אירוסטט מעל ספינה בים, Wind is part of the job"></div>
+      </div>
+      <div class="why"><p><b>מה:</b> אירוסטט מעל הים, ו 40 קשר של רוח.</p><p><b>למה:</b> השאלה הראשונה של מי שקונה תצפית היא מה קורה כשיש רוח. עונים לפני שהוא שואל.</p></div>
+    </article>
+  </div>
+
+  <h3 class="week">שבוע 4: הוכחה מהשטח</h3>
+  <div class="grid">
+    <article class="card" id="p9">
+      <div class="meta">שבוע 4, יום ג׳ <span class="f">קרוסלת תמונות</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>RT · Advanced Aerostat Systems</b><span>2,210 followers</span></div></div>
+        <div class="li-text">From reaction to prevention.
+
+Persistent aerial coverage over a large urban area, operated by the Israel Police. Continuous, wide area coverage helps commanders spot developing incidents early and respond in real time.
+<span class="tag">#Aerostat #PersistentSurveillance #PublicSafety #SafeCity #SituationalAwareness #HomelandSecurity</span></div>
+        <div class="li-media multi"><img src="img/police-1.jpg" alt="אירוסטט של משטרת ישראל"><img src="img/police-2.jpg" alt=""><img src="img/police-3.jpg" alt=""><img src="img/police-4.jpg" alt=""></div>
+      </div>
+      <div class="why"><p><b>מה:</b> משטרת ישראל 2026, בנוסח ש RT כבר פרסמה, עם ארבע מהתמונות החדשות.</p><p><b>למה:</b> ההוכחה הכי עדכנית, בצילומים אמיתיים מהשטח ובלי שום עיבוד.</p></div>
+    </article>
+
+    <article class="card" id="p10">
+      <div class="meta">שבוע 4, יום ה׳ <span class="f">תמונה</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>RT · Advanced Aerostat Systems</b><span>2,210 followers</span></div></div>
+        <div class="li-text">Wheels up. A new SkyStar 180 is on its way to Latin America.
+
+A leading homeland security integrator in the region has ordered a SkyStar 180 tactical aerostat system: everything on one trailer, up to 72 hours aloft at 1,000 ft, day and night. The project is now in its final stages.
+<span class="tag">#RT #SkyStar180 #Aerostat #HomelandSecurity #PublicSafety #LatinAmerica</span></div>
+        <div class="li-media"><img src="img/LATAM.jpg" alt="Now boarding: RT to LATAM, SkyStar 180"></div>
+      </div>
+      <div class="why"><p><b>מה:</b> העסקה החדשה ב-Latin America, בלי לנקוב במדינה (טלי). התמונה בסגנון כרטיס עלייה למטוס: FROM RT TO LATAM, עם המערכת, סוג הלקוח והסטטוס, מעל צילום אמיתי של ה-180 על הגרור. העובדות מההודעה של השותף מיולי: הזמנת רכש של SkyStar 180 לאינטגרטור מוביל של ביטחון פנים, והפרויקט בשלבי סיום.</p><p><b>למה:</b> סוגרים את החודש בהוכחה טרייה מהשטח: עסקה אמיתית ועכשווית. פוסט חמש היבשות עובר לחודש הבא.</p></div>
+    </article>
+  </div>
+</section>
+
+<section id="paid">
+  <h2>הממומן: ארבע מודעות לידים</h2>
+  <p class="lead">ארבע מודעות, כל אחת לקהל אחר, בסגנון אחר ועם כפתור אחר, ועם מסר אחד ברור: מה הלקוח מרוויח. הטקסט מתחיל בקהל עצמו ושומר את העיקר ב 150 התווים הראשונים, שזה מה שרואים לפני "see more". כולן מובילות לאותו טופס בתוך לינקדאין, שכבר ממולא מהפרופיל, עם בקשה לתדריך של 30 דקות עם הצוות של RT. בלי הורדות ובלי שלבים בדרך: מי שממלא את הטופס הוא ליד, והוא נכנס ישר ל CRM ומגיע לצוות.</p>
+
+  <div class="flow">
+    <div><b>עיר ומשטרה</b><p>הסיור רואה רחוב אחד, האירוסטט רואה את כל העיר.</p></div>
+    <div><b>אירועים גדולים</b><p>לראות את כל הקהל ממסך אחד בחדר הפיקוד.</p></div>
+    <div><b>כוחות בשטח</b><p>לראות מה מאחורי הגבעה לפני שזזים.</p></div>
+    <div><b>מכרות ואתרים אסטרטגיים</b><p>כל המכרה בתמונה אחת, ביום ובלילה.</p></div>
+  </div>
+
+  <div class="grid">
+    <article class="card" id="ad1">
+      <div class="meta">מודעת תמונה עם טופס <span class="f">1:1</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>RT · Advanced Aerostat Systems</b><span>Promoted</span></div></div>
+        <div class="li-text">Police and Safe City commanders: one RT aerostat gives your command room a stabilized 360° view over the city center 24/7, with one operator. Book a 30 minute briefing with our team.</div>
+        <div class="li-media"><img src="img/P1v2.jpg" alt="Your patrol sees one street. Your aerostat sees the city."></div>
+        <div class="li-cta"><div><b>See the whole city from one screen</b><span>30 minute briefing with the RT team</span></div><span class="btn">Request demo</span></div>
+      </div>
+      <div class="form"><b>Lead form, pre filled from LinkedIn</b>First name · Last name · Work email · Organization · Job title · Country<br>Which mission? Border and bases · Events and Safe City · Coast and sea · Mines and industrial sites · Other</div>
+      <div class="why"><p><b>למי:</b> משטרות, ביטחון עירוני ואינטגרטורים של Safe City, לפי תפקיד, דרג ומדינה.</p><p><b>למה:</b> השוואה שכל מפקד מבין בחצי שנייה: מה רואים מהרחוב ומה רואים מ 1,000 רגל. המוצר עצמו בתמונה: האירוסטט מעל העיר, וצילום אמיתי של המערכת על הגרור. בלי שם דגם במודעה. המספרים מהברושור: תצפית 24/7 ומפעיל אחד.</p></div>
+    </article>
+    <article class="card" id="ad2">
+      <div class="meta">מודעת תמונה עם טופס <span class="f">1:1</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>RT · Advanced Aerostat Systems</b><span>Promoted</span></div></div>
+        <div class="li-text">A major event puts a huge crowd in one place and your command room needs to see all of it. An RT aerostat holds a 360° view from 1,000 ft over the venue, day and night. Tell us about your next event and our team will walk you through it in a 30 minute briefing.</div>
+        <div class="li-media"><img src="img/P2.jpg" alt="See the whole crowd"></div>
+        <div class="li-cta"><div><b>Plan your next major event</b><span>30 minute briefing with the RT team</span></div><span class="btn">Learn more</span></div>
+      </div>
+      <div class="form"><b>Lead form, pre filled from LinkedIn</b>First name · Last name · Work email · Organization · Job title · Country<br>Which mission? Border and bases · Events and Safe City · Coast and sea · Mines and industrial sites · Other</div>
+      <div class="why"><p><b>למי:</b> מנהלי אבטחה של אירועים ואצטדיונים, משטרות שמתכננות אירועים גדולים, וחברות אבטחה.</p><p><b>למה:</b> חדר הפיקוד צריך לראות את כל הקהל, והמודעה מראה בדיוק את זה. המספרים מאומתים: 360° מ 1,000 רגל, ביום ובלילה.</p></div>
+    </article>
+    <article class="card" id="ad3">
+      <div class="meta">מודעת תמונה עם טופס <span class="f">4:5</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>RT · Advanced Aerostat Systems</b><span>Promoted</span></div></div>
+        <div class="li-text">Before a patrol crosses the ridge, someone should see what's behind it. SkyStar 100/110/120 travels in a backpack, on a pickup or on an ATV. Two people launch it in 15 minutes for a view over the hill, day and night. Book a 30 minute briefing with our team.</div>
+        <div class="li-media"><img src="img/P3.jpg" alt="See over the hill before your team moves"></div>
+        <div class="li-cta"><div><b>See it work in the field</b><span>Field demo with the RT team</span></div><span class="btn">Sign up</span></div>
+      </div>
+      <div class="form"><b>Lead form, pre filled from LinkedIn</b>First name · Last name · Work email · Organization · Job title · Country<br>Which mission? Border and bases · Events and Safe City · Coast and sea · Mines and industrial sites · Other</div>
+      <div class="why"><p><b>למי:</b> צבאות, משמרות גבול והגנה על בסיסים.</p><p><b>למה:</b> הצוות בשטח רוצה לדעת מה מאחורי הגבעה לפני שהוא זז. הצילום אמיתי, והמספרים מהברושור: שני אנשים, 15 דקות. המודעה מציגה את כל המשפחה הקלה: 100, 110 ו 120, בתרמיל, על טנדר או על טרקטורון.</p></div>
+    </article>
+    <article class="card" id="ad4">
+      <div class="meta">מודעת תמונה עם טופס <span class="f">1:1</span></div>
+      <div class="li">
+        <div class="li-head"><img src="img/avatar.png" alt=""><div><b>RT · Advanced Aerostat Systems</b><span>Promoted</span></div></div>
+        <div class="li-text">Mine security managers: a large site means a long perimeter, remote access roads and stockpiles in the open. An RT aerostat keeps all of it in one 360° view from 1,000 ft, day and night. Tell us about your site.</div>
+        <div class="li-media"><img src="img/P4v2.jpg" alt="The whole mine. One view, day and night."></div>
+        <div class="li-cta"><div><b>Mine site security from 1,000 ft</b><span>A quote sized for your site</span></div><span class="btn">Get quote</span></div>
+      </div>
+      <div class="form"><b>Lead form, pre filled from LinkedIn</b>First name · Last name · Work email · Organization · Job title · Country<br>Which mission? Border and bases · Events and Safe City · Coast and sea · Mines and industrial sites · Other</div>
+      <div class="why"><p><b>למי:</b> מנהלי ביטחון, מנהלי אתרים ומנהלי HSE בחברות כרייה, נפט וגז ותשתיות, במדינות באפריקה. התמונה מראה אפריקה (אדמה אדומה, סוואנה ושיטים), בלי לכתוב את זה.</p><p><b>למה:</b> מכרה הוא אתר ענק עם גדר ארוכה, דרכי גישה וערימות חומר בחוץ. התמונה מסמנת בדיוק את מה שמנהל הביטחון צריך לראות, והאירוסטט שומר על כולם מנקודה אחת. RT כבר פנתה בעבר לקהל של נפט וגז (#OilAndGas).</p></div>
+    </article>
+  </div>
+  <p class="lead" style="margin-top:22px">מי שפתח את הטופס ולא שלח, רואה שוב את אותה מודעה במשך שבועיים.</p>
+
+  <p class="end">בחודש השני: סרט SkyStar 100/110 פותח את החודש, וממשיכים לפי מה שעבד בחודש הראשון.</p>
+</section>
+
+</main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<title>צילום סרטון · LeadPilot</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<style>
+/* LeadPilot teleprompter: front camera + Hebrew script scrolling over it. No install, no sign-up.
+   Link format: /record/#s=<base64url UTF-8 script>&n=<business name>&b=<ascii business id>  (built by the agent, see brain C8e) */
+:root{--bg:#0a0a0a;--fg:#fff;--muted:#a1a1a1;--line:#2a2a2a;--brand:#0FA968;--brand-h:#14B873;--rec:#F03A2E;
+  --sans:"Rubik",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:var(--sans);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.screen{position:fixed;inset:0;display:none;flex-direction:column}
+.screen.on{display:flex}
+
+/* intro */
+#intro{overflow:auto;padding:max(20px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));gap:18px;max-width:560px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--brand);display:grid;place-items:center;font-style:normal;font-size:14px}
+h1{font-size:24px;font-weight:600;margin:0;line-height:1.3;text-wrap:balance}
+.sub{color:var(--muted);margin:0;line-height:1.55}
+.part{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.part small{display:block;color:var(--brand);font-size:12px;font-weight:500;margin-bottom:4px}
+.part p{margin:0;line-height:1.6;white-space:pre-wrap}
+.tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:14px}
+.tips li::before{content:"✓";color:var(--brand);margin-inline-end:8px}
+.cta{background:var(--brand);color:#fff;border-radius:10px;padding:14px;font-weight:600;font-size:16px;width:100%}
+.cta:active{background:var(--brand-h)}
+.ghost{border:1px solid var(--line);border-radius:10px;padding:13px;font-weight:500;width:100%}
+.err{background:#2e1012;color:#ff8a8d;border-radius:10px;padding:12px 14px;line-height:1.5;display:none}
+
+/* camera */
+#cam{background:#000}
+video#live{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.prompt{position:absolute;top:0;left:0;right:0;height:46%;overflow:hidden;
+  background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.55) 75%,transparent);padding-top:max(14px,env(safe-area-inset-top))}
+.prompt .txt{padding:6px 22px 60vh;font-weight:500;line-height:1.45;text-align:center;white-space:pre-wrap;will-change:transform;
+  text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.prompt .txt b{color:#7ff0b8;font-weight:600}
+.guide{position:absolute;top:calc(max(14px,env(safe-area-inset-top)) + 4px);left:10px;right:10px;height:2px;pointer-events:none}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:14px 18px max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.ctl{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#ddd;min-width:64px}
+.ctl .row{display:flex;gap:6px}
+.ctl button{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);font-size:18px;line-height:1}
+.rec{width:74px;height:74px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center}
+.rec span{width:56px;height:56px;border-radius:50%;background:var(--rec);transition:all .15s}
+.rec.on span{width:28px;height:28px;border-radius:7px}
+.timer{position:absolute;top:calc(46% + 10px);left:50%;transform:translateX(-50%);background:rgba(0,0,0,.55);border-radius:999px;padding:4px 12px;
+  font-size:14px;display:none;align-items:center;gap:8px}
+.timer::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rec)}
+.count{position:absolute;inset:0;display:none;place-items:center;font-size:120px;font-weight:600;background:rgba(0,0,0,.35)}
+.hint{position:absolute;top:calc(46% + 10px);left:0;right:0;text-align:center;font-size:13px;color:#ddd;text-shadow:0 1px 3px #000}
+.close{position:absolute;top:max(12px,env(safe-area-inset-top));inset-inline-start:12px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.5);font-size:20px;z-index:3}
+
+/* review */
+#review{background:#000}
+#review video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}
+.rbar{padding:14px 18px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.rbar .two{display:flex;gap:10px}
+.done{display:none;text-align:center;padding:40px 24px;gap:14px;flex-direction:column;align-items:center;justify-content:center;flex:1}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-size:30px}
+</style>
+</head>
+<body>
+
+<!-- 1. intro: what to do + the script -->
+<section id="intro" class="screen on">
+  <div class="logo"><i>L</i>LeadPilot</div>
+  <div>
+    <h1 id="hello">צילום סרטון למודעה</h1>
+    <p class="sub">התסריט יעלה מעל המצלמה ויגלול לבד. מסתכלים למצלמה, מקריאים, וזהו. אחרי הצילום שולחים לנו, ואנחנו עורכים ומעלים לקמפיין.</p>
+  </div>
+  <div id="parts"></div>
+  <ul class="tips">
+    <li>מחזיקים את הטלפון לגובה, בגובה העיניים</li>
+    <li>מקום שקט, עם אור מולכם (חלון או מנורה)</li>
+    <li>מדברים כמו לחבר, בקצב רגיל. לא צריך להיות מושלם</li>
+    <li>אם לא נוח לכם עם התסריט, דברו במילים שלכם: פתיחה שתופסת, מה אתם מציעים, ומה לעשות עכשיו</li>
+  </ul>
+  <div class="err" id="err"></div>
+  <button class="cta" id="go">פתיחת המצלמה</button>
+</section>
+
+<!-- 2. camera + prompter -->
+<section id="cam" class="screen">
+  <video id="live" playsinline muted autoplay></video>
+  <button class="close" id="back" aria-label="חזרה">×</button>
+  <div class="prompt" id="prompt"><div class="txt" id="txt"></div></div>
+  <div class="hint" id="hint">התסריט יתחיל לגלול כשתלחצו על הכפתור האדום. לחיצה על הטקסט עוצרת אותו</div>
+  <div class="timer mono" id="timer">0:00</div>
+  <div class="count" id="count">3</div>
+  <div class="bar">
+    <div class="ctl"><div class="row"><button id="fsMinus" aria-label="טקסט קטן יותר">−</button><button id="fsPlus" aria-label="טקסט גדול יותר">+</button></div>גודל</div>
+    <button class="rec" id="rec" aria-label="התחלת צילום"><span></span></button>
+    <div class="ctl"><div class="row"><button id="spMinus" aria-label="לאט יותר">−</button><button id="spPlus" aria-label="מהר יותר">+</button></div>מהירות</div>
+  </div>
+</section>
+
+<!-- 3. review + send -->
+<section id="review" class="screen">
+  <video id="play" playsinline controls></video>
+  <div class="rbar" id="rbar">
+    <button class="cta" id="send">שליחה ל-LeadPilot</button>
+    <div class="two"><button class="ghost" id="again">צילום מחדש</button><button class="ghost" id="save">שמירה בטלפון</button></div>
+  </div>
+  <div class="done" id="done">
+    <div class="ok">✓</div>
+    <h1>תודה! הסרטון אצלנו</h1>
+    <p class="sub">אנחנו עורכים אותו ושולחים לכם לאישור בוואטסאפ לפני שהוא עולה.</p>
+  </div>
+</section>
+
+<script>
+(() => {
+  // ---- config ----
+  // LeadPilot Supabase (org LeadPilot, project iyepilsiiitdiqcnqntu): private bucket "selfie-videos", anon may only INSERT (no read/overwrite).
+  const SB_URL = "https://iyepilsiiitdiqcnqntu.supabase.co";
+  const SB_KEY = "sb_publishable_-XEJLkJ3WLTrWLzsJZAWsA_aLCoz0R7"; // publishable key: safe in a browser
+  const BUCKET = "selfie-videos";
+  const MAX_SEC = 90;
+  const DEMO = "רוצים לידים בלי לשלם לקמפיינר?\n\nאני מנהל את הקמפיינים של העסק שלכם במטא, שולח כל ליד ישר לוואטסאפ שלכם, ואתם רק סוגרים עסקאות.\n\nלחצו על הכפתור ונתחיל עוד היום >>";
+
+  // ---- read link: #s=<base64url utf8>&n=<name> ----
+  const q = new URLSearchParams(location.hash.slice(1));
+  const b64 = s => { try { s = s.replace(/-/g,"+").replace(/_/g,"/"); return new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0))); } catch { return ""; } };
+  const script = (q.get("s") && b64(q.get("s"))) || DEMO;
+  const name = q.get("n") || "";
+  const $ = id => document.getElementById(id);
+  const esc = t => t.replace(/[&<>]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;" }[c]));
+  if (name) $("hello").textContent = `${name}, צילום סרטון למודעה`;
+
+  // script parts: first paragraph = hook, last = call to action, middle = body
+  const paras = script.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  const label = (i, n) => n === 1 ? "התסריט" : i === 0 ? "פתיחה (הוק)" : i === n - 1 ? "הנעה לפעולה" : "מה מציעים";
+  $("parts").innerHTML = paras.map((p, i) => `<div class="part" style="margin-bottom:8px"><small>${label(i, paras.length)}</small><p>${esc(p)}</p></div>`).join("");
+  $("txt").innerHTML = paras.map((p, i) => i === 0 ? `<b>${esc(p)}</b>` : esc(p)).join("\n\n");
+
+  // ---- prompter settings (remembered on this phone) ----
+  let fs = +localStorage.lpFs || 30, speed = +localStorage.lpSp || 38; // px font, px/sec
+  const applyFs = () => { $("txt").style.fontSize = fs + "px"; localStorage.lpFs = fs; };
+  applyFs();
+  $("fsPlus").onclick = () => { fs = Math.min(48, fs + 3); applyFs(); };
+  $("fsMinus").onclick = () => { fs = Math.max(20, fs - 3); applyFs(); };
+  $("spPlus").onclick = () => { speed = Math.min(120, speed + 8); localStorage.lpSp = speed; };
+  $("spMinus").onclick = () => { speed = Math.max(10, speed - 8); localStorage.lpSp = speed; };
+
+  // ---- camera ----
+  let stream, rec, chunks = [], blob, mime = "", y = 0, raf, last, paused = false, t0, tick, wake;
+  const show = id => document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
+  const fail = msg => { $("err").textContent = msg; $("err").style.display = "block"; show("intro"); };
+
+  $("go").onclick = async () => {
+    $("err").style.display = "none";
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return fail("הדפדפן הזה לא תומך בצילום. פתחו את הקישור בכרום או בספארי (לא מתוך התצוגה של וואטסאפ): לחיצה על שלוש הנקודות ← פתיחה בדפדפן.");
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1080 }, height: { ideal: 1920 } }, audio: { echoCancellation: true, noiseSuppression: true } });
+    } catch (e) {
+      return fail(e.name === "NotAllowedError" ? "צריך לאשר גישה למצלמה ולמיקרופון. אשרו בחלון שקפץ, או בהגדרות הדפדפן, ונסו שוב." : "לא הצלחנו לפתוח את המצלמה. סגרו אפליקציות אחרות שמשתמשות בה ונסו שוב.");
+    }
+    $("live").srcObject = stream;
+    resetPrompt(); show("cam");
+    try { wake = await navigator.wakeLock?.request("screen"); } catch {}
+  };
+  $("back").onclick = () => { stopAll(); show("intro"); };
+
+  function resetPrompt() { y = 0; $("txt").style.transform = "translateY(0)"; $("timer").style.display = "none"; $("hint").style.display = "block"; }
+  function scroll(t) {
+    if (last != null && !paused) {
+      y += speed * (t - last) / 1000;
+      const max = $("txt").scrollHeight - $("prompt").clientHeight * 0.5;
+      $("txt").style.transform = `translateY(${-Math.min(y, Math.max(0, max))}px)`;
+    }
+    last = t; raf = requestAnimationFrame(scroll);
+  }
+  $("prompt").onclick = () => { if (rec?.state === "recording") paused = !paused; };
+
+  // ---- record ----
+  $("rec").onclick = () => rec?.state === "recording" ? stopRec() : countdown();
+  function countdown() {
+    let n = 3; $("count").textContent = n; $("count").style.display = "grid"; $("hint").style.display = "none";
+    const iv = setInterval(() => { n--; if (n > 0) $("count").textContent = n; else { clearInterval(iv); $("count").style.display = "none"; startRec(); } }, 800);
+  }
+  function startRec() {
+    mime = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"].find(m => MediaRecorder.isTypeSupported?.(m)) || "";
+    chunks = []; rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 2.5e6 } : undefined);
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    rec.onstop = () => { blob = new Blob(chunks, { type: (rec.mimeType || mime || "video/mp4").split(";")[0] }); /* bare type: share sheets reject "video/mp4;codecs=..." */ $("play").src = URL.createObjectURL(blob); show("review"); };
+    rec.start(1000); $("rec").classList.add("on"); $("rec").setAttribute("aria-label", "עצירת צילום");
+    paused = false; last = null; resetPrompt(); $("hint").style.display = "none"; raf = requestAnimationFrame(scroll);
+    t0 = Date.now(); $("timer").style.display = "flex";
+    tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $("timer").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s >= MAX_SEC) stopRec(); }, 250);
+  }
+  function stopRec() { clearInterval(tick); cancelAnimationFrame(raf); $("rec").classList.remove("on"); $("rec").setAttribute("aria-label", "התחלת צילום"); if (rec?.state === "recording") rec.stop(); }
+  function stopAll() { stopRec(); stream?.getTracks().forEach(t => t.stop()); stream = null; try { wake?.release(); } catch {} }
+
+  // ---- review / send ----
+  const fileName = () => `leadpilot-${(name || "video").replace(/\s+/g, "-")}-${new Date().toISOString().slice(0, 10)}.${(blob.type.includes("webm") ? "webm" : "mp4")}`;
+  $("again").onclick = () => { resetPrompt(); show("cam"); };
+  $("save").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fileName(); a.click(); };
+  $("send").onclick = async () => {
+    // 1) upload straight to LeadPilot storage
+    $("send").textContent = "שולח... (" + Math.round(blob.size / 1048576) + "MB)"; $("send").disabled = true;
+    // storage keys must be ASCII: business id from the link (#b=) or "biz", + time + random
+    const biz = ((q.get("b") || "biz").replace(/[^A-Za-z0-9_-]+/g, "") || "biz").slice(0, 40);
+    const path = `${new Date().toISOString().slice(0, 10)}/${biz}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${blob.type.includes("webm") ? "webm" : blob.type.includes("quicktime") ? "mov" : "mp4"}`;
+    try {
+      const r = await fetch(`${SB_URL}/storage/v1/object/${BUCKET}/${path}`, { method: "POST", headers: { apikey: SB_KEY, "Content-Type": blob.type, "x-upsert": "false" }, body: blob });
+      if (!r.ok) throw new Error(await r.text());
+      return finished();
+    } catch (e) {
+      console.error("upload failed", e);
+      $("send").textContent = "שליחה ל-LeadPilot"; $("send").disabled = false;
+    }
+    // 2) fallback: share sheet → WhatsApp, else save to phone
+    const file = new File([blob], fileName(), { type: blob.type });
+    if (navigator.canShare?.({ files: [file] })) {
+      try { await navigator.share({ files: [file], text: "הסרטון שלי למודעה" }); return finished(); } catch (e) { if (e.name === "AbortError") return; }
+    }
+    $("save").click(); alert("השליחה לא הצליחה, אז הסרטון נשמר בטלפון. שלחו אותו לנו בצ'אט של LeadPilot בוואטסאפ.");
+  };
+  function finished() { stopAll(); $("play").style.display = "none"; $("rbar").style.display = "none"; $("done").style.display = "flex"; }
+})();
+</script>
+</body>
+</html>

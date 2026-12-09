@@ -1,0 +1,95 @@
+{
+ "updated": "2026-11-19T09:35:00.080Z",
+ "totals": {
+  "campaigns": 8,
+  "list": 2703,
+  "contacted": 171,
+  "sent": 171,
+  "replied": 0,
+  "interested": 0,
+  "bounced": 3,
+  "unsubscribed": 0,
+  "meetings": 0,
+  "positive": 0
+ },
+ "audiences": [
+  {
+   "key": "A",
+   "name": "אחראי בדיקות",
+   "campaigns": 2,
+   "active": 2,
+   "list": 161,
+   "contacted": 12,
+   "sent": 12,
+   "replied": 0,
+   "interested": 0,
+   "bounced": 0,
+   "unsubscribed": 0
+  },
+  {
+   "key": "B",
+   "name": "הנדסה ופיתוח",
+   "campaigns": 2,
+   "active": 2,
+   "list": 949,
+   "contacted": 61,
+   "sent": 61,
+   "replied": 0,
+   "interested": 0,
+   "bounced": 2,
+   "unsubscribed": 0
+  },
+  {
+   "key": "C",
+   "name": "ייצור ואיכות",
+   "campaigns": 2,
+   "active": 2,
+   "list": 490,
+   "contacted": 29,
+   "sent": 29,
+   "replied": 0,
+   "interested": 0,
+   "bounced": 1,
+   "unsubscribed": 0
+  },
+  {
+   "key": "G",
+   "name": "מיילים כלליים של חברות",
+   "campaigns": 2,
+   "active": 2,
+   "list": 1103,
+   "contacted": 69,
+   "sent": 69,
+   "replied": 0,
+   "interested": 0,
+   "bounced": 0,
+   "unsubscribed": 0
+  }
+ ],
+ "daily": [
+  {
+   "d": "2026-11-16",
+   "sent": 0,
+   "replied": 0,
+   "interested": 0
+  },
+  {
+   "d": "2026-11-17",
+   "sent": 54,
+   "replied": 0,
+   "interested": 0
+  },
+  {
+   "d": "2026-11-18",
+   "sent": 97,
+   "replied": 0,
+   "interested": 0
+  },
+  {
+   "d": "2026-11-19",
+   "sent": 20,
+   "replied": 0,
+   "interested": 0
+  }
+ ]
+}

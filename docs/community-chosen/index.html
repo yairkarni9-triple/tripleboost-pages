@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הקהילה של THE CHOSEN ONE בוואטסאפ</title>
+<meta name="description" content="קהילת הוואטסאפ של THE CHOSEN ONE. טורנירים, אתגרים ופרסים: בקבוצה שומעים עליהם ראשונים.">
+<meta name="theme-color" content="#100F0E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="הקהילה של THE CHOSEN ONE בוואטסאפ">
+<meta property="og:description" content="טורנירים, אתגרים ופרסים. בקבוצה שומעים עליהם ראשונים.">
+<meta property="og:image" content="https://community-chosen.netlify.app/assets/share.jpg">
+<meta property="og:url" content="https://community-chosen.netlify.app/">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Karantina:wght@700&family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/logo-white.webp">
+
+<!-- Meta Pixel של THE CHOSEN ONE (אותו פיקסל של דף הטורניר chosen1-tournament) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1617089716115726');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1617089716115726&ev=PageView&noscript=1"></noscript>
+<!-- GTM, אם יש: להדביק כאן -->
+
+<style>
+:root{
+  --ink:#100F0E;
+  --cream:#F3EDE2;
+  --blaze:#FF4F1F;
+  --muted-ink:#C9C1B4;
+  --line-ink:rgba(243,237,226,.16);
+  --wa:#25D366;
+  --wa-deep:#128C4A;
+  --wa-text:#06240F;
+
+  --f-display:"Karantina","Rubik",system-ui,sans-serif;
+  --f-num:"Bebas Neue","Rubik",system-ui,sans-serif;
+  --f-body:"Rubik",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;min-height:100svh;background:var(--ink);color:var(--cream);font-family:var(--f-body);font-size:17px;line-height:1.55;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blaze);outline-offset:4px;border-radius:10px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* ===== streetball scene: sunset behind the court, chain-link fence, hoop ===== */
+.scene{position:absolute;inset:0 0 auto 0;height:max(100svh,680px);z-index:0;pointer-events:none;overflow:hidden}
+.scene__sky{position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 50% 19%, rgba(255,214,150,.95) 0, rgba(255,160,80,.70) 9%, rgba(255,79,31,.38) 22%, rgba(255,79,31,0) 42%),
+    linear-gradient(180deg,#2b130b 0%,#5a220f 14%,#8e3313 24%,#3a170b 42%,#1a0f0a 58%,var(--ink) 78%)}
+/* chain-link fence: two diagonal line sets, fading toward the court */
+.scene__fence{position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(45deg, rgba(8,6,5,.55) 0 1.6px, transparent 1.6px 24px),
+    repeating-linear-gradient(-45deg, rgba(8,6,5,.55) 0 1.6px, transparent 1.6px 24px);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 30%,transparent 58%);
+          mask-image:linear-gradient(180deg,#000 0%,#000 30%,transparent 58%)}
+.scene__post{position:absolute;top:0;width:10px;height:56%;background:linear-gradient(180deg,#070605,#070605 80%,transparent)}
+.scene__post--a{inset-inline-start:14%}
+.scene__post--b{inset-inline-end:22%}
+.scene__hoop{position:absolute;top:5%;inset-inline-end:-18px;width:clamp(120px,30vw,230px);color:#070605}
+.scene__court{position:absolute;inset:auto 0 0 0;height:46%;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.35))}
+.scene__court svg{position:absolute;inset:0;width:100%;height:100%}
+.ball{position:absolute;top:clamp(26px,6vh,64px);inset-inline-start:-26px;width:clamp(96px,22vw,170px);height:auto;z-index:1;
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.45));animation:float 5.5s var(--ease) infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(10deg)}}
+
+/* grain over everything */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.10;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ===== layout ===== */
+.page{position:relative;z-index:2;max-width:520px;min-height:100svh;margin-inline:auto;padding:max(28px,env(safe-area-inset-top)) 16px 40px}
+
+/* ===== hero ===== */
+.hero{text-align:center;display:flex;flex-direction:column;align-items:center}
+.logo{width:clamp(150px,42vw,200px);height:auto;aspect-ratio:582/860;filter:drop-shadow(0 8px 26px rgba(0,0,0,.55))}
+.sub{margin:22px 0 0;font-size:clamp(18px,4.8vw,21px);font-weight:500;line-height:1.45;color:var(--cream);text-shadow:0 2px 12px rgba(0,0,0,.6);max-width:30ch}
+
+/* ===== the big WhatsApp button ===== */
+.join{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:90px;margin-top:26px;
+  padding:12px 22px;border-radius:22px;background:var(--wa);color:var(--wa-text);text-decoration:none;
+  border:2.5px solid #0A0A0A;box-shadow:0 8px 0 #0A0A0A, 0 18px 40px rgba(37,211,102,.28);
+  transition:transform .16s var(--ease),box-shadow .16s var(--ease);-webkit-tap-highlight-color:transparent}
+.join::before{content:"";position:absolute;inset:-2.5px;border-radius:22px;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:ring 2.4s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%,100%{box-shadow:0 0 0 16px rgba(37,211,102,0)}}
+.join:hover{transform:translateY(-2px);box-shadow:0 10px 0 #0A0A0A, 0 22px 46px rgba(37,211,102,.34)}
+.join:active{transform:translateY(6px);box-shadow:0 2px 0 #0A0A0A, 0 8px 20px rgba(37,211,102,.25)}
+.join__icon{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--wa-deep);display:grid;place-items:center;border:2px solid #0A0A0A}
+.join__icon svg{width:32px;height:32px}
+.join__txt{display:flex;flex-direction:column;align-items:flex-start;text-align:start;line-height:1.1}
+.join__txt b{font-size:clamp(24px,6.6vw,30px);font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+.join__txt small{margin-top:5px;font-size:15px;font-weight:700;opacity:.82}
+.join__arrow{flex:none;width:26px;height:26px;margin-inline-start:auto}
+@media (max-width:389px){.join__arrow{display:none}.join{padding-inline:16px}}
+
+/* ===== entrance ===== */
+.rise{opacity:0;transform:translateY(14px);animation:rise .7s var(--ease) forwards}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+@media (min-width:900px){
+  .page{padding-top:28px}
+  .scene__hoop{inset-inline-end:4vw;top:8%}
+  .ball{inset-inline-start:6vw;top:12%}
+}
+@media (max-height:700px) and (max-width:480px){
+  .logo{width:120px}
+  .join{min-height:76px;margin-top:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ball,.join::before,.tape__track{animation:none}
+  .rise{animation:none;opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.36A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.09.81.83-3-.2-.31a8.2 8.2 0 1 1 6.94 3.82zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.56.67 2.17.73 2.95.61.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+</svg>
+
+<!-- ===== the court at sunset ===== -->
+<div class="scene" aria-hidden="true">
+  <div class="scene__sky"></div>
+  <div class="scene__fence"></div>
+  <div class="scene__post scene__post--a"></div>
+  <div class="scene__post scene__post--b"></div>
+  <svg class="scene__hoop" viewBox="0 0 200 250" fill="currentColor">
+    <rect x="0" y="40" width="200" height="11" rx="2"/>
+    <rect x="56" y="10" width="112" height="78" rx="4"/>
+    <rect x="62" y="16" width="100" height="66" rx="2" fill="#2a120a" opacity=".55"/>
+    <rect x="94" y="48" width="36" height="26" rx="1" fill="none" stroke="currentColor" stroke-width="4"/>
+    <rect x="96" y="86" width="32" height="8"/>
+    <ellipse cx="112" cy="100" rx="34" ry="6" fill="none" stroke="currentColor" stroke-width="5"/>
+    <path d="M80 102 L92 146 M92 102 L98 146 M104 103 L106 147 M120 103 L118 147 M132 102 L126 146 M144 102 L132 146 M86 124 H138 M92 146 H132" stroke="currentColor" stroke-width="2.4" fill="none" opacity=".9"/>
+  </svg>
+  <div class="scene__court">
+    <svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <filter id="chalk"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3"/></filter>
+      </defs>
+      <g fill="none" stroke="#F3EDE2" stroke-opacity=".20" stroke-width="5" filter="url(#chalk)">
+        <path d="M-20 170 H1020"/>
+        <ellipse cx="500" cy="170" rx="210" ry="62"/>
+        <ellipse cx="500" cy="170" rx="72" ry="21"/>
+        <path d="M60 400 Q500 250 940 400" stroke-opacity=".14"/>
+      </g>
+    </svg>
+  </div>
+  <img class="ball" src="assets/ball.webp" width="420" height="421" alt="" decoding="async">
+</div>
+
+<main class="page">
+  <section class="hero">
+    <img class="logo rise" src="assets/logo-white.webp" width="520" height="768" alt="I am the Chosen One">
+
+    <a class="join rise d1" data-join href="https://chat.whatsapp.com/JDG1FCzEqc268hm2un4j7X">
+      <span class="join__icon" aria-hidden="true"><svg><use href="#i-wa"/></svg></span>
+      <span class="join__txt"><b>להצטרפות לקהילה</b></span>
+      <svg class="join__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+
+    <p class="sub rise d2">טורנירים, אתגרים ופרסים.<br>בקבוצה שומעים עליהם ראשונים.</p>
+  </section>
+</main>
+
+<script>
+/* לחיצה על כפתור ההצטרפות: אירוע לפיקסל ול-GTM, ואז מעבר לקבוצה */
+document.querySelectorAll('[data-join]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    try {
+      if (window.fbq) {
+        fbq('track', 'CompleteRegistration', { content_name: 'whatsapp_community' });
+        fbq('trackCustom', 'WhatsAppGroupJoin');
+      }
+    } catch (_) {}
+    try { (window.dataLayer = window.dataLayer || []).push({ event: 'whatsapp_group_join' }); } catch (_) {}
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    var href = a.href;
+    setTimeout(function () { window.location.href = href; }, 250);
+  });
+});
+</script>
+</body>
+</html>
