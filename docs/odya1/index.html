@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>אסטרטגיה אודיה צרפתי</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* House style (TripleBoost strategy decks): black hero + alternating white/gray numbered sections, one purple accent. Single fixed look in both themes. */
+  :root {
+    --purple: #605FFB;
+    --purple-light: rgba(96,95,251,0.10);
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-light: #f7f7fd;
+    --gray-mid: #e2e2f0;
+    --gray-text: #62627a;
+    --amber: #9a5418;
+    --font: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--white); color: var(--black); direction: rtl; overflow-x: hidden; font-size: 15px; }
+
+  .progress-bar { position: fixed; top: env(safe-area-inset-top, 0px); right: 0; height: 4px; background: var(--purple); z-index: 1000; width: 0%; transition: width 0.15s linear; }
+  .nav-dots { position: fixed; left: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 999; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gray-mid); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+  .nav-dot.active { background: var(--purple); transform: scale(1.5); }
+
+  .hero { background: var(--black); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-block: 110px 90px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 65% 55% at 50% 45%, rgba(96,95,251,0.22) 0%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-block; background: var(--purple); color: var(--white); font-size: 12px; font-weight: 700; letter-spacing: 2.5px; padding: 7px 20px; border-radius: 2px; margin-bottom: 30px; position: relative; }
+  .hero h1 { color: var(--white); font-size: clamp(34px, 5.5vw, 66px); font-weight: 900; line-height: 1.1; max-width: 860px; position: relative; margin-bottom: 18px; text-wrap: balance; }
+  .hero h1 span { color: var(--purple); }
+  .hero-sub { color: rgba(255,255,255,0.6); font-size: clamp(15px, 1.8vw, 18px); max-width: 640px; line-height: 1.7; position: relative; margin-bottom: 40px; }
+  .hero-chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; position: relative; }
+  .hero-chip { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.7); font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 20px; }
+
+  .sec { display: flex; justify-content: center; padding-block: 90px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .sec.white { background: var(--white); }
+  .sec.gray  { background: var(--gray-light); }
+
+  .inner { max-width: 880px; width: 100%; display: grid; grid-template-columns: 90px 1fr; gap: 48px; align-items: start; }
+  .inner > div:last-child { min-width: 0; }
+  .left-col { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 8px; }
+  .big-num { font-size: clamp(80px, 11vw, 130px); font-weight: 900; color: var(--purple); line-height: 1; opacity: 0.13; user-select: none; }
+  .badge { background: var(--purple); color: var(--white); font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 5px 12px; border-radius: 20px; white-space: nowrap; text-align: center; }
+  .badge.amber { background: var(--amber); }
+
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: 3px; color: var(--purple); margin-bottom: 8px; }
+  .tag.amber { color: var(--amber); }
+  .title { font-size: clamp(26px, 4vw, 42px); font-weight: 900; line-height: 1.15; margin-bottom: 10px; text-wrap: balance; }
+  .title span { color: var(--purple); }
+  .title span.amber { color: var(--amber); }
+  .title.dark-txt { color: var(--white); }
+  .micro { font-size: 14.5px; color: var(--gray-text); line-height: 1.7; margin-bottom: 26px; max-width: 620px; }
+  .sub-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--gray-text); margin: 30px 0 12px; }
+  .sub-label.light { color: rgba(255,255,255,0.45); }
+
+  .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cards-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .card { border-radius: 14px; padding: 18px 20px; min-width: 0; }
+  .card.purple { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.25); }
+  .card.light  { background: var(--gray-light); border: 1.5px solid var(--gray-mid); }
+  .sec.gray .card.light { background: var(--white); }
+  .card-title { font-size: 14.5px; font-weight: 800; color: var(--black); margin-bottom: 5px; }
+  .card-desc  { font-size: 13px; color: var(--gray-text); line-height: 1.6; }
+  .stat { font-size: 30px; font-weight: 900; color: var(--purple); line-height: 1.1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+
+  /* campaign tree */
+  .tree { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .platform { background: var(--white); border: 1.5px solid var(--gray-mid); border-radius: 16px; padding: 18px; min-width: 0; }
+  .platform-name { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--gray-text); margin-bottom: 10px; }
+  .camp { background: var(--black); color: var(--white); border-radius: 10px; padding: 12px 14px; }
+  .camp b { display: block; font-size: 10.5px; letter-spacing: 1.5px; color: rgba(255,255,255,0.5); margin-bottom: 3px; }
+  .camp span { font-size: 14px; font-weight: 800; }
+  .branch { margin-right: 14px; padding-right: 16px; border-right: 2px solid var(--gray-mid); display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
+  .leaf { position: relative; border-radius: 10px; padding: 10px 12px; }
+  .leaf::before { content: ''; position: absolute; right: -18px; top: 20px; width: 16px; height: 2px; background: var(--gray-mid); }
+  .leaf.p1 { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.3); }
+  .leaf.p2 { background: #fbf2ea; border: 1.5px solid #e9cdb2; }
+  .leaf.later { background: transparent; border: 1.5px dashed var(--gray-mid); }
+  .leaf b { display: block; font-size: 10.5px; letter-spacing: 1.5px; color: var(--gray-text); margin-bottom: 2px; }
+  .leaf .leaf-name { font-size: 14px; font-weight: 800; }
+  .leaf.later .leaf-name { color: var(--gray-text); font-weight: 700; }
+  .leaf .leaf-sub { font-size: 12px; color: var(--gray-text); line-height: 1.5; margin-top: 2px; }
+
+  /* product sheet */
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fact { border-radius: 12px; padding: 13px 15px; min-width: 0; background: var(--gray-light); border: 1.5px solid var(--gray-mid); }
+  .sec.gray .fact { background: var(--white); }
+  .fact b { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--gray-text); margin-bottom: 5px; }
+  .fact span { font-size: 13.5px; line-height: 1.6; }
+  .fact.wide { grid-column: 1 / -1; }
+  .fact.msg-p1 { background: #f0f0ff; border-color: rgba(96,95,251,0.3); }
+  .fact.msg-p2 { background: #fbf2ea; border-color: #e9cdb2; }
+  .fact.msg-p1 span, .fact.msg-p2 span { font-size: 15px; font-weight: 800; }
+
+  .ads { display: flex; flex-direction: column; gap: 8px; }
+  .ad { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: start; border-radius: 12px; padding: 12px 14px; background: var(--white); border: 1.5px solid var(--gray-mid); }
+  .sec.white .ad { background: var(--gray-light); }
+  .ad-kind { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: var(--purple); padding-top: 2px; }
+  .ad-kind.amber { color: var(--amber); }
+  .ad-hook { font-size: 14px; font-weight: 800; line-height: 1.5; }
+  .ad-note { font-size: 12.5px; color: var(--gray-text); line-height: 1.55; margin-top: 2px; }
+
+  .kw { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kw span { font-size: 12.5px; padding: 5px 11px; border-radius: 16px; background: var(--white); border: 1px solid var(--gray-mid); }
+  .sec.white .kw span { background: var(--gray-light); }
+  .kw.neg span { text-decoration: line-through; color: var(--gray-text); }
+
+  .funnel { display: flex; flex-direction: column; gap: 3px; }
+  .funnel-step { border-radius: 10px; padding: 14px 20px; display: flex; align-items: center; gap: 14px; }
+  .funnel-step.s1 { background: #f0f0ff; border: 1px solid rgba(96,95,251,0.2); }
+  .funnel-step.s2 { background: #f0f4ff; border: 1px solid rgba(96,95,251,0.15); margin: 0 12px; }
+  .funnel-step.s3 { background: #f0f7ff; border: 1px solid rgba(96,95,251,0.12); margin: 0 24px; }
+  .funnel-step.s4 { background: linear-gradient(135deg,#605FFB,#4b4ae8); margin: 0 36px; }
+  .funnel-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--purple); color: var(--white); font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .funnel-step.s4 .funnel-icon { background: var(--white); color: var(--purple); }
+  .funnel-text { font-size: 14.5px; font-weight: 800; }
+  .funnel-sub  { font-size: 12.5px; color: var(--gray-text); line-height: 1.5; }
+  .funnel-step.s4 .funnel-text { color: var(--white); }
+  .funnel-step.s4 .funnel-sub  { color: rgba(255,255,255,0.75); }
+
+  .check-list { display: flex; flex-direction: column; gap: 9px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.55; }
+  .check::before { content: '✓'; flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px; background: var(--purple); color: var(--white); font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .check.light { color: rgba(255,255,255,0.8); }
+  .check.no::before { content: '✕'; background: var(--gray-text); }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .compare-col { border-radius: 14px; padding: 20px; min-width: 0; }
+  .compare-col.a { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.3); }
+  .compare-col.b { background: var(--white); border: 1.5px solid var(--gray-mid); }
+  .sec.white .compare-col.b { background: var(--gray-light); }
+  .col-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; margin-bottom: 10px; color: var(--purple); }
+  .col-label.muted { color: var(--gray-text); }
+  .col-main { font-size: 17px; font-weight: 900; line-height: 1.4; margin-bottom: 10px; }
+  .compare-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .compare-col li { font-size: 13px; color: var(--gray-text); display: flex; align-items: flex-start; gap: 7px; line-height: 1.5; }
+  .compare-col li::before { content: '+'; color: var(--purple); font-weight: 900; flex-shrink: 0; }
+  .compare-col.b.was li::before { content: '–'; color: var(--gray-text); }
+
+  /* lead-form questions */
+  .qs { display: flex; flex-direction: column; gap: 8px; }
+  .q { display: grid; grid-template-columns: 28px 1fr; gap: 12px; background: var(--white); border: 1.5px solid var(--gray-mid); border-radius: 12px; padding: 12px 14px; }
+  .q-num { width: 28px; height: 28px; border-radius: 8px; background: var(--purple-light); color: var(--purple); font-weight: 900; font-size: 13px; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+  .q-text { font-size: 14px; font-weight: 800; line-height: 1.45; }
+  .q-opts { font-size: 12.5px; color: var(--gray-text); line-height: 1.55; margin-top: 3px; }
+  .q-opts em { font-style: normal; color: var(--black); font-weight: 700; }
+
+  /* naming + budget tables */
+  .table-wrap { overflow-x: auto; border-radius: 14px; border: 1.5px solid var(--gray-mid); background: var(--white); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 520px; }
+  th { text-align: right; font-size: 11px; letter-spacing: 1.5px; color: var(--gray-text); font-weight: 700; padding: 12px 16px; background: var(--gray-light); border-bottom: 1.5px solid var(--gray-mid); }
+  td { padding: 11px 16px; border-bottom: 1px solid var(--gray-mid); line-height: 1.5; vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
+  td code { font-family: var(--font); font-weight: 700; background: var(--purple-light); color: var(--black); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+  tr.total td { background: #f0f0ff; font-weight: 900; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-left: 6px; vertical-align: middle; }
+  .dot.p1 { background: var(--purple); }
+  .dot.p2 { background: var(--amber); }
+
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--purple-light); border: 1px solid rgba(96,95,251,0.2); color: var(--purple); font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; margin-top: 16px; line-height: 1.5; }
+
+  .tools-list { display: flex; flex-direction: column; gap: 10px; }
+  .tool-row { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px 20px; display: flex; align-items: flex-start; gap: 14px; }
+  .tool-num { width: 34px; height: 34px; background: var(--purple); color: var(--white); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; flex-shrink: 0; }
+  .tool-title { font-size: 14.5px; font-weight: 800; color: var(--white); }
+  .tool-sub   { font-size: 12.5px; color: rgba(255,255,255,0.55); margin-top: 3px; line-height: 1.55; }
+
+  .timeline { display: flex; flex-direction: column; border-right: 2px solid var(--gray-mid); margin-right: 8px; }
+  .tl-item { position: relative; padding: 0 26px 22px 0; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before { content: ''; position: absolute; right: -8px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 3px solid var(--purple); }
+  .tl-when { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--purple); margin-bottom: 4px; }
+  .tl-what { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .tl-desc { font-size: 13px; color: var(--gray-text); line-height: 1.6; }
+
+  .action-sec { background: var(--black); display: flex; justify-content: center; padding-block: 100px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); position: relative; overflow: hidden; }
+  .action-sec::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(96,95,251,0.15) 0%, transparent 70%); pointer-events: none; }
+  .action-inner { max-width: 720px; width: 100%; position: relative; }
+
+  .fade-in { transition: transform 0.6s ease; }
+  .js .fade-in:not(.visible) { transform: translateY(16px); }
+  @media (prefers-reduced-motion: reduce) { .fade-in { transition: none; } .js .fade-in:not(.visible) { transform: none; } }
+
+  footer { background: var(--black); border-top: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.4); text-align: center; padding-block: 28px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font-size: 13px; }
+
+  @media (max-width: 760px) {
+    .inner { grid-template-columns: 1fr; gap: 16px; }
+    .left-col { flex-direction: row; }
+    .big-num { font-size: 52px; }
+    .compare, .cards-grid, .cards-grid.three, .tree, .facts { grid-template-columns: 1fr; }
+    .ad { grid-template-columns: 1fr; gap: 4px; }
+    .funnel-step.s2, .funnel-step.s3, .funnel-step.s4 { margin: 0; }
+    .nav-dots { display: none; }
+    .sec { padding-block: 64px; }
+  }
+</style>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav-dots" id="navDots" aria-label="ניווט בין פרקים"></nav>
+
+<!-- HERO -->
+<section data-index="0" class="hero">
+  <div class="hero-badge">אודיה צרפתי × TRIPLEBOOST</div>
+  <h1>תוכנית השיווק<br><span>לגיוס לקוחות</span></h1>
+  <p class="hero-sub">קמפיין לידים אחד בפייסבוק ובאינסטגרם, ומתחתיו אד-סט לכל תחום: פנסיה וגמל, וביטוח בריאות וחיים. כל ליד נכנס ישר לשורנס, ומשם לשיחת בדיקה איתך.</p>
+  <div class="hero-chips">
+    <div class="hero-chip">מטא · קמפיין אחד · אד-סט לכל תחום</div>
+    <div class="hero-chip">פנסיה וגמל</div>
+    <div class="hero-chip">ביטוח בריאות וחיים</div>
+    <div class="hero-chip">בדיקה ללא עלות</div>
+    <div class="hero-chip">ליד ישר לשורנס</div>
+  </div>
+</section>
+
+<!-- 1 — המבנה -->
+<section data-index="1" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">1</div><div class="badge">המבנה</div></div>
+    <div class="fade-in">
+      <div class="tag">פייסבוק + אינסטגרם</div>
+      <div class="title">קמפיין אחד<br><span>תחום אחד בכל אד-סט</span></div>
+      <div class="micro">הקמפיין הוא המעטפת, וכל אד-סט מוקדש לתחום אחד, עם מסר ומודעות משלו. בפרסום של מוצרים פיננסיים פייסבוק מגביל טירגוט לפי גיל, ולכן את בני ה-40+ ואנשי ההייטק נמשוך דרך המסר עצמו.</div>
+      <div class="tree" style="grid-template-columns: 1fr;">
+        <div class="platform">
+          <div class="platform-name">META · פייסבוק ואינסטגרם</div>
+          <div class="camp"><b>קמפיין</b><span>קמפיין לידים כללי</span></div>
+          <div class="branch">
+            <div class="leaf p1"><b>אד-סט 1 · תחום</b><div class="leaf-name">פנסיה וגמל</div><div class="leaf-sub">שכירים 40+ ואנשי הייטק עם צבירה גבוהה · 3 מודעות · טופס לידים</div></div>
+            <div class="leaf p2"><b>אד-סט 2 · תחום</b><div class="leaf-name">ביטוח בריאות וחיים</div><div class="leaf-sub">משפחות שמשלמות על ביטוחים ולא יודעות מה מכוסה · 3 מודעות · טופס לידים</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="sub-label">מה כל תחום מקבל</div>
+      <div class="cards-grid three">
+        <div class="card light"><div class="card-title">קהל ומסר</div><div class="card-desc">מי הלקוח, מה מטריד אותו, ומה ההבטחה שמדברת אליו.</div></div>
+        <div class="card light"><div class="card-title">3 מודעות, בלי להצטלם</div><div class="card-desc">גרפיקה, קריינות וטקסט. את לא צריכה להופיע מול מצלמה.</div></div>
+        <div class="card light"><div class="card-title">שני מסרים</div><div class="card-desc">אחד למי שכבר יש לו סוכן, ואחד למי שאין לו.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 — תחום 1: פנסיה וגמל -->
+<section data-index="2" class="sec gray">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">2</div><div class="badge">תחום 1</div></div>
+    <div class="fade-in">
+      <div class="tag">התחום שמביא את עמלת ההיקף</div>
+      <div class="title">פנסיה וגמל<br><span>עם צבירה גבוהה</span></div>
+      <div class="micro">שכירים שהפנסיה יורדת להם מהמשכורת כבר שנים, ואף אחד לא בדק אותה. ככל שהצבירה גבוהה יותר, דמי הניהול והמסלול שווים יותר כסף, ולכן אלה הלקוחות הכי שווים.</div>
+      <div class="facts">
+        <div class="fact"><b>קהל יעד</b><span>שכירים 40+, אנשי הייטק, ומי שצבר מאות אלפי שקלים ויותר</span></div>
+        <div class="fact"><b>ההצעה</b><span>בדיקת פנסיה ללא עלות: דמי ניהול, מסלול השקעה ותמונה מלאה של כל הקופות</span></div>
+        <div class="fact"><b>הכאב</b><span>"אין לי מושג כמה אני משלם, ואם יהיה לי מספיק בפרישה"</span></div>
+        <div class="fact"><b>הבידול</b><span>סימולציה של הקצבה לפני ואחרי השינוי, ו-11 שנים מתוך חברת ביטוח</span></div>
+        <div class="fact wide msg-p1"><b>המסר המרכזי</b><span>"הפנסיה שלך עובדת בשבילך? בודקים יחד, בלי עלות, ורואים כמה תקבל בפרישה."</span></div>
+      </div>
+
+      <div class="sub-label">מטא · אד-סט 1 · 3 מודעות</div>
+      <div class="ads">
+        <div class="ad"><div class="ad-kind">סטטי</div><div><div class="ad-hook">צברת חצי מיליון בפנסיה? כדאי לדעת כמה אתה משלם עליהם בדמי ניהול</div></div></div>
+        <div class="ad"><div class="ad-kind">קריינות</div><div><div class="ad-hook">3 דברים שכדאי לבדוק בפנסיה אחרי גיל 40</div><div class="ad-note">גרפיקה וקול, בלי הופעה מול מצלמה</div></div></div>
+        <div class="ad"><div class="ad-kind">סימולציה</div><div><div class="ad-hook">לפני ואחרי: כמה קצבה תקבל בפרישה</div><div class="ad-note">דוגמה להמחשה, בלי הבטחה לתשואה</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 — תחום 2: בריאות וחיים -->
+<section data-index="3" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">3</div><div class="badge amber">תחום 2</div></div>
+    <div class="fade-in">
+      <div class="tag amber">התחום שמביא נפרעים קבועים</div>
+      <div class="title">ביטוח בריאות<br><span class="amber">וחיים</span></div>
+      <div class="micro">משפחות שמשלמות כל חודש על כמה ביטוחים, בלי לדעת מה באמת מכוסה ואם הן משלמות פעמיים על אותו דבר. כל פוליסה כזו מכניסה נפרעים מהפרמיה החודשית.</div>
+      <div class="facts">
+        <div class="fact"><b>קהל יעד</b><span>זוגות ומשפחות, בעלי משכנתא, ומי שלא בדק את הביטוחים שלו כמה שנים</span></div>
+        <div class="fact"><b>ההצעה</b><span>בדיקה ללא עלות של כל הביטוחים: כפל ביטוחים, כיסויים חסרים ומה אפשר לחסוך</span></div>
+        <div class="fact"><b>הכאב</b><span>"אני משלם הרבה כל חודש ולא יודע על מה"</span></div>
+        <div class="fact"><b>הבידול</b><span>שירות אישי וזמין, ואם הכל תקין, אודיה פשוט תגיד שהכל תקין</span></div>
+        <div class="fact wide msg-p2"><b>המסר המרכזי</b><span>"משלמים על ביטוח ולא יודעים מה מכוסה? בודקים את כל התיק בלי עלות."</span></div>
+      </div>
+
+      <div class="sub-label">מטא · אד-סט 2 · 3 מודעות</div>
+      <div class="ads">
+        <div class="ad"><div class="ad-kind amber">סטטי</div><div><div class="ad-hook">משלמים פעמיים על אותו ביטוח בריאות? בודקים בחינם</div></div></div>
+        <div class="ad"><div class="ad-kind amber">קריינות</div><div><div class="ad-hook">מה באמת מכוסה לכם, ומה לא</div><div class="ad-note">גרפיקה וקול, בלי הופעה מול מצלמה</div></div></div>
+        <div class="ad"><div class="ad-kind amber">אמון</div><div><div class="ad-hook">11 שנים בתוך חברת ביטוח. עכשיו בצד שלכם.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 — שני קהלים -->
+<section data-index="4" class="sec gray">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">4</div><div class="badge">קהלים</div></div>
+    <div class="fade-in">
+      <div class="tag">מי כבר יש לו סוכן, ומי לא</div>
+      <div class="title">שני קהלים<br><span>שני מסרים</span></div>
+      <div class="micro">בכל תחום יש מי שכבר עובד עם סוכן ומי שאף פעם לא היה לו. הם צריכים לשמוע דברים שונים, ולכן כל אחד מקבל מסר משלו.</div>
+      <div class="compare">
+        <div class="compare-col a">
+          <div class="col-label">אין לו סוכן</div>
+          <div class="col-main">מה סוכנת עושה בשבילך, ולמה זה לא עולה לך כסף</div>
+          <ul>
+            <li>מסבירים בפשטות מה בודקים בפנסיה ובביטוחים</li>
+            <li>חברות הביטוח משלמות לסוכנת, לא הלקוח</li>
+            <li>מישהי אחת שאפשר להרים אליה טלפון</li>
+          </ul>
+        </div>
+        <div class="compare-col b">
+          <div class="col-label muted">יש לו סוכן</div>
+          <div class="col-main">דעה נוספת, בלי עלות ובלי התחייבות</div>
+          <ul>
+            <li>"מתי בפעם האחרונה הסוכן שלך התקשר אלייך?"</li>
+            <li>זמינות ושירות אישי</li>
+            <li>לא מזיזים כסף בלי סיבה טובה</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 — מסלול הליד -->
+<section data-index="5" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">5</div><div class="badge">CRM</div></div>
+    <div class="fade-in">
+      <div class="tag">מסלול הליד</div>
+      <div class="title">מהטופס לשורנס<br><span>ומשם לשיחת בדיקה</span></div>
+      <div class="micro">כל ליד נכנס אוטומטית לשורנס, עם התחום והמקור שלו. משם את מתקשרת אליו לשיחת בדיקה.</div>
+      <div class="funnel">
+        <div class="funnel-step s1"><div class="funnel-icon">1</div><div><div class="funnel-text">הליד ממלא טופס</div><div class="funnel-sub">בפייסבוק או באינסטגרם, ישר מהמודעה</div></div></div>
+        <div class="funnel-step s2"><div class="funnel-icon">2</div><div><div class="funnel-text">נכנס לשורנס</div><div class="funnel-sub">דרך API, עם תג תחום ותג מקור "פייסבוק", בלי העתקה ידנית</div></div></div>
+        <div class="funnel-step s4"><div class="funnel-icon">3</div><div><div class="funnel-text">שיחת בדיקה</div><div class="funnel-sub">את מתקשרת, עוברת איתו על התיק ומראה סימולציה של הקצבה לפני ואחרי</div></div></div>
+      </div>
+      <div class="sub-label">פרטיות</div>
+      <div class="check-list">
+        <div class="check">בטופס של פייסבוק אין ת"ז, אין מידע רפואי ואין פרטים פיננסיים</div>
+        <div class="check">המודעות לא מבטיחות תשואה, ומציינות שאת סוכנת ביטוח מורשית</div>
+      </div>
+      <div class="sub-label">סטטוסים שחוזרים אלינו</div>
+      <div class="cards-grid three">
+        <div class="card light"><div class="card-title">ענה לשיחה</div><div class="card-desc">מראה לנו איזה תחום ואיזו מודעה מביאים פניות רציניות.</div></div>
+        <div class="card light"><div class="card-title">בוצעה בדיקה</div><div class="card-desc">המדד שאליו אנחנו מכוונים את הקמפיין.</div></div>
+        <div class="card purple"><div class="card-title">הצטרף כלקוח</div><div class="card-desc">כמה לקוחות וכמה צבירה הגיעו מכל תחום.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 — תקציב -->
+<section data-index="6" class="sec gray">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">6</div><div class="badge">תקציב</div></div>
+    <div class="fade-in">
+      <div class="tag">80 ₪ ביום</div>
+      <div class="title">התקציב<br><span>והמדדים</span></div>
+      <div class="micro">התקציב החודשי מתחלק ב-30, וזה התקציב היומי של הקמפיין מהיום הראשון. כל התקציב נכנס לקמפיין הכללי.</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>תקציב חודשי</th><th>חלוקה</th><th>תקציב יומי</th></tr></thead>
+          <tbody>
+            <tr><td class="num">2,400 ₪</td><td>÷ 30 ימים</td><td class="num">80 ₪</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-label">מה מודדים, לפי תחום</div>
+      <div class="cards-grid">
+        <div class="card light"><div class="card-title">עלות לליד</div><div class="card-desc">כמה עולה כל פנייה.</div></div>
+        <div class="card light"><div class="card-title">אחוז שעונים לשיחה</div><div class="card-desc">כמה מהלידים באמת רציניים.</div></div>
+        <div class="card light"><div class="card-title">עלות לבדיקה</div><div class="card-desc">כמה עולה להגיע לבדיקה מלאה עם לקוח.</div></div>
+        <div class="card purple"><div class="card-title">לקוחות וצבירה</div><div class="card-desc">כמה לקוחות הצטרפו וכמה צבירה עברה, מול ההוצאה על פרסום.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 — לוח זמנים -->
+<section data-index="7" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">7</div><div class="badge">השקה</div></div>
+    <div class="fade-in">
+      <div class="tag">לוח זמנים</div>
+      <div class="title">עולים לאוויר<br><span>בתחילת השבוע</span></div>
+      <div class="micro">כל שלב נשען על הקודם.</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-when">בוצע</div><div class="tl-what">חיבורים</div><div class="tl-desc">דף פייסבוק עסקי, מנהל מודעות, וחיבור הלידים לשורנס. הכל כבר מוכן.</div></div>
+        <div class="tl-item"><div class="tl-when">עכשיו</div><div class="tl-what">אסטרטגיה</div><div class="tl-desc">הבנת קהלי היעד, המסרים לכל תחום והמודעות.</div></div>
+        <div class="tl-item"><div class="tl-when">תחילת השבוע</div><div class="tl-what">עולים לאוויר ורואים לידים</div><div class="tl-desc">הקמפיין עולה עם שני התחומים, והלידים הראשונים כבר נכנסים לשורנס.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>אודיה צרפתי × TripleBoost · תוכנית שיווק · אוקטובר 2026</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  var progress = document.getElementById('progressBar');
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  });
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.fade-in').forEach(function (el) { obs.observe(el); });
+  } else {
+    document.querySelectorAll('.fade-in').forEach(function (el) { el.classList.add('visible'); });
+  }
+  var sections = document.querySelectorAll('section[data-index]');
+  var nav = document.getElementById('navDots');
+  sections.forEach(function (s, i) {
+    var d = document.createElement('div');
+    d.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', function () { s.scrollIntoView({ behavior: 'smooth' }); });
+    nav.appendChild(d);
+  });
+  var dots = nav.querySelectorAll('.nav-dot');
+  if ('IntersectionObserver' in window) {
+    var dotObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var idx = parseInt(e.target.getAttribute('data-index'), 10);
+          dots.forEach(function (d, i) { d.classList.toggle('active', i === idx); });
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(function (s) { dotObs.observe(s); });
+  }
+</script>
+
+</body>
+</html>

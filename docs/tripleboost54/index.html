@@ -1,0 +1,375 @@
+<title>אסטרטגיה תיווך ספקים</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* House style (TripleBoost strategy decks): black hero + alternating white/gray numbered sections, one purple accent. Single fixed look in both themes. */
+  :root {
+    --purple: #605FFB;
+    --purple-light: rgba(96,95,251,0.10);
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-light: #f7f7fd;
+    --gray-mid: #e2e2f0;
+    --gray-text: #62627a;
+    --amber: #9a5418;
+    --font: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { background: var(--white); }
+  body { font-family: var(--font); background: var(--white); color: var(--black); direction: rtl; overflow-x: hidden; font-size: 15px; }
+
+  .progress-bar { position: fixed; top: env(safe-area-inset-top, 0px); right: 0; height: 4px; background: var(--purple); z-index: 1000; width: 0%; transition: width 0.15s linear; }
+  .nav-dots { position: fixed; left: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 999; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gray-mid); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+  .nav-dot.active { background: var(--purple); transform: scale(1.5); }
+
+  .hero { background: var(--black); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-block: 110px 90px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 65% 55% at 50% 45%, rgba(96,95,251,0.22) 0%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-block; background: var(--purple); color: var(--white); font-size: 12px; font-weight: 700; letter-spacing: 2.5px; padding: 7px 20px; border-radius: 2px; margin-bottom: 30px; position: relative; }
+  .hero h1 { color: var(--white); font-size: clamp(34px, 5.5vw, 66px); font-weight: 900; line-height: 1.1; max-width: 860px; position: relative; margin-bottom: 18px; text-wrap: balance; }
+  .hero h1 span { color: var(--purple); }
+  .hero-sub { color: rgba(255,255,255,0.6); font-size: clamp(15px, 1.8vw, 18px); max-width: 640px; line-height: 1.7; position: relative; margin-bottom: 40px; }
+  .hero-chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; position: relative; }
+  .hero-chip { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.7); font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 20px; }
+
+  .sec { display: flex; justify-content: center; padding-block: 90px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .sec.white { background: var(--white); }
+  .sec.gray  { background: var(--gray-light); }
+
+  .inner { max-width: 880px; width: 100%; display: grid; grid-template-columns: 90px 1fr; gap: 48px; align-items: start; }
+  .inner > div:last-child { min-width: 0; }
+  .left-col { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 8px; }
+  .big-num { font-size: clamp(80px, 11vw, 130px); font-weight: 900; color: var(--purple); line-height: 1; opacity: 0.13; user-select: none; }
+  .badge { background: var(--purple); color: var(--white); font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 5px 12px; border-radius: 20px; white-space: nowrap; text-align: center; }
+  .badge.amber { background: var(--amber); }
+
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: 3px; color: var(--purple); margin-bottom: 8px; }
+  .tag.amber { color: var(--amber); }
+  .title { font-size: clamp(26px, 4vw, 42px); font-weight: 900; line-height: 1.15; margin-bottom: 10px; text-wrap: balance; }
+  .title span { color: var(--purple); }
+  .title span.amber { color: var(--amber); }
+  .title.dark-txt { color: var(--white); }
+  .micro { font-size: 14.5px; color: var(--gray-text); line-height: 1.7; margin-bottom: 26px; max-width: 620px; }
+  .sub-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--gray-text); margin: 30px 0 12px; }
+  .sub-label.light { color: rgba(255,255,255,0.45); }
+
+  .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cards-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .card { border-radius: 14px; padding: 18px 20px; min-width: 0; }
+  .card.purple { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.25); }
+  .card.light  { background: var(--gray-light); border: 1.5px solid var(--gray-mid); }
+  .sec.gray .card.light { background: var(--white); }
+  .card-title { font-size: 14.5px; font-weight: 800; color: var(--black); margin-bottom: 5px; }
+  .card-desc  { font-size: 13px; color: var(--gray-text); line-height: 1.6; }
+  .stat { font-size: 30px; font-weight: 900; color: var(--purple); line-height: 1.1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+
+  /* campaign tree */
+  .tree { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .platform { background: var(--white); border: 1.5px solid var(--gray-mid); border-radius: 16px; padding: 18px; min-width: 0; }
+  .platform-name { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--gray-text); margin-bottom: 10px; }
+  .camp { background: var(--black); color: var(--white); border-radius: 10px; padding: 12px 14px; }
+  .camp b { display: block; font-size: 10.5px; letter-spacing: 1.5px; color: rgba(255,255,255,0.5); margin-bottom: 3px; }
+  .camp span { font-size: 14px; font-weight: 800; }
+  .branch { margin-right: 14px; padding-right: 16px; border-right: 2px solid var(--gray-mid); display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
+  .leaf { position: relative; border-radius: 10px; padding: 10px 12px; }
+  .leaf::before { content: ''; position: absolute; right: -18px; top: 20px; width: 16px; height: 2px; background: var(--gray-mid); }
+  .leaf.p1 { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.3); }
+  .leaf.p2 { background: #fbf2ea; border: 1.5px solid #e9cdb2; }
+  .leaf.later { background: transparent; border: 1.5px dashed var(--gray-mid); }
+  .leaf b { display: block; font-size: 10.5px; letter-spacing: 1.5px; color: var(--gray-text); margin-bottom: 2px; }
+  .leaf .leaf-name { font-size: 14px; font-weight: 800; }
+  .leaf.later .leaf-name { color: var(--gray-text); font-weight: 700; }
+  .leaf .leaf-sub { font-size: 12px; color: var(--gray-text); line-height: 1.5; margin-top: 2px; }
+
+  /* product sheet */
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fact { border-radius: 12px; padding: 13px 15px; min-width: 0; background: var(--gray-light); border: 1.5px solid var(--gray-mid); }
+  .sec.gray .fact { background: var(--white); }
+  .fact b { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--gray-text); margin-bottom: 5px; }
+  .fact span { font-size: 13.5px; line-height: 1.6; }
+  .fact.wide { grid-column: 1 / -1; }
+  .fact.msg-p1 { background: #f0f0ff; border-color: rgba(96,95,251,0.3); }
+  .fact.msg-p2 { background: #fbf2ea; border-color: #e9cdb2; }
+  .fact.msg-p1 span, .fact.msg-p2 span { font-size: 15px; font-weight: 800; }
+
+  .ads { display: flex; flex-direction: column; gap: 8px; }
+  .ad { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: start; border-radius: 12px; padding: 12px 14px; background: var(--white); border: 1.5px solid var(--gray-mid); }
+  .sec.white .ad { background: var(--gray-light); }
+  .ad-kind { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: var(--purple); padding-top: 2px; }
+  .ad-kind.amber { color: var(--amber); }
+  .ad-hook { font-size: 14px; font-weight: 800; line-height: 1.5; }
+  .ad-note { font-size: 12.5px; color: var(--gray-text); line-height: 1.55; margin-top: 2px; }
+
+  .kw { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kw span { font-size: 12.5px; padding: 5px 11px; border-radius: 16px; background: var(--white); border: 1px solid var(--gray-mid); }
+  .sec.white .kw span { background: var(--gray-light); }
+  .kw.neg span { text-decoration: line-through; color: var(--gray-text); }
+
+  .funnel { display: flex; flex-direction: column; gap: 3px; }
+  .funnel-step { border-radius: 10px; padding: 14px 20px; display: flex; align-items: center; gap: 14px; }
+  .funnel-step.s1 { background: #f0f0ff; border: 1px solid rgba(96,95,251,0.2); }
+  .funnel-step.s2 { background: #f0f4ff; border: 1px solid rgba(96,95,251,0.15); margin: 0 12px; }
+  .funnel-step.s3 { background: #f0f7ff; border: 1px solid rgba(96,95,251,0.12); margin: 0 24px; }
+  .funnel-step.s4 { background: linear-gradient(135deg,#605FFB,#4b4ae8); margin: 0 36px; }
+  .funnel-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--purple); color: var(--white); font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .funnel-step.s4 .funnel-icon { background: var(--white); color: var(--purple); }
+  .funnel-text { font-size: 14.5px; font-weight: 800; }
+  .funnel-sub  { font-size: 12.5px; color: var(--gray-text); line-height: 1.5; }
+  .funnel-step.s4 .funnel-text { color: var(--white); }
+  .funnel-step.s4 .funnel-sub  { color: rgba(255,255,255,0.75); }
+
+  .check-list { display: flex; flex-direction: column; gap: 9px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.55; }
+  .check::before { content: '✓'; flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px; background: var(--purple); color: var(--white); font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .check.light { color: rgba(255,255,255,0.8); }
+  .check.no::before { content: '✕'; background: var(--gray-text); }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .compare-col { border-radius: 14px; padding: 20px; min-width: 0; }
+  .compare-col.a { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.3); }
+  .compare-col.b { background: var(--white); border: 1.5px solid var(--gray-mid); }
+  .sec.white .compare-col.b { background: var(--gray-light); }
+  .col-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; margin-bottom: 10px; color: var(--purple); }
+  .col-label.muted { color: var(--gray-text); }
+  .col-main { font-size: 17px; font-weight: 900; line-height: 1.4; margin-bottom: 10px; }
+  .compare-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .compare-col li { font-size: 13px; color: var(--gray-text); display: flex; align-items: flex-start; gap: 7px; line-height: 1.5; }
+  .compare-col li::before { content: '+'; color: var(--purple); font-weight: 900; flex-shrink: 0; }
+  .compare-col.b.was li::before { content: '–'; color: var(--gray-text); }
+
+  /* lead-form questions */
+  .qs { display: flex; flex-direction: column; gap: 8px; }
+  .q { display: grid; grid-template-columns: 28px 1fr; gap: 12px; background: var(--white); border: 1.5px solid var(--gray-mid); border-radius: 12px; padding: 12px 14px; }
+  .q-num { width: 28px; height: 28px; border-radius: 8px; background: var(--purple-light); color: var(--purple); font-weight: 900; font-size: 13px; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+  .q-text { font-size: 14px; font-weight: 800; line-height: 1.45; }
+  .q-opts { font-size: 12.5px; color: var(--gray-text); line-height: 1.55; margin-top: 3px; }
+  .q-opts em { font-style: normal; color: var(--black); font-weight: 700; }
+
+  /* naming + budget tables */
+  .table-wrap { overflow-x: auto; border-radius: 14px; border: 1.5px solid var(--gray-mid); background: var(--white); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 520px; }
+  th { text-align: right; font-size: 11px; letter-spacing: 1.5px; color: var(--gray-text); font-weight: 700; padding: 12px 16px; background: var(--gray-light); border-bottom: 1.5px solid var(--gray-mid); }
+  td { padding: 11px 16px; border-bottom: 1px solid var(--gray-mid); line-height: 1.5; vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
+  td code { font-family: var(--font); font-weight: 700; background: var(--purple-light); color: var(--black); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+  tr.total td { background: #f0f0ff; font-weight: 900; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-left: 6px; vertical-align: middle; }
+  .dot.p1 { background: var(--purple); }
+  .dot.p2 { background: var(--amber); }
+
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--purple-light); border: 1px solid rgba(96,95,251,0.2); color: var(--purple); font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; margin-top: 16px; line-height: 1.5; }
+
+  .tools-list { display: flex; flex-direction: column; gap: 10px; }
+  .tool-row { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px 20px; display: flex; align-items: flex-start; gap: 14px; }
+  .tool-num { width: 34px; height: 34px; background: var(--purple); color: var(--white); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; flex-shrink: 0; }
+  .tool-title { font-size: 14.5px; font-weight: 800; color: var(--white); }
+  .tool-sub   { font-size: 12.5px; color: rgba(255,255,255,0.55); margin-top: 3px; line-height: 1.55; }
+
+  .timeline { display: flex; flex-direction: column; border-right: 2px solid var(--gray-mid); margin-right: 8px; }
+  .tl-item { position: relative; padding: 0 26px 22px 0; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before { content: ''; position: absolute; right: -8px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 3px solid var(--purple); }
+  .tl-when { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--purple); margin-bottom: 4px; }
+  .tl-what { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .tl-desc { font-size: 13px; color: var(--gray-text); line-height: 1.6; }
+
+  .action-sec { background: var(--black); display: flex; justify-content: center; padding-block: 100px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); position: relative; overflow: hidden; }
+  .action-sec::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(96,95,251,0.15) 0%, transparent 70%); pointer-events: none; }
+  .action-inner { max-width: 720px; width: 100%; position: relative; }
+
+  .fade-in { transition: transform 0.6s ease; }
+  .js .fade-in:not(.visible) { transform: translateY(16px); }
+  @media (prefers-reduced-motion: reduce) { .fade-in { transition: none; } .js .fade-in:not(.visible) { transform: none; } }
+
+  footer { background: var(--black); border-top: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.4); text-align: center; padding-block: 28px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font-size: 13px; }
+
+  @media (max-width: 760px) {
+    .inner { grid-template-columns: 1fr; gap: 16px; }
+    .left-col { flex-direction: row; }
+    .big-num { font-size: 52px; }
+    .compare, .cards-grid, .cards-grid.three, .tree, .facts { grid-template-columns: 1fr; }
+    .ad { grid-template-columns: 1fr; gap: 4px; }
+    .funnel-step.s2, .funnel-step.s3, .funnel-step.s4 { margin: 0; }
+    .nav-dots { display: none; }
+    .sec { padding-block: 64px; }
+  }
+</style>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav-dots" id="navDots" aria-label="ניווט בין פרקים"></nav>
+
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav-dots" id="navDots" aria-label="ניווט בין פרקים"></nav>
+
+<!-- HERO -->
+<section data-index="0" class="hero">
+  <div class="hero-badge">תיווך ספקים × TRIPLEBOOST</div>
+  <h1>אסטרטגיה אחת<br><span>שני כובעים</span></h1>
+  <p class="hero-sub">כובע ראשון: מגיעים למנהלי רכש, בדגש על קבלנים, במייל ישיר, ובונים עסקאות גדולות. כובע שני: מקדמים 2–3 שירותים ספציפיים, בראשם פרגולות, ומביאים מהם תנועה חזקה ועסקאות שגוזרים עליהן מהספקים.</p>
+  <div class="hero-chips">
+    <div class="hero-chip">15,641 מיילים של קבלנים</div>
+    <div class="hero-chip">120 מיילים ביום</div>
+    <div class="hero-chip">תיבת אינבוקס אחת</div>
+    <div class="hero-chip">פרגולות</div>
+    <div class="hero-chip">הצעה · קריאייטיבים · תנועה</div>
+  </div>
+</section>
+
+<!-- 1 — שני הכובעים -->
+<section data-index="1" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">1</div><div class="badge">המבנה</div></div>
+    <div class="fade-in">
+      <div class="tag">התמונה המלאה</div>
+      <div class="title">שני כובעים<br><span>שעובדים יחד</span></div>
+      <div class="micro">כל כובע מביא סוג אחר של עסקה. השילוב ביניהם מקדם גם את העסקאות הגדולות וגם את העסקאות השוטפות מהספקים.</div>
+      <div class="compare">
+        <div class="compare-col a">
+          <div class="col-label">כובע 1 · מנהלי רכש</div>
+          <div class="col-main">מייל ישיר לקבלנים ולמנהלי רכש, ועסקאות גדולות</div>
+          <ul>
+            <li>רשימה של 15,641 מיילים של קבלנים</li>
+            <li>120 מיילים ביום</li>
+            <li>כל הפניות נכנסות לתיבת אינבוקס אחת מסודרת</li>
+            <li>מהתיבה ממשיכים את השיחה עד עסקה</li>
+          </ul>
+        </div>
+        <div class="compare-col a" style="background:#fbf2ea;border-color:#e9cdb2;">
+          <div class="col-label" style="color:var(--amber);">כובע 2 · שירותים ממוקדים</div>
+          <div class="col-main">2–3 שירותים, בראשם פרגולות, ותנועה חזקה</div>
+          <ul>
+            <li>בוחרים 2–3 שירותים ספציפיים לקדם</li>
+            <li>בונים לכל שירות הצעה שיווקית טובה</li>
+            <li>קריאייטיבים וגרפיקות לכל הצעה</li>
+            <li>עסקאות שגוזרים עליהן מהספקים</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 — הרשימה -->
+<section data-index="2" class="sec gray">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">2</div><div class="badge">כובע 1</div></div>
+    <div class="fade-in">
+      <div class="tag">פנקס הקבלנים הרשומים</div>
+      <div class="title">15,641 מיילים<br><span>של קבלנים בישראל</span></div>
+      <div class="micro">הרשימה מגיעה מפנקס הקבלנים הרשומים של רשם הקבלנים (data.gov.il, עדכון אחרון אוגוסט 2026). 17,874 קבלנים רשומים, ואחרי הורדת כפילויות נשארים 15,641 מיילים ייחודיים.</div>
+      <div class="cards-grid three">
+        <div class="card purple"><div class="stat">15,641</div><div class="card-title">מיילים ייחודיים</div><div class="card-desc">קבלן אחד לכל כתובת</div></div>
+        <div class="card light"><div class="stat">2,888</div><div class="card-title">מייל של משרד</div><div class="card-desc">כתובת על הדומיין של החברה</div></div>
+        <div class="card light"><div class="stat">12,753</div><div class="card-title">ג'ימייל, וואלה וכו'</div><div class="card-desc">בדרך כלל הבעלים עצמו, שהוא גם מי שקונה</div></div>
+      </div>
+
+      <div class="sub-label">הענפים המובילים ברשימה</div>
+      <div class="kw">
+        <span>בנייה · 7,253</span><span>שיפוצים · 4,431</span><span>כבישים, תשתית ופיתוח · 1,712</span><span>מים, ביוב וניקוז · 1,607</span><span>חשמל ותקשורת · 1,228</span><span>שלד ובטון · 620</span><span>פיתוח חצרות · 562</span><span>אינסטלציה וכיבוי אש · 472</span><span>עפר וחציבה · 451</span>
+      </div>
+      <div class="pill">קבלן יכול להיות רשום בכמה ענפים, ולכן הסכום של הענפים גדול מהרשימה</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 — השליחה והתיבה -->
+<section data-index="3" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">3</div><div class="badge">כובע 1</div></div>
+    <div class="fade-in">
+      <div class="tag">מייל ישיר</div>
+      <div class="title">120 מיילים ביום<br><span>ותיבת אינבוקס אחת</span></div>
+      <div class="micro">כל יום יוצאים 120 מיילים לקבלנים מהרשימה. כל מי שעונה נכנס לתיבת אינבוקס אחת מסודרת, ושם נמצאים כל הפניות וכל הלידים. מהתיבה ממשיכים את השיח.</div>
+      <div class="funnel">
+        <div class="funnel-step s1"><div class="funnel-icon">1</div><div><div class="funnel-text">מייל לקבלן</div><div class="funnel-sub">120 ביום, מייל אחד לכל כתובת</div></div></div>
+        <div class="funnel-step s2"><div class="funnel-icon">2</div><div><div class="funnel-text">הקבלן עונה</div><div class="funnel-sub">התשובה נכנסת לתיבת האינבוקס האחת</div></div></div>
+        <div class="funnel-step s3"><div class="funnel-icon">3</div><div><div class="funnel-text">כל הלידים במקום אחד</div><div class="funnel-sub">כל הפניות מכל תיבות השליחה מרוכזות בתיבה מסודרת</div></div></div>
+        <div class="funnel-step s4"><div class="funnel-icon">4</div><div><div class="funnel-text">ממשיכים את השיח</div><div class="funnel-sub">מהתיבה ממשיכים עם הקבלן עד עסקה גדולה</div></div></div>
+      </div>
+
+      <div class="sub-label">בפועל</div>
+      <div class="facts">
+        <div class="fact"><b>קצב</b><span>120 מיילים ביום, ימים א' עד ה'</span></div>
+        <div class="fact"><b>תיבות שליחה</b><span>כמה תיבות מחוממות שולחות במקביל, כדי שהמיילים יגיעו לאינבוקס ולא לספאם</span></div>
+        <div class="fact"><b>לפני שליחה</b><span>אימות של כל הכתובות ברשימה, והורדת כתובות שלא קיימות</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 — פרגולות -->
+<section data-index="4" class="sec gray">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">4</div><div class="badge amber">כובע 2</div></div>
+    <div class="fade-in">
+      <div class="tag amber">2–3 שירותים ספציפיים</div>
+      <div class="title">מתחילים בפרגולות<br><span class="amber">כי שם יש עבודה טובה</span></div>
+      <div class="micro">הכובע השני מתנהל על 2–3 שירותים ספציפיים שאנחנו רוצים לקדם. הראשון הוא פרגולות. על כל שירות בונים הצעה שיווקית טובה, קריאייטיבים וגרפיקות, ומשם מביאים תנועה חזקה.</div>
+      <div class="funnel">
+        <div class="funnel-step s1"><div class="funnel-icon">1</div><div><div class="funnel-text">בוחרים את השירותים</div><div class="funnel-sub">פרגולות ראשון, ועוד שירות או שניים לצידו</div></div></div>
+        <div class="funnel-step s2"><div class="funnel-icon">2</div><div><div class="funnel-text">הצעה שיווקית</div><div class="funnel-sub">הצעה טובה וברורה לכל שירות</div></div></div>
+        <div class="funnel-step s3"><div class="funnel-icon">3</div><div><div class="funnel-text">קריאייטיבים וגרפיקות</div><div class="funnel-sub">מודעות וגרפיקות שבנויות על ההצעה</div></div></div>
+        <div class="funnel-step s4"><div class="funnel-icon">4</div><div><div class="funnel-text">תנועה חזקה ועסקאות</div><div class="funnel-sub">הפניות עוברות לספקים, וגוזרים על כל עסקה</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 — השילוב -->
+<section data-index="5" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">5</div><div class="badge">השילוב</div></div>
+    <div class="fade-in">
+      <div class="tag">שני הכובעים יחד</div>
+      <div class="title">עסקאות גדולות<br><span>וגם עסקאות שוטפות</span></div>
+      <div class="micro">כל כובע מביא את סוג העסקאות שלו, ושניהם רצים במקביל.</div>
+      <div class="cards-grid">
+        <div class="card purple"><div class="card-title">כובע 1 · עסקאות גדולות</div><div class="card-desc">קבלנים ומנהלי רכש שקונים חומרים וסחורה בהיקפים גדולים, דרך המייל הישיר ותיבת האינבוקס.</div></div>
+        <div class="card light"><div class="card-title">כובע 2 · עסקאות מהספקים</div><div class="card-desc">תנועה חזקה על 2–3 שירותים, בראשם פרגולות, ועסקאות שגוזרים עליהן מהספקים.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>תיווך ספקים × TripleBoost · אסטרטגיה שיווקית · נובמבר 2026</footer>
+
+<footer>משק לייכט × TripleBoost · תוכנית שיווק · נובמבר 2026</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  var progress = document.getElementById('progressBar');
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  });
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.fade-in').forEach(function (el) { obs.observe(el); });
+  } else {
+    document.querySelectorAll('.fade-in').forEach(function (el) { el.classList.add('visible'); });
+  }
+  var sections = document.querySelectorAll('section[data-index]');
+  var nav = document.getElementById('navDots');
+  sections.forEach(function (s, i) {
+    var d = document.createElement('div');
+    d.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', function () { s.scrollIntoView({ behavior: 'smooth' }); });
+    nav.appendChild(d);
+  });
+  var dots = nav.querySelectorAll('.nav-dot');
+  if ('IntersectionObserver' in window) {
+    var dotObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var idx = parseInt(e.target.getAttribute('data-index'), 10);
+          dots.forEach(function (d, i) { d.classList.toggle('active', i === idx); });
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(function (s) { dotObs.observe(s); });
+  }
+</script>

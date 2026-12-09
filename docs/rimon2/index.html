@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<title>רימון · צבא וביטחון · גרסה בהירה</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#131414}a:hover{color:#AF201E}
+:focus-visible{outline:2px solid #AF201E;outline-offset:3px}
+@keyframes rsMastA{0%,6%{transform:translateY(30px)}22%,80%{transform:none}94%,100%{transform:translateY(30px)}}
+@keyframes rsMastB{0%,6%{transform:translateY(58px)}26%,80%{transform:none}94%,100%{transform:translateY(58px)}}
+@keyframes rsWaves{0%,26%{opacity:0}32%,76%{opacity:1}82%,100%{opacity:0}}
+@keyframes rsWave{0%{opacity:0.08}35%{opacity:1}100%{opacity:0.08}}
+@keyframes rsBlink{0%,100%{opacity:1}50%{opacity:0.2}}
+@keyframes rsBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes rsSweep{to{transform:rotate(360deg)}}
+@keyframes rsFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes rsPing{0%{opacity:0.7;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.55)}}
+@keyframes rsDraw{0%{stroke-dashoffset:61}40%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-61}}
+@keyframes rsArc{0%,100%{opacity:0.12}40%{opacity:1}}
+@keyframes rsSpin{to{transform:rotate(360deg)}}
+@keyframes rsRoad{to{stroke-dashoffset:4.5}}
+@keyframes rsDrive{0%,100%{transform:translateY(0)}50%{transform:translateY(-0.6px)}}
+@keyframes rsFlow{to{stroke-dashoffset:-4.4}}
+@keyframes rsNode{0%,100%{fill-opacity:0}50%{fill-opacity:0.9}}
+@keyframes rsIcoIn{0%{opacity:0;scale:0.3;rotate:-35deg}60%{opacity:1;scale:1.14;rotate:6deg}100%{opacity:1;scale:1;rotate:0deg}}
+@keyframes rsRise{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+@keyframes rsTrack{to{transform:none}}
+@keyframes rsNodeOn{to{background-color:#131414;color:#EE5A54;box-shadow:inset 0 0 0 1.5px #131414,0 0 0 8px rgba(175,32,30,0.1)}}
+@keyframes rsNodeEnd{to{background-color:#AF201E;color:#FFFFFF;box-shadow:inset 0 0 0 1.5px #AF201E,0 0 0 8px rgba(175,32,30,0.16)}}
+@keyframes rsNudge{0%,100%{translate:0 0}50%{translate:-4px 0}}
+@keyframes rsDrop{0%,100%{translate:0 0}50%{translate:0 3px}}
+.rs-logo{transition:opacity 0.3s,transform 0.3s}
+.rs-logo:hover{opacity:1 !important;transform:translateY(-3px)}
+.rs-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:699px){.rs-cards{grid-template-columns:minmax(0,1fr)}}
+.rs-card{transition:transform 0.45s cubic-bezier(0.2,0.8,0.2,1),box-shadow 0.45s}
+.rs-card:hover{transform:translateY(-6px);box-shadow:0 34px 60px -34px rgba(19,20,20,0.45)}
+.rs-ico{position:relative;flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background-color:#1C1D1D;color:#EE5A54;box-shadow:inset 0 0 0 1px rgba(238,90,84,0.28);transition:background-color 0.35s,color 0.35s,box-shadow 0.35s,transform 0.45s cubic-bezier(0.2,0.8,0.2,1)}
+.rs-ico__ping{position:absolute;inset:0;border-radius:inherit;border:1px solid currentColor;opacity:0;animation:rsPing 3.2s cubic-bezier(0.2,0.6,0.3,1) infinite}
+.rs-ico svg{overflow:visible;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(238,90,84,0.55));transition:filter 0.35s}
+.rs-card:hover .rs-ico,.rs-ico:hover{background-color:#AF201E;color:#FFFFFF;transform:rotate(-6deg) scale(1.08);box-shadow:0 0 0 6px rgba(175,32,30,0.25),0 14px 30px -10px rgba(175,32,30,0.9)}
+.rs-card:hover .rs-ico svg,.rs-ico:hover svg{filter:drop-shadow(0 0 4px rgba(255,255,255,0.6))}
+.rs-conn{transition:transform 0.45s cubic-bezier(0.2,0.8,0.2,1)}
+.rs-card:hover .rs-conn{transform:translateY(5px)}
+.rs-pj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:270px;grid-auto-flow:dense;gap:16px}
+.rs-pj__tile{position:relative;margin:0;overflow:hidden;border-radius:24px;background:#0C0D0D;isolation:isolate;color:#FFFFFF}
+.rs-pj__tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:-2;filter:saturate(0.9) brightness(0.9);transition:transform 1.2s cubic-bezier(0.2,0.7,0.2,1),filter 0.6s}
+.rs-pj__tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(10,10,10,0.55) 0,rgba(10,10,10,0) 76px),linear-gradient(to top,rgba(10,10,10,0.94) 0%,rgba(10,10,10,0.5) 40%,rgba(10,10,10,0) 68%)}
+.rs-pj__tile:hover>img{transform:scale(1.06);filter:saturate(1.05) brightness(1)}
+.rs-pj__brk{position:absolute;inset:18px;pointer-events:none;opacity:0;transition:opacity 0.4s,inset 0.4s;background:linear-gradient(#EE5A54,#EE5A54) 0 0/22px 2px no-repeat,linear-gradient(#EE5A54,#EE5A54) 0 0/2px 22px no-repeat,linear-gradient(#EE5A54,#EE5A54) 100% 0/22px 2px no-repeat,linear-gradient(#EE5A54,#EE5A54) 100% 0/2px 22px no-repeat,linear-gradient(#EE5A54,#EE5A54) 0 100%/22px 2px no-repeat,linear-gradient(#EE5A54,#EE5A54) 0 100%/2px 22px no-repeat,linear-gradient(#EE5A54,#EE5A54) 100% 100%/22px 2px no-repeat,linear-gradient(#EE5A54,#EE5A54) 100% 100%/2px 22px no-repeat}
+.rs-pj__tile:hover .rs-pj__brk{opacity:1;inset:12px}
+.rs-pj__idx{position:absolute;top:20px;left:22px;text-shadow:0 1px 6px rgba(0,0,0,0.5);font-family:'Sprinter FS',sans-serif;font-size:13px;letter-spacing:0.1em;color:rgba(255,255,255,0.78)}
+.rs-pj__cap{position:absolute;inset:auto 0 0 0;padding:22px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.rs-pj__code{font-size:13px;font-weight:500;color:#EE5A54}
+.rs-pj__code b{font-family:'Sprinter FS',sans-serif;font-weight:500;letter-spacing:0.08em}
+.rs-pj__title{font-family:'Sprinter FS',sans-serif;font-weight:500;font-size:clamp(19px,1.6vw,23px);line-height:1.25;color:#FFFFFF}
+.rs-pj__client{font-size:14px;line-height:1.45;color:#CFCECE}
+.rs-pj__line{position:absolute;left:0;right:0;bottom:0;height:3px;background:#AF201E;transform:scaleX(0);transform-origin:right;transition:transform 0.6s cubic-bezier(0.2,0.8,0.2,1)}
+.rs-pj__tile:hover .rs-pj__line{transform:scaleX(1)}
+.rs-pj--tall{grid-row:span 2}
+.rs-pj--tall .rs-pj__title{font-size:clamp(24px,2.3vw,32px)}
+.rs-pj--wide,.rs-pj--wide-d{grid-column:span 2}
+.rs-pj__spec{align-self:stretch;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:10px 28px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.18)}
+.rs-pj__spec b{display:block;white-space:nowrap;font-family:'Sprinter FS',sans-serif;font-weight:500;font-size:20px;line-height:1.2;color:#FFFFFF}
+.rs-pj__spec span{font-size:13px;white-space:nowrap;color:#B4B2B2}
+@media (max-width:999px){.rs-pj{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:250px}.rs-pj--wide-d{grid-column:auto}}
+@media (max-width:599px){.rs-pj{grid-template-columns:none;grid-template-rows:410px;grid-auto-rows:auto;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px 4px;scroll-padding:0 24px;scrollbar-width:none}.rs-pj::-webkit-scrollbar{display:none}.rs-pj__tile{scroll-snap-align:start}.rs-pj--tall,.rs-pj--wide,.rs-pj--wide-d{grid-row:auto;grid-column:auto}.rs-pj__spec{gap:8px 18px}.rs-pj__spec b{font-size:17px}.rs-pj__spec span{font-size:12px}.rs-faq-q{display:none}}
+.rs-tlw{container-type:inline-size}
+.rs-tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.rs-tl__step{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.rs-tl__step:not(:last-child)::before,.rs-tl__step:not(:last-child)::after{content:"";position:absolute;top:31px;right:76px;left:-12px;height:2px}
+.rs-tl__step:not(:last-child)::before{background:repeating-linear-gradient(to left,#CFCECE 0 6px,transparent 6px 12px)}
+.rs-tl__step:not(:last-child)::after{background:#AF201E;transform:scaleX(0);transform-origin:right;animation:rsTrack 0.8s cubic-bezier(0.6,0,0.2,1) 0.6s forwards}
+.rs-tl__step:nth-child(2)::after{animation-delay:1.8s}
+.rs-tl__step:nth-child(3)::after{animation-delay:3s}
+.rs-tl__node{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background-color:#FFFFFF;color:#5F6366;box-shadow:inset 0 0 0 1.5px #D7D6D6;animation:rsNodeOn 0.5s ease 0.2s forwards;transition:transform 0.35s cubic-bezier(0.2,0.8,0.2,1)}
+.rs-tl__step:nth-child(2) .rs-tl__node{animation-delay:1.4s}
+.rs-tl__step:nth-child(3) .rs-tl__node{animation-delay:2.6s}
+.rs-tl__step:nth-child(4) .rs-tl__node{animation-name:rsNodeEnd;animation-delay:3.8s}
+.rs-tl__node svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rs-tl__step:hover .rs-tl__node{transform:scale(1.1) rotate(-6deg)}
+.rs-tl__ghost{position:absolute;top:86px;left:0;z-index:-1;font-family:'Sprinter FS',sans-serif;font-weight:500;font-size:104px;line-height:0.8;color:transparent;-webkit-text-stroke:1.2px #E1E0E0;pointer-events:none}
+.rs-tl__tag{margin-top:18px;font-family:'Sprinter FS',sans-serif;font-size:12px;letter-spacing:0.16em;color:#AF201E}
+.rs-tl__step h3{margin:0;font-family:'Sprinter FS',sans-serif;font-weight:500;font-size:23px;line-height:1.3;color:#131414}
+.rs-tl__step p{margin:0;max-width:280px;font-size:15.5px;line-height:1.65;color:#5F6366}
+@container (max-width:719px){.rs-tl{grid-template-columns:minmax(0,1fr);gap:0}.rs-tl__step{padding:0 88px 40px 0;min-height:64px}.rs-tl__step:last-child{padding-bottom:0}.rs-tl__node{position:absolute;top:0;right:0}.rs-tl__step:not(:last-child)::before,.rs-tl__step:not(:last-child)::after{top:76px;bottom:12px;right:31px;left:auto;width:2px;height:auto}.rs-tl__step:not(:last-child)::before{background:repeating-linear-gradient(to bottom,#CFCECE 0 6px,transparent 6px 12px)}.rs-tl__step:not(:last-child)::after{transform:scaleY(0);transform-origin:top}.rs-tl__tag{margin-top:6px}.rs-tl__ghost{display:none}}
+.rs-faq{background:#FFFFFF;border:1px solid #E3E2E2;border-radius:20px;padding:0 24px;transition:border-color 0.3s,box-shadow 0.3s}
+.rs-faq[open]{border-color:rgba(175,32,30,0.4);box-shadow:0 18px 40px -28px rgba(175,32,30,0.55)}
+.rs-faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;padding:20px 0;font-weight:500;font-size:18px;line-height:1.5;color:#131414}
+.rs-faq summary::-webkit-details-marker{display:none}
+.rs-faq__ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background-color:#FBEDED;color:#AF201E;transition:transform 0.35s cubic-bezier(0.2,0.8,0.2,1),background-color 0.3s,color 0.3s}
+.rs-faq summary:hover .rs-faq__ic,.rs-faq[open] .rs-faq__ic{background-color:#AF201E;color:#FFFFFF}
+.rs-faq[open] .rs-faq__ic{transform:rotate(45deg)}
+.rs-faq p{margin:0 0 22px;padding-left:54px;font-size:16px;line-height:1.7;color:#5F6366}
+@keyframes rsTravel{0%{inset-inline-start:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{inset-inline-start:calc(100% - 8px);opacity:0}}
+@keyframes rsTravelV{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:calc(100% - 8px);opacity:0}}
+@keyframes rsNodeLt{to{background-color:#FFFFFF;color:#AF201E;box-shadow:inset 0 0 0 1.5px #AF201E,0 0 0 8px rgba(175,32,30,0.08)}}
+.rs-ico{background-color:#FFFFFF;color:#AF201E;box-shadow:inset 0 0 0 1px rgba(175,32,30,0.22),0 8px 18px -12px rgba(175,32,30,0.6)}
+.rs-ico svg{filter:none}
+.rs-row:hover .rs-ico,.rs-ico:hover{background-color:#AF201E;color:#FFFFFF;transform:rotate(-6deg) scale(1.08);box-shadow:0 0 0 6px rgba(175,32,30,0.14),0 14px 30px -10px rgba(175,32,30,0.8)}
+.rs-row:hover .rs-ico svg,.rs-ico:hover svg{filter:drop-shadow(0 0 3px rgba(255,255,255,0.6))}
+.rs-tl__node{animation-name:rsNodeLt}
+.rs-tl__step:nth-child(4) .rs-tl__node{animation-name:rsNodeEnd}
+.rs-logo-l{filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply;opacity:0.72;transition:filter 0.35s,opacity 0.35s,transform 0.35s}
+.rs-logo-l:hover{filter:none;opacity:1;transform:translateY(-3px)}
+.rs-rows{list-style:none;margin:0;padding:0;border-bottom:1px solid #E3E2E2}
+.rs-rows__head{display:grid;grid-template-columns:56px minmax(0,1fr) 120px minmax(0,1.25fr);gap:0 28px;padding:0 12px 14px;font-size:13px;font-weight:600;color:#5F6366}
+.rs-rows__head span:last-child{color:#AF201E}
+.rs-row{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) 120px minmax(0,1.25fr);grid-template-areas:"n p l s";align-items:center;gap:0 28px;padding:30px 12px;border-top:1px solid #E3E2E2;transition:background-color 0.35s}
+.rs-row::before{content:"";position:absolute;inset:-1px auto -1px 0;right:0;width:3px;background:#AF201E;transform:scaleY(0);transition:transform 0.4s cubic-bezier(0.2,0.8,0.2,1)}
+.rs-row:hover{background-color:rgba(175,32,30,0.035)}
+.rs-row:hover::before{transform:none}
+.rs-row__n{grid-area:n;font-family:'Sprinter FS',sans-serif;font-weight:500;font-size:15px;letter-spacing:0.1em;color:#AF201E}
+.rs-row__p{grid-area:p;margin:0;font-family:'Sprinter FS',sans-serif;font-weight:500;font-size:clamp(21px,1.9vw,26px);line-height:1.3;color:#131414}
+.rs-row__l{grid-area:l;position:relative;height:2px;background:repeating-linear-gradient(to left,#C9C8C8 0 6px,transparent 6px 12px)}
+.rs-row__l::after{content:"";position:absolute;left:-1px;top:50%;width:9px;height:9px;border-left:2px solid #AF201E;border-bottom:2px solid #AF201E;transform:translateY(-50%) rotate(45deg)}
+.rs-row__l i{position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:#AF201E;box-shadow:0 0 0 4px rgba(175,32,30,0.15);animation:rsTravel 2.4s cubic-bezier(0.5,0,0.5,1) infinite}
+.rs-row:nth-child(2) .rs-row__l i{animation-delay:0.6s}
+.rs-row:nth-child(3) .rs-row__l i{animation-delay:1.2s}
+.rs-row:nth-child(4) .rs-row__l i{animation-delay:1.8s}
+.rs-row__s{grid-area:s;display:flex;align-items:flex-start;gap:18px;min-width:0}
+.rs-row__s strong{display:block;font-family:'Sprinter FS',sans-serif;font-weight:500;font-size:21px;line-height:1.3;color:#131414}
+.rs-row__s p{margin:4px 0 0;font-size:15.5px;line-height:1.6;color:#5F6366}
+@media (max-width:899px){.rs-rows__head{display:none}.rs-row{grid-template-columns:44px minmax(0,1fr);grid-template-areas:"n p" ". l" ". s";gap:0 12px;padding:26px 8px}.rs-row__n{align-self:start;padding-top:6px}.rs-row__l{width:2px;height:34px;margin:14px 26px 14px 0;background:repeating-linear-gradient(to bottom,#C9C8C8 0 6px,transparent 6px 12px)}.rs-row__l::after{left:50%;top:auto;bottom:-1px;transform:translateX(-50%) rotate(-45deg)}.rs-row__l i{top:0;left:-3px;animation-name:rsTravelV}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}.rs-tl__step::after{transform:none !important}.rs-tl__node{background-color:#131414 !important;color:#EE5A54 !important}}
+@font-face{font-family:'Sprinter FS';font-weight:400;font-style:normal;font-display:swap;src:url(./assets/6eb0bca0390d8b2eee2bc725d52ac267.woff2) format('woff2')}
+@font-face{font-family:'Sprinter FS';font-weight:500;font-style:normal;font-display:swap;src:url(./assets/8125e5585da7e90e137fb92ac048796b.woff2) format('woff2')}
+@font-face{font-family:'Discovery FS';font-weight:400;font-style:normal;font-display:swap;src:url(./assets/d3ca296924bc3a8d0ba322401c722bf9.woff2) format('woff2')}
+@font-face{font-family:'Discovery FS';font-weight:500;font-style:normal;font-display:swap;src:url(./assets/97e773d1cf0db201dd87c5d7fc2383c4.woff2) format('woff2')}
+@font-face{font-family:'Discovery FS';font-weight:600;font-style:normal;font-display:swap;src:url(./assets/0c14791ff14e4609ef180da6cd30b2b7.woff2) format('woff2')}
+</style>
+</helmet>
+<div dir="rtl" style="background: #FFFFFF; color: #131414; font-family: 'Discovery FS', sans-serif; font-size: 17px; line-height: 1.7; font-synthesis: none">
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 20px 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<img src="./assets/2c69201aba45b22762e03d7b14650e62.webp" alt="רימון Mission Driven Solutions" style="height: 40px; width: auto; display: block">
+<a href="#lead" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #AF201E; color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 15px">לבדיקת התאמה</a>
+</header>
+
+<section style="position: relative; padding: clamp(28px, 4vw, 56px) 24px clamp(48px, 5vw, 72px); background-color: #FFFFFF; background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 55%, #FFFFFF 100%), radial-gradient(ellipse 38% 48% at 22% 42%, rgba(175, 32, 30, 0.08), rgba(175, 32, 30, 0) 70%), url(./assets/25db2e87c79ab48ac077a1f13d0b743a.svg); background-size: auto, auto, cover; background-position: center">
+<div style="max-width: 1232px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(40px, 5vw, 72px); align-items: center">
+
+<div style="flex: 1.15 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: #AF201E"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: #AF201E; flex: none; animation: rsBlink 1.6s ease-in-out infinite"></span>צבא וביטחון</p>
+<p style="margin: 0; font-family: 'Sprinter FS', sans-serif; font-weight: 400; font-size: clamp(20px, 2vw, 26px); line-height: 1.4; color: #5F6366">בעולם של צרכים ביטחוניים שרק הולכים וגדלים,</p>
+<h1 style="margin: 0; font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: clamp(38px, 5vw, 66px); line-height: 1.06; letter-spacing: -0.015em; color: #131414; text-wrap: balance">יש חברה אחת שמביאה את <span style="color: #AF201E">הפתרון</span> לשטח</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.75; color: #3D4043; max-width: 540px">רימון מתכננת, מהנדסת ומייצרת פלטפורמות שטח לצבא ולגופי ביטחון: מערכות אנרגיה, תחנות תקשורת ניידות ומערכי רחפנים.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 4px">
+<a href="#lead" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 30px; border-radius: 999px; background: #AF201E; color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 17px; box-shadow: 0 16px 32px -16px rgba(175, 32, 30, 0.6)">לבדיקת התאמה</a>
+<a href="#challenge" style="display: inline-flex; align-items: center; min-height: 54px; color: #131414; text-decoration: underline; text-decoration-color: #AF201E; text-decoration-thickness: 2px; text-underline-offset: 7px; font-weight: 500; font-size: 16px">מה אנחנו פותרים</a>
+</div>
+<ul style="list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px 28px"><li style="display: flex; flex-direction: column; gap: 2px; padding-inline-start: 18px; border-inline-start: 2px solid #AF201E"><b dir="auto" style="font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: 20px; line-height: 1.3; color: #131414">MIL-STD</b><span style="font-size: 14px; color: #5F6366">בדיקות עמידות</span></li><li style="display: flex; flex-direction: column; gap: 2px; padding-inline-start: 18px; border-inline-start: 2px solid #E3E2E2"><b dir="auto" style="font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: 20px; line-height: 1.3; color: #131414">מפעל עצמי</b><span style="font-size: 14px; color: #5F6366">ייצור והרכבה בנתניה</span></li><li style="display: flex; flex-direction: column; gap: 2px; padding-inline-start: 18px; border-inline-start: 2px solid #E3E2E2"><b dir="auto" style="font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: 20px; line-height: 1.3; color: #131414">צוות אחד</b><span style="font-size: 14px; color: #5F6366">מהאפיון ועד המסירה</span></li></ul>
+</div>
+
+<div onMouseEnter="{{deckPause}}" onMouseLeave="{{deckResume}}" role="region" aria-roledescription="carousel" aria-label="פרויקטים נבחרים של רימון" style="flex: 1 1 400px; min-width: 0; position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<div style="position: relative; width: clamp(220px, 62%, 300px); aspect-ratio: 4 / 5; margin-top: 44px">
+<div aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: 168%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; overflow: hidden; z-index: -1; pointer-events: none; background: radial-gradient(circle, rgba(175, 32, 30, 0.06), rgba(175, 32, 30, 0) 62%)">
+<svg viewBox="0 0 200 200" width="100%" height="100%" style="position: absolute; inset: 0; display: block"><circle cx="100" cy="100" r="99" style="fill: none; stroke: rgba(19, 20, 20, 0.12); stroke-width: 0.5"></circle><circle cx="100" cy="100" r="74" style="fill: none; stroke: rgba(19, 20, 20, 0.12); stroke-width: 0.5"></circle><circle cx="100" cy="100" r="49" style="fill: none; stroke: rgba(19, 20, 20, 0.12); stroke-width: 0.5"></circle><circle cx="100" cy="100" r="24" style="fill: none; stroke: rgba(19, 20, 20, 0.12); stroke-width: 0.5"></circle><path d="M100 0V200M0 100H200" style="fill: none; stroke: rgba(19, 20, 20, 0.12); stroke-width: 0.5"></path></svg>
+<span style="position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(175, 32, 30, 0.2), rgba(175, 32, 30, 0) 75deg, rgba(175, 32, 30, 0)); animation: rsSweep 7s linear infinite"></span>
+</div>
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="3">
+<figure aria-hidden="{{c.hidden}}" style="position: absolute; inset: 0; margin: 0; border-radius: 24px; overflow: hidden; background: #0C0D0D; box-shadow: 0 30px 60px -28px rgba(19, 20, 20, 0.5), 0 2px 8px rgba(19, 20, 20, 0.12); transform: {{c.transform}}; filter: brightness({{c.bright}}); z-index: {{c.z}}; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease">
+<img src="{{c.src}}" alt="{{c.alt}}" style="width: 100%; height: 100%; object-fit: cover; object-position: {{c.pos}}; display: block">
+<span aria-hidden="true" style="position: absolute; inset: 14px; pointer-events: none; opacity: {{c.front}}; transition: opacity 0.4s 0.25s; background: linear-gradient(#EE5A54, #EE5A54) 0 0 / 22px 2px no-repeat, linear-gradient(#EE5A54, #EE5A54) 0 0 / 2px 22px no-repeat, linear-gradient(#EE5A54, #EE5A54) 100% 0 / 22px 2px no-repeat, linear-gradient(#EE5A54, #EE5A54) 100% 0 / 2px 22px no-repeat, linear-gradient(#EE5A54, #EE5A54) 0 100% / 22px 2px no-repeat, linear-gradient(#EE5A54, #EE5A54) 0 100% / 2px 22px no-repeat, linear-gradient(#EE5A54, #EE5A54) 100% 100% / 22px 2px no-repeat, linear-gradient(#EE5A54, #EE5A54) 100% 100% / 2px 22px no-repeat"></span>
+<figcaption style="position: absolute; inset: auto 0 0 0; padding: 60px 18px 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; background: linear-gradient(to top, rgba(10, 10, 10, 0.94), rgba(10, 10, 10, 0)); opacity: {{c.front}}; transition: opacity 0.5s 0.2s">
+<span dir="ltr" style="font-family: 'Sprinter FS', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: #EE5A54">{{c.code}}</span>
+<strong style="font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: 20px; line-height: 1.25; color: #FFFFFF">{{c.title}}</strong>
+<span style="font-size: 13px; line-height: 1.4; color: #B4B2B2">{{c.client}}</span>
+</figcaption>
+</figure>
+</sc-for>
+</div>
+<div style="position: relative; width: 100%; max-width: 480px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E6E5E5; border-radius: 20px; padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 48px -30px rgba(19, 20, 20, 0.3)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div role="group" aria-label="בחירת פרויקט" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{pjDots}}" as="d" hint-placeholder-count="3">
+<button type="button" onClick="{{d.pick}}" aria-current="{{d.cur}}" aria-label="{{d.title}}" style="position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid {{d.border}}; border-radius: 12px; background: {{d.bg}}; color: {{d.color}}; font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 0.06em; overflow: hidden; cursor: pointer"><span dir="ltr">{{d.code}}</span><span aria-hidden="true" onAnimationEnd="{{d.onEnd}}" style="position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #AF201E; transform-origin: right; transform: scaleX({{d.scale}}); animation: {{d.anim}}; animation-play-state: {{pjPlay}}"></span></button>
+</sc-for>
+</div>
+<span dir="ltr" aria-hidden="true" style="font-family: 'Sprinter FS', sans-serif; font-size: 14px; letter-spacing: 0.08em; color: #5F6366"><b style="color: #AF201E; font-weight: 400; font-size: 20px">{{pjNum}}</b> / {{pjTotal}}</span>
+</div>
+<div style="height: 1px; background: #EEEEEE"></div>
+<div style="min-height: 104px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.6; color: #131414"><span style="flex: none; font-size: 12px; font-weight: 500; line-height: 1.5; color: #131414; background: #EFEFEF; border-radius: 999px; padding: 2px 10px; margin-top: 2px">האתגר</span><span>{{pj.challenge}}</span></p>
+<p style="margin: 0; display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.6; color: #131414"><span style="flex: none; font-size: 12px; font-weight: 500; line-height: 1.5; color: #FFFFFF; background: #AF201E; border-radius: 999px; padding: 2px 10px; margin-top: 2px">הפתרון</span><span>{{pj.solution}}</span></p>
+</div>
+</div>
+</div>
+</div>
+
+<div style="max-width: 1232px; margin: clamp(56px, 6vw, 88px) auto 0; display: flex; flex-direction: column; gap: clamp(24px, 3vw, 36px)">
+<div style="display: flex; align-items: center; gap: 20px">
+<h2 style="margin: 0; flex: 0 1 auto; display: flex; align-items: center; gap: 14px; font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.25; color: #131414"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: #AF201E; box-shadow: 0 0 0 5px rgba(175, 32, 30, 0.14); flex: none"></span><span>גופי הביטחון <span style="color: #AF201E">שכבר עובדים איתנו</span></span></h2>
+<span aria-hidden="true" style="flex: 1 1 40px; height: 1px; background: linear-gradient(to left, #D7D6D6, rgba(215, 214, 214, 0))"></span>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 40px">
+<li><img class="rs-logo-l" src="./assets/7dfb7df94d4a5719aa07f2e26dd739d8.webp" alt="צה&quot;ל" style="height: 54px; width: auto; display: block"></li>
+<li><img class="rs-logo-l" src="./assets/1cb70e7a3fd7e90b9fff3cf96e6f0792.webp" alt="משרד הביטחון" style="height: 54px; width: auto; display: block"></li>
+<li><img class="rs-logo-l" src="./assets/98f89203054802b38a824297877ce939.webp" alt="רפאל" style="height: 28px; width: auto; display: block"></li>
+<li><img class="rs-logo-l" src="./assets/866da5ce912e9acc93460ea52b839efe.webp" alt="התעשייה האווירית" style="height: 46px; width: auto; display: block"></li>
+<li><img class="rs-logo-l" src="./assets/5664472ec8bfd044cf4516560e7cd1f2.webp" alt="אלביט מערכות" style="height: 36px; width: auto; display: block"></li>
+<li><img class="rs-logo-l" src="./assets/d9c30653936d5d3a1c3ceea87dcc105c.webp" alt="משטרת ישראל" style="height: 54px; width: auto; display: block"></li>
+</ul>
+</div>
+</section>
+
+<section id="challenge" style="padding: clamp(64px, 8vw, 112px) 24px; background: linear-gradient(to bottom, #FFFFFF, #F6F6F5 12%, #F6F6F5 88%, #FFFFFF)">
+<div style="max-width: 1232px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(36px, 4vw, 52px)">
+<div style="max-width: 780px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; color: #AF201E"><span dir="ltr" style="font-family: 'Sprinter FS', sans-serif; font-weight: 500; letter-spacing: 0.12em">01</span><span aria-hidden="true" style="width: 28px; height: 1px; background: currentColor; opacity: 0.6"></span>האתגר</p>
+<h2 style="margin: 0; font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.08; letter-spacing: -0.01em; color: #131414; text-wrap: balance">בשטח, כל פשרה <span style="color: #AF201E">עולה ביוקר</span></h2>
+<p style="margin: 0; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; color: #131414; max-width: 640px">ארבע בעיות שחוזרות שוב ושוב כשהפלטפורמה לא נבנתה למשימה, ומה רימון עושה עם כל אחת מהן.</p>
+</div>
+<div>
+<div class="rs-rows__head" aria-hidden="true"><span></span><span>הבעיה בשטח</span><span></span><span>הפתרון של רימון</span></div>
+<ol class="rs-rows">
+<li class="rs-row" style="animation: rsRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.10s backwards">
+<span class="rs-row__n" dir="ltr">01</span>
+<h3 class="rs-row__p">אנרגיה שנגמרת באמצע משימה</h3>
+<span class="rs-row__l" aria-hidden="true"><i></i></span>
+<div class="rs-row__s"><span class="rs-ico" style="animation: rsIcoIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both"><span class="rs-ico__ping" aria-hidden="true" style="animation-delay: 1.4s"></span><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" style="stroke-dasharray: 61; animation: rsDraw 3.2s ease-in-out infinite"></path></svg></span><div><strong>אנרגיה עצמאית</strong><p>גנרטורים בהסבה צבאית, UPS ומערכות היברידיות עם הפעלה אוטומטית.</p></div></div>
+</li>
+<li class="rs-row" style="animation: rsRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.22s backwards">
+<span class="rs-row__n" dir="ltr">02</span>
+<h3 class="rs-row__p">תקשורת ותצפית שצריכות גובה</h3>
+<span class="rs-row__l" aria-hidden="true"><i></i></span>
+<div class="rs-row__s"><span class="rs-ico" style="animation: rsIcoIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.60s both"><span class="rs-ico__ping" aria-hidden="true" style="animation-delay: 2.2s"></span><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 9v12"></path><path d="M8 21h8"></path><circle cx="12" cy="7" r="2" style="fill: currentColor; animation: rsBlink 1.8s ease-in-out infinite"></circle><path d="M7.8 2.8a6 6 0 0 0 0 8.4" style="animation: rsArc 1.8s ease-in-out infinite"></path><path d="M16.2 2.8a6 6 0 0 1 0 8.4" style="animation: rsArc 1.8s ease-in-out infinite"></path><path d="M5.3 0.3a9.5 9.5 0 0 0 0 13.4" style="animation: rsArc 1.8s ease-in-out 0.35s infinite"></path><path d="M18.7 0.3a9.5 9.5 0 0 1 0 13.4" style="animation: rsArc 1.8s ease-in-out 0.35s infinite"></path></svg></span><div><strong>תרנים טלסקופיים</strong><p>תרנים חשמליים לתקשורת ולתצפית, מותאמים למרכב.</p></div></div>
+</li>
+<li class="rs-row" style="animation: rsRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.34s backwards">
+<span class="rs-row__n" dir="ltr">03</span>
+<h3 class="rs-row__p">ניידות שבאה על חשבון יציבות</h3>
+<span class="rs-row__l" aria-hidden="true"><i></i></span>
+<div class="rs-row__s"><span class="rs-ico" style="animation: rsIcoIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.85s both"><span class="rs-ico__ping" aria-hidden="true" style="animation-delay: 3.0s"></span><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><g style="animation: rsDrive 0.8s ease-in-out infinite"><rect x="2" y="6" width="15" height="10" rx="1.5"></rect><path d="M17 13h3l2 2"></path><circle cx="7" cy="18" r="2"></circle><circle cx="12" cy="18" r="2"></circle><line x1="7" y1="16.4" x2="7" y2="19.6" style="transform-box: fill-box; transform-origin: center; animation: rsSpin 1s linear infinite"></line><line x1="12" y1="16.4" x2="12" y2="19.6" style="transform-box: fill-box; transform-origin: center; animation: rsSpin 1s linear infinite"></line></g><line x1="0" y1="22.6" x2="24" y2="22.6" style="stroke-width: 1; stroke-dasharray: 2 2.5; opacity: 0.6; animation: rsRoad 0.6s linear infinite"></line></svg></span><div><strong>נגררים ופלטפורמות שטח</strong><p>שלדה, רגליים מייצבות וצמיגי שטח, לפי המשימה.</p></div></div>
+</li>
+<li class="rs-row" style="animation: rsRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.46s backwards">
+<span class="rs-row__n" dir="ltr">04</span>
+<h3 class="rs-row__p">מערכות של ספקים שונים שלא מדברות זו עם זו</h3>
+<span class="rs-row__l" aria-hidden="true"><i></i></span>
+<div class="rs-row__s"><span class="rs-ico" style="animation: rsIcoIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 1.10s both"><span class="rs-ico__ping" aria-hidden="true" style="animation-delay: 3.8s"></span><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7.3 10.8 16.7 6.2" style="stroke-dasharray: 2 2.4; animation: rsFlow 0.9s linear infinite"></path><path d="M7.3 13.2l9.4 4.6" style="stroke-dasharray: 2 2.4; animation: rsFlow 0.9s linear infinite"></path><circle cx="5" cy="12" r="2.5" style="fill: currentColor; fill-opacity: 0.25"></circle><circle cx="19" cy="5" r="2.5" style="fill: currentColor; animation: rsNode 1.8s ease-in-out infinite"></circle><circle cx="19" cy="19" r="2.5" style="fill: currentColor; animation: rsNode 1.8s ease-in-out 0.9s infinite"></circle></svg></span><div><strong>אינטגרציית מערכות</strong><p>שילוב מערכות הקשר, המצלמות והחיישנים של הארגון בפלטפורמה אחת.</p></div></div>
+</li>
+</ol>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px">
+<p style="margin: 0; flex: 1 1 520px; font-family: 'Sprinter FS', sans-serif; font-weight: 400; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.45; color: #131414">רימון מתרגמת דרישה מבצעית כללית לפלטפורמה שלמה, ומשלבת בה את המערכות של הארגון. התוצאה עובדת ברציפות גם בתנאי שטח קשים.</p>
+<a href="#lead" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #AF201E; color: #FFFFFF; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 16px">לבדיקת התאמה</a>
+</div>
+</div>
+</section>
+
+<section id="projects" aria-label="פרויקטים נבחרים" style="max-width: 1232px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) 24px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 44px)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px">
+<div style="min-width: 0; max-width: 720px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; color: #AF201E"><span dir="ltr" style="font-family: 'Sprinter FS', sans-serif; font-weight: 500; letter-spacing: 0.12em">02</span><span aria-hidden="true" style="width: 28px; height: 1px; background: currentColor; opacity: 0.6"></span>פרויקטים נבחרים</p>
+<h2 style="margin: 0; font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: clamp(32px, 3.8vw, 52px); line-height: 1.1; color: #131414">מערכות שכבר פועלות בשטח</h2>
+</div>
+<p style="margin: 0; max-width: 400px; display: flex; align-items: center; gap: 18px; font-size: 16px; line-height: 1.55; color: #5F6366"><b dir="ltr" style="font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: clamp(48px, 4.6vw, 64px); line-height: 1; color: #AF201E">06</b><span>פרויקטים של רימון עבור גופי הביטחון והתעשייה הביטחונית</span></p>
+</div>
+<div class="rs-pj">
+<figure class="rs-pj__tile rs-pj--tall">
+<img src="./assets/d2f2bd795c15bb51dec46cae5c2e1416.webp" alt="תחנת ממסר סלולרית ניידת עם תורן מורם, במחנה שטח פתוח" style="object-position: 50% 38%">
+<span class="rs-pj__brk" aria-hidden="true"></span>
+<span class="rs-pj__idx" dir="ltr" aria-hidden="true">01 / 06</span>
+<figcaption class="rs-pj__cap">
+<span class="rs-pj__code"><b dir="ltr">PRINCE</b> · תקשורת</span>
+<strong class="rs-pj__title">תחנת ממסר סלולרית ניידת</strong>
+<span class="rs-pj__client">מוטורולה, עבור משרד הביטחון וצה"ל</span><div class="rs-pj__spec"><div><b>10 מ׳</b><span>גובה התורן</span></div><div><b>היברידית</b><span>מערכת אנרגיה</span></div><div><b>זמן אמת</b><span>ניטור ושליטה</span></div></div>
+</figcaption>
+<span class="rs-pj__line" aria-hidden="true"></span>
+</figure>
+<figure class="rs-pj__tile rs-pj--wide-d">
+<img src="./assets/d4b9e1eda3959a3bf98eebd7039a6e46.webp" alt="נגרר כוורת רחפנים נייד עם גנרטור ורגליים מייצבות בשטח פתוח" style="object-position: 50% 62%">
+<span class="rs-pj__brk" aria-hidden="true"></span>
+<span class="rs-pj__idx" dir="ltr" aria-hidden="true">02 / 06</span>
+<figcaption class="rs-pj__cap">
+<span class="rs-pj__code"><b dir="ltr">IRON HAWK</b> · רחפנים</span>
+<strong class="rs-pj__title">מערך "כוורת" נייד לרחפנים</strong>
+<span class="rs-pj__client">אלביט (תע"ש מערכות)</span>
+</figcaption>
+<span class="rs-pj__line" aria-hidden="true"></span>
+</figure>
+<figure class="rs-pj__tile ">
+<img src="./assets/e8d75146b088ebb3f26feb3bafba6d54.webp" alt="סוללת כיפת ברזל בשטח" style="object-position: 50% 35%">
+<span class="rs-pj__brk" aria-hidden="true"></span>
+<span class="rs-pj__idx" dir="ltr" aria-hidden="true">03 / 06</span>
+<figcaption class="rs-pj__cap">
+<span class="rs-pj__code"><b dir="ltr">IRON DOME</b> · אנרגיה</span>
+<strong class="rs-pj__title">מערכות אנרגיה לכיפת ברזל</strong>
+<span class="rs-pj__client">רפאל וצבא ארה"ב</span>
+</figcaption>
+<span class="rs-pj__line" aria-hidden="true"></span>
+</figure>
+<figure class="rs-pj__tile ">
+<img src="./assets/a7ae3edf188fadfece353ac9aebf3214.webp" alt="גרור חפ&quot;ק ביטחון צהוב עם לוגו התעשייה האווירית, תריס גלילה ושני תרנים טלסקופיים" style="object-position: 68% 45%">
+<span class="rs-pj__brk" aria-hidden="true"></span>
+<span class="rs-pj__idx" dir="ltr" aria-hidden="true">04 / 06</span>
+<figcaption class="rs-pj__cap">
+<span class="rs-pj__code"><b dir="ltr">C2</b> · תצפית טקטית</span>
+<strong class="rs-pj__title">גרור חפ"ק ותצפית טקטית</strong>
+<span class="rs-pj__client">התעשייה האווירית</span>
+</figcaption>
+<span class="rs-pj__line" aria-hidden="true"></span>
+</figure>
+<figure class="rs-pj__tile rs-pj--wide">
+<img src="./assets/495fec35eaf16a1d74a7df9ade13140a.webp" alt="שורת גנרטורי GEKO בצבע ירוק צבאי על משטחים באולם הייצור" style="object-position: 50% 55%">
+<span class="rs-pj__brk" aria-hidden="true"></span>
+<span class="rs-pj__idx" dir="ltr" aria-hidden="true">05 / 06</span>
+<figcaption class="rs-pj__cap">
+<span class="rs-pj__code"><b dir="ltr">POWER</b> · אנרגיה</span>
+<strong class="rs-pj__title">גנרטורי GEKO בהסבה צבאית</strong>
+<span class="rs-pj__client">באולם הייצור של רימון בנתניה</span>
+</figcaption>
+<span class="rs-pj__line" aria-hidden="true"></span>
+</figure>
+<figure class="rs-pj__tile ">
+<img src="./assets/5630410b14b5153e8978501ddba2e484.webp" alt="נגרר כתום עם מידוף פתוח, תורן תאורה מורם וגנרטור על היצול" style="object-position: 62% 60%">
+<span class="rs-pj__brk" aria-hidden="true"></span>
+<span class="rs-pj__idx" dir="ltr" aria-hidden="true">06 / 06</span>
+<figcaption class="rs-pj__cap">
+<span class="rs-pj__code"><b dir="ltr">LOGISTICS</b> · לוגיסטיקה</span>
+<strong class="rs-pj__title">נגרר ציוד לוגיסטי</strong>
+<span class="rs-pj__client">מידוף, תורן תאורה וגנרטור על היצול</span>
+</figcaption>
+<span class="rs-pj__line" aria-hidden="true"></span>
+</figure>
+</div>
+</section>
+
+<section aria-label="תהליך העבודה" style="max-width: 1232px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(36px, 4vw, 56px)">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; color: #AF201E"><span dir="ltr" style="font-family: 'Sprinter FS', sans-serif; font-weight: 500; letter-spacing: 0.12em">03</span><span aria-hidden="true" style="width: 28px; height: 1px; background: currentColor; opacity: 0.6"></span>תהליך העבודה</p>
+<h2 style="margin: 0; font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: clamp(32px, 3.8vw, 52px); line-height: 1.1; color: #131414">מהדרישה ועד המסירה, צוות אחד</h2>
+</div>
+<div class="rs-tlw">
+<ol class="rs-tl">
+<li class="rs-tl__step"><span class="rs-tl__node" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17.5" rx="2"></rect><path d="M9 3.5h6v3H9z"></path><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"></path></svg></span><span class="rs-tl__ghost" dir="ltr" aria-hidden="true">01</span><span class="rs-tl__tag" dir="ltr" aria-hidden="true">01 · SPEC</span><h3>אפיון מבצעי</h3><p>מתרגמים את הדרישה המבצעית למפרט הנדסי מדויק.</p></li>
+<li class="rs-tl__step"><span class="rs-tl__node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"></path><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"></path></svg></span><span class="rs-tl__ghost" dir="ltr" aria-hidden="true">02</span><span class="rs-tl__tag" dir="ltr" aria-hidden="true">02 · DESIGN</span><h3>תכנון הנדסי</h3><p>תכנון תלת ממדי של המרכב, האנרגיה והתקשורת.</p></li>
+<li class="rs-tl__step"><span class="rs-tl__node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"></path></svg></span><span class="rs-tl__ghost" dir="ltr" aria-hidden="true">03</span><span class="rs-tl__tag" dir="ltr" aria-hidden="true">03 · BUILD</span><h3>ייצור ואינטגרציה</h3><p>ייצור והרכבה במפעל בנתניה, כולל שילוב מערכות הארגון.</p></li>
+<li class="rs-tl__step"><span class="rs-tl__node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19.5 5.5v6c0 4.6-3.2 8.3-7.5 10-4.3-1.7-7.5-5.4-7.5-10v-6z"></path><path d="m8.5 12 2.5 2.5 4.5-5"></path></svg></span><span class="rs-tl__ghost" dir="ltr" aria-hidden="true">04</span><span class="rs-tl__tag" dir="ltr" aria-hidden="true">04 · DELIVER</span><h3>בדיקות ומסירה</h3><p>בדיקות עמידות, הדרכת צוותים ותמיכה בשטח.</p></li>
+</ol>
+</div>
+</section>
+
+<section aria-label="שאלות נפוצות" style="max-width: 1232px; margin: 0 auto; padding: 0 24px clamp(64px, 8vw, 104px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<div style="flex: 1 1 340px; min-width: 0; position: relative; overflow: hidden; border-radius: 28px; background-color: #AF201E; background-image: url(./assets/08ed964b594ef93fd9ece814e7d22d97.svg); background-size: cover; background-position: center; color: #FFFFFF; padding: clamp(28px, 3.4vw, 44px); display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, 0.85)"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: #FFFFFF; flex: none"></span>שאלות נפוצות</p>
+<h2 style="margin: 0; font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.1; color: #FFFFFF">לפני שמתחילים</h2>
+<p style="margin: 0; max-width: 300px; font-size: 17px; line-height: 1.65; color: rgba(255, 255, 255, 0.9)">התשובות לשאלות שעולות כמעט בכל שיחה ראשונה עם צוות ההנדסה.</p>
+<span class="rs-faq-q" aria-hidden="true" dir="ltr" style="position: absolute; bottom: -44px; left: 2px; font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: 220px; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.28); pointer-events: none">?</span>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px">
+<details class="rs-faq" open="open"><summary><span>האם המערכות עומדות בתקני MIL-STD?</span><span class="rs-faq__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" style="fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p>כן. מערכות האנרגיה שפיתחנו לכיפת ברזל עברו בדיקות עמידות לפי תקני MIL-STD, בהתאם לדרישות רפאל וצבא ארה"ב.</p></details>
+<details class="rs-faq"><summary><span>אפשר לשלב בפלטפורמה מערכות קשר של הארגון?</span><span class="rs-faq__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" style="fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p>כן. בפרויקט פרינס שילבנו את מערכות התקשורת של מוטורולה בפלטפורמה ניידת עם עצמאות אנרגטית מלאה.</p></details>
+</div>
+</section>
+
+<section id="lead" style="background-color: #F4F4F3; background-image: linear-gradient(to bottom, #FFFFFF 0%, rgba(244, 244, 243, 0) 26%), url(./assets/25db2e87c79ab48ac077a1f13d0b743a.svg); background-size: auto, cover; background-position: center bottom; color: #131414; padding: clamp(48px, 6vw, 88px) 24px clamp(64px, 8vw, 112px)">
+<div style="max-width: 1232px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 72px); align-items: center">
+
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; color: #AF201E"><span dir="ltr" style="font-family: 'Sprinter FS', sans-serif; font-weight: 500; letter-spacing: 0.12em">04</span><span aria-hidden="true" style="width: 28px; height: 1px; background: currentColor; opacity: 0.6"></span>שאלון התאמה</p>
+<h2 style="margin: 0; font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: clamp(32px, 3.8vw, 50px); line-height: 1.1; color: #131414">יש לכם דרישה מבצעית?</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3D4043; max-width: 520px">ענו על ארבע שאלות קצרות, וצוות ההנדסה של רימון יחזור אליכם עם כיוון טכני ראשוני ולוח זמנים משוער.</p>
+<div aria-hidden="true" dir="ltr" style="width: clamp(240px, 80%, 460px); margin-top: 8px; align-self: flex-start">
+<svg viewBox="50 -34 400 266" width="100%" style="display: block">
+<line x1="50" y1="226" x2="450" y2="226" style="stroke: #6E7275; stroke-opacity: 0.35; stroke-width: 1; stroke-dasharray: 2 6"></line>
+<g style="animation: rsBob 3.2s ease-in-out infinite">
+<line x1="94" y1="-2" x2="146" y2="-2" style="stroke: #6E7275; stroke-width: 1.5"></line>
+<ellipse cx="94" cy="-7" rx="13" ry="2.5" style="fill: none; stroke: #6E7275; stroke-width: 1.2"></ellipse>
+<ellipse cx="146" cy="-7" rx="13" ry="2.5" style="fill: none; stroke: #6E7275; stroke-width: 1.2"></ellipse>
+<line x1="94" y1="-7" x2="94" y2="-2" style="stroke: #6E7275; stroke-width: 1.2"></line>
+<line x1="146" y1="-7" x2="146" y2="-2" style="stroke: #6E7275; stroke-width: 1.2"></line>
+<rect x="110" y="-6" width="20" height="10" rx="3" style="fill: #F4F4F3; stroke: #6E7275; stroke-width: 1.5"></rect>
+<circle cx="120" cy="1" r="1.8" style="fill: #AF201E; animation: rsBlink 1.2s ease-in-out infinite"></circle>
+<line x1="114" y1="4" x2="110" y2="10" style="stroke: #6E7275; stroke-width: 1.2"></line>
+<line x1="126" y1="4" x2="130" y2="10" style="stroke: #6E7275; stroke-width: 1.2"></line>
+</g>
+<g style="animation: rsWaves 9s linear infinite">
+<path d="M346.1 1.1 A22 22 0 0 1 346.1 34.9" style="fill: none; stroke: #AF201E; stroke-width: 1.6; stroke-linecap: round; animation: rsWave 2.4s ease-in-out infinite both"></path>
+<path d="M355.1 -9.6 A36 36 0 0 1 355.1 45.6" style="fill: none; stroke: #AF201E; stroke-width: 1.6; stroke-linecap: round; animation: rsWave 2.4s ease-in-out 0.4s infinite both"></path>
+<path d="M364.1 -20.3 A50 50 0 0 1 364.1 56.3" style="fill: none; stroke: #AF201E; stroke-width: 1.6; stroke-linecap: round; animation: rsWave 2.4s ease-in-out 0.8s infinite both"></path>
+<path d="M317.9 1.1 A22 22 0 0 0 317.9 34.9" style="fill: none; stroke: #AF201E; stroke-width: 1.6; stroke-linecap: round; animation: rsWave 2.4s ease-in-out infinite both"></path>
+<path d="M308.9 -9.6 A36 36 0 0 0 308.9 45.6" style="fill: none; stroke: #AF201E; stroke-width: 1.6; stroke-linecap: round; animation: rsWave 2.4s ease-in-out 0.4s infinite both"></path>
+<path d="M299.9 -20.3 A50 50 0 0 0 299.9 56.3" style="fill: none; stroke: #AF201E; stroke-width: 1.6; stroke-linecap: round; animation: rsWave 2.4s ease-in-out 0.8s infinite both"></path>
+</g>
+<g style="animation: rsMastB 9s cubic-bezier(0.45, 0, 0.2, 1) infinite">
+<rect x="330" y="22" width="4" height="34" style="fill: #F4F4F3; stroke: #6E7275; stroke-width: 1.4"></rect>
+<rect x="316" y="12" width="32" height="8" rx="2" style="fill: #F4F4F3; stroke: #6E7275; stroke-width: 1.5"></rect>
+<circle cx="332" cy="16" r="1.8" style="fill: #AF201E"></circle>
+</g>
+<g style="animation: rsMastA 9s cubic-bezier(0.45, 0, 0.2, 1) infinite">
+<rect x="328" y="48" width="8" height="34" style="fill: #F4F4F3; stroke: #6E7275; stroke-width: 1.4"></rect>
+</g>
+<rect x="326" y="78" width="12" height="54" style="fill: #F4F4F3; stroke: #6E7275; stroke-width: 1.5"></rect>
+<rect x="316" y="128" width="32" height="12" rx="2" style="fill: #F4F4F3; stroke: #6E7275; stroke-width: 1.5"></rect>
+<line x1="392" y1="18" x2="392" y2="140" style="stroke: #AF201E; stroke-opacity: 0.7; stroke-width: 1; stroke-dasharray: 3 3"></line>
+<line x1="386" y1="18" x2="398" y2="18" style="stroke: #AF201E; stroke-opacity: 0.7; stroke-width: 1"></line>
+<line x1="386" y1="140" x2="398" y2="140" style="stroke: #AF201E; stroke-opacity: 0.7; stroke-width: 1"></line>
+<text x="402" y="84" style="fill: #AF201E; font-family: 'Sprinter FS', sans-serif; font-size: 13px; letter-spacing: 0.06em">10 m</text>
+<rect x="120" y="140" width="260" height="60" rx="6" style="fill: #F4F4F3; stroke: #6E7275; stroke-width: 1.6"></rect>
+<line x1="140" y1="152" x2="140" y2="188" style="stroke: #6E7275; stroke-opacity: 0.7; stroke-width: 1.2"></line>
+<line x1="148" y1="152" x2="148" y2="188" style="stroke: #6E7275; stroke-opacity: 0.7; stroke-width: 1.2"></line>
+<line x1="156" y1="152" x2="156" y2="188" style="stroke: #6E7275; stroke-opacity: 0.7; stroke-width: 1.2"></line>
+<line x1="164" y1="152" x2="164" y2="188" style="stroke: #6E7275; stroke-opacity: 0.7; stroke-width: 1.2"></line>
+<line x1="172" y1="152" x2="172" y2="188" style="stroke: #6E7275; stroke-opacity: 0.7; stroke-width: 1.2"></line>
+<line x1="180" y1="152" x2="180" y2="188" style="stroke: #6E7275; stroke-opacity: 0.7; stroke-width: 1.2"></line>
+<line x1="188" y1="152" x2="188" y2="188" style="stroke: #6E7275; stroke-opacity: 0.7; stroke-width: 1.2"></line>
+<rect x="212" y="150" width="70" height="42" rx="3" style="fill: none; stroke: #6E7275; stroke-opacity: 0.8; stroke-width: 1.2"></rect>
+<line x1="272" y1="166" x2="272" y2="176" style="stroke: #6E7275; stroke-width: 1.4"></line>
+<rect x="298" y="152" width="64" height="22" rx="3" style="fill: none; stroke: #6E7275; stroke-opacity: 0.8; stroke-width: 1.2"></rect>
+<circle cx="310" cy="163" r="3" style="fill: #AF201E; animation: rsBlink 1.6s ease-in-out infinite"></circle>
+<circle cx="322" cy="163" r="3" style="fill: #AF201E; animation: rsBlink 1.6s ease-in-out 0.4s infinite"></circle>
+<circle cx="334" cy="163" r="3" style="fill: #6E7275; opacity: 0.6"></circle>
+<line x1="344" y1="160" x2="354" y2="160" style="stroke: #6E7275; stroke-opacity: 0.6; stroke-width: 1.2"></line>
+<line x1="344" y1="166" x2="354" y2="166" style="stroke: #6E7275; stroke-opacity: 0.6; stroke-width: 1.2"></line>
+<circle cx="150" cy="134" r="4" style="fill: #AF201E; animation: rsBlink 1s ease-in-out infinite"></circle>
+<line x1="150" y1="138" x2="150" y2="140" style="stroke: #6E7275; stroke-width: 1.4"></line>
+<line x1="120" y1="186" x2="74" y2="200" style="stroke: #6E7275; stroke-width: 1.6"></line>
+<circle cx="70" cy="202" r="4" style="fill: none; stroke: #6E7275; stroke-width: 1.4"></circle>
+<line x1="134" y1="200" x2="130" y2="224" style="stroke: #6E7275; stroke-width: 1.6"></line>
+<rect x="122" y="223" width="16" height="3" style="fill: #6E7275"></rect>
+<line x1="366" y1="200" x2="370" y2="224" style="stroke: #6E7275; stroke-width: 1.6"></line>
+<rect x="362" y="223" width="16" height="3" style="fill: #6E7275"></rect>
+<circle cx="208" cy="210" r="16" style="fill: #F4F4F3; stroke: #6E7275; stroke-width: 1.6"></circle>
+<circle cx="208" cy="210" r="5" style="fill: none; stroke: #6E7275; stroke-width: 1.2"></circle>
+<circle cx="292" cy="210" r="16" style="fill: #F4F4F3; stroke: #6E7275; stroke-width: 1.6"></circle>
+<circle cx="292" cy="210" r="5" style="fill: none; stroke: #6E7275; stroke-width: 1.2"></circle>
+</svg>
+</div>
+<p style="margin: 0; font-size: 15px; color: #5F6366">מעדיפים לדבר? <a href="tel:098851213" dir="ltr" style="color: #131414; font-weight: 500">09-885-1213</a></p>
+</div>
+
+<div style="flex: 1 1 400px; min-width: 0">
+<form onSubmit="{{submit}}" style="background: #FFFFFF; border-radius: 24px; padding: clamp(22px, 3vw, 32px); border: 1px solid #E6E5E5; box-shadow: 0 2px 4px rgba(19, 20, 20, 0.04), 0 32px 64px -30px rgba(19, 20, 20, 0.3); display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<p style="margin: 0; font-weight: 500; font-size: 15px; color: #131414">שאלון התאמה קצר</p>
+<span aria-live="polite" style="font-size: 13px; color: #5F6366">{{stepLabel}}</span>
+</div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="4">
+<span style="display: block; height: 4px; border-radius: 4px; background: {{b.color}}"></span>
+</sc-for>
+</div>
+
+<sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<legend style="padding: 0; margin: 0 0 4px; font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: 22px; line-height: 1.3; color: #131414">איזה פתרון אתם מחפשים?</legend>
+<p style="margin: 0; font-size: 14px; color: #5F6366">בחרו את האפשרות הקרובה ביותר.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 10px">
+<sc-for list="{{q1}}" as="o" hint-placeholder-count="5">
+<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; border: 1px solid {{o.border}}; background: {{o.bg}}; border-radius: 14px; font-family: inherit; font-size: 15px; color: #131414; text-align: right; cursor: pointer"><span style="width: 18px; height: 18px; border-radius: 50%; border: 2px solid {{o.ring}}; box-shadow: inset 0 0 0 3px #FFFFFF; background: {{o.dot}}; flex: none; box-sizing: border-box"></span>{{o.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+</sc-if>
+
+<sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<legend style="padding: 0; margin: 0 0 4px; font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: 22px; line-height: 1.3; color: #131414">איפה המערכת תפעל?</legend>
+<p style="margin: 0; font-size: 14px; color: #5F6366">הסביבה קובעת את המרכב, האנרגיה וההגנה.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 10px">
+<sc-for list="{{q2}}" as="o" hint-placeholder-count="4">
+<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; border: 1px solid {{o.border}}; background: {{o.bg}}; border-radius: 14px; font-family: inherit; font-size: 15px; color: #131414; text-align: right; cursor: pointer"><span style="width: 18px; height: 18px; border-radius: 50%; border: 2px solid {{o.ring}}; box-shadow: inset 0 0 0 3px #FFFFFF; background: {{o.dot}}; flex: none; box-sizing: border-box"></span>{{o.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+</sc-if>
+
+<sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<legend style="padding: 0; margin: 0 0 4px; font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: 22px; line-height: 1.3; color: #131414">מה ההיקף ולוח הזמנים?</legend>
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #131414">כמה יחידות נדרשות?</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 10px">
+<sc-for list="{{q3a}}" as="o" hint-placeholder-count="3">
+<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; border: 1px solid {{o.border}}; background: {{o.bg}}; border-radius: 14px; font-family: inherit; font-size: 15px; color: #131414; text-align: right; cursor: pointer"><span style="width: 18px; height: 18px; border-radius: 50%; border: 2px solid {{o.ring}}; box-shadow: inset 0 0 0 3px #FFFFFF; background: {{o.dot}}; flex: none; box-sizing: border-box"></span>{{o.label}}</button>
+</sc-for>
+</div>
+<p style="margin: 4px 0 0; font-size: 14px; font-weight: 500; color: #131414">מתי הפתרון נדרש?</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 10px">
+<sc-for list="{{q3b}}" as="o" hint-placeholder-count="4">
+<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; border: 1px solid {{o.border}}; background: {{o.bg}}; border-radius: 14px; font-family: inherit; font-size: 15px; color: #131414; text-align: right; cursor: pointer"><span style="width: 18px; height: 18px; border-radius: 50%; border: 2px solid {{o.ring}}; box-shadow: inset 0 0 0 3px #FFFFFF; background: {{o.dot}}; flex: none; box-sizing: border-box"></span>{{o.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+</sc-if>
+
+<sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<legend style="padding: 0; margin: 0 0 4px; font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: 22px; line-height: 1.3; color: #131414">לאן לשלוח את הכיוון הטכני?</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="lp-name" style="font-size: 14px; font-weight: 500">שם מלא</label><input id="lp-name" name="name" autocomplete="name" required="required" style="min-height: 48px; padding: 0 14px; border: 1px solid #D2D2D2; border-radius: 12px; font-family: inherit; font-size: 16px; color: #131414; background: #FFFFFF; box-sizing: border-box; width: 100%"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="lp-org" style="font-size: 14px; font-weight: 500">ארגון או יחידה</label><input id="lp-org" name="org" autocomplete="organization" style="min-height: 48px; padding: 0 14px; border: 1px solid #D2D2D2; border-radius: 12px; font-family: inherit; font-size: 16px; color: #131414; background: #FFFFFF; box-sizing: border-box; width: 100%"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="lp-phone" style="font-size: 14px; font-weight: 500">טלפון</label><input id="lp-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" required="required" style="min-height: 48px; padding: 0 14px; border: 1px solid #D2D2D2; border-radius: 12px; font-family: inherit; font-size: 16px; color: #131414; background: #FFFFFF; box-sizing: border-box; width: 100%; text-align: right"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="lp-email" style="font-size: 14px; font-weight: 500">אימייל</label><input id="lp-email" name="email" type="email" autocomplete="email" dir="ltr" style="min-height: 48px; padding: 0 14px; border: 1px solid #D2D2D2; border-radius: 12px; font-family: inherit; font-size: 16px; color: #131414; background: #FFFFFF; box-sizing: border-box; width: 100%; text-align: right"></div>
+</div>
+<label for="lp-privacy" style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #5F6366; line-height: 1.55; cursor: pointer"><input id="lp-privacy" name="privacy" type="checkbox" required="required" style="width: 18px; height: 18px; margin: 2px 0 0; accent-color: #AF201E; flex: none"><span>קראתי ואישרתי את <a href="#privacy">מדיניות הפרטיות</a> ואת השימוש בפרטים לצורך חזרה אליי</span></label>
+</fieldset>
+</sc-if>
+
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Sprinter FS', sans-serif; font-weight: 500; font-size: 24px; line-height: 1.3">תודה, הפרטים התקבלו</p>
+<p style="margin: 0; font-size: 15px; color: #5F6366">צוות ההנדסה של רימון יחזור אליכם בהקדם עם כיוון טכני ראשוני.</p>
+<dl style="margin: 4px 0 0; padding: 16px; background: #F5F5F5; border-radius: 14px; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 14px">
+<sc-for list="{{summary}}" as="r" hint-placeholder-count="4">
+<dt style="color: #5F6366">{{r.k}}</dt>
+<dd style="margin: 0; color: #131414; font-weight: 500">{{r.v}}</dd>
+</sc-for>
+</dl>
+</div>
+</sc-if>
+
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<sc-if value="{{showBack}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{back}}" style="min-height: 50px; padding: 0 22px; border: 1px solid #D2D2D2; background: #FFFFFF; color: #131414; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">הקודם</button>
+</sc-if>
+<sc-if value="{{showNext}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{next}}" disabled="{{nextDisabled}}" style="flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 26px; border: 0; background: #AF201E; color: #FFFFFF; border-radius: 999px; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer; opacity: {{nextOpacity}}">הבא<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+</sc-if>
+<sc-if value="{{showSubmit}}" hint-placeholder-val="{{ false }}">
+<button type="submit" style="flex: 1 1 auto; min-height: 50px; padding: 0 26px; border: 0; background: #AF201E; color: #FFFFFF; border-radius: 999px; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer">שליחה לצוות ההנדסה</button>
+</sc-if>
+</div>
+</form>
+</div>
+
+</div>
+</section>
+
+<footer style="max-width: 1232px; margin: 0 auto; padding: 32px 24px 40px; border-top: 1px solid #ECECEC; max-width: none; padding-inline: max(24px, calc((100% - 1232px) / 2)); box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 40px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<img src="./assets/2c69201aba45b22762e03d7b14650e62.webp" alt="רימון" style="height: 32px; width: auto; display: block">
+<p style="margin: 0; font-size: 14px; color: #5F6366">פיתוח, ייבוא וייצור פלטפורמות רב תכליתיות. חלק מקבוצת T3 Defense.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: #5F6366"><span>המלאכה 10, אזור התעשייה החדש, נתניה</span><span dir="ltr">info@rimon1.co.il</span></div>
+<div style="flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 20px; border-top: 1px solid #E3E3E3; font-size: 13px; color: #5F6366"><span>© 2026 ב. רימון סוכנויות בע"מ</span><span style="display: flex; gap: 16px"><a href="#privacy" id="privacy" style="color: #5F6366">מדיניות פרטיות</a><a href="#a11y" style="color: #5F6366">הצהרת נגישות</a></span></div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5130}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { step: 0, solution: '', env: '', units: '', time: '', done: false, pj: 0, paused: false };
+}
+renderVals() {
+var s = this.state;
+var self = this;
+var PJ = [
+{ code: 'PRINCE', title: 'תחנת ממסר סלולרית ניידת', client: 'מוטורולה, עבור משרד הביטחון וצה"ל', challenge: 'ניידות מרבית לצד יציבות מבנית, הרמת אנטנות כבדות לגובה ועצמאות אנרגטית לאורך זמן.', solution: "תורן חשמלי ייעודי לגובה 10 מ' ומערכת אנרגיה היברידית עם בקרה וניהול מתחים.", src: './assets/d2f2bd795c15bb51dec46cae5c2e1416.webp', alt: 'תחנת ממסר סלולרית ניידת עם תורן מורם, במחנה שטח פתוח', pos: '50% 30%' },
+{ code: 'IRON DOME', title: 'מערכות אנרגיה לכיפת ברזל', client: 'רפאל וצבא ארה"ב', challenge: 'מערכות אנרגיה שעומדות בדרישות MIL-STD של רפאל וצבא ארה"ב.', solution: 'הסבה הנדסית של גנרטורים למערכות אנרגיה צבאיות, עם הפעלה אוטומטית.', src: './assets/e8d75146b088ebb3f26feb3bafba6d54.webp', alt: 'סוללת כיפת ברזל בשטח', pos: '50% 50%' },
+{ code: 'C2', title: 'גרור חפ"ק ותצפית טקטית', client: 'התעשייה האווירית', challenge: 'מערך תצפית וקשר שצריך לפעול עצמאית בשטח.', solution: 'פלטפורמת פיקוד ושליטה קומפקטית עם שני תרנים טלסקופיים.', src: './assets/a7ae3edf188fadfece353ac9aebf3214.webp', alt: 'גרור חפ"ק ביטחון צהוב עם לוגו התעשייה האווירית, תריס גלילה ושני תרנים טלסקופיים', pos: '72% 50%' }
+];
+var POS = [
+{ x: '0%', y: '0%', r: '0deg', s: 1, b: 1 },
+{ x: '-9%', y: '-4%', r: '-5deg', s: 0.93, b: 0.9 },
+{ x: '9%', y: '-7%', r: '6deg', s: 0.86, b: 0.8 }
+];
+var pjN = PJ.length;
+var at = s.pj % pjN;
+function pad(v) { return (v < 10 ? '0' : '') + v; }
+var cards = PJ.map(function (p, i) {
+var rel = (i - at + pjN) % pjN;
+var q = POS[Math.min(rel, 2)];
+return { src: p.src, alt: p.alt, pos: p.pos, code: p.code, title: p.title, client: p.client, transform: 'translate(' + q.x + ', ' + q.y + ') rotate(' + q.r + ') scale(' + q.s + ')', bright: q.b, z: 10 - rel, front: rel === 0 ? 1 : 0, hidden: rel !== 0 };
+});
+var pjDots = PJ.map(function (p, i) {
+var on = i === at;
+return {
+code: p.code,
+title: p.title,
+cur: on ? 'true' : 'false',
+pick: function () { self.setState({ pj: i }); },
+onEnd: function () { if (on) { self.setState({ pj: (at + 1) % pjN }); } },
+border: on ? 'rgba(175, 32, 30, 0.5)' : '#E3E2E2',
+bg: on ? '#FBEDED' : '#FFFFFF',
+color: on ? '#AF201E' : '#5F6366',
+scale: on ? 1 : 0,
+anim: on ? 'rsFill 5s linear both' : 'none'
+};
+});
+function opts(key, list) {
+return list.map(function (label) {
+var on = s[key] === label;
+return {
+label: label,
+on: on,
+pick: function () { var o = {}; o[key] = label; self.setState(o); },
+border: on ? '#AF201E' : '#DCDCDC',
+bg: on ? '#FBEDED' : '#FFFFFF',
+ring: on ? '#AF201E' : '#A8A8A8',
+dot: on ? '#AF201E' : '#FFFFFF'
+};
+});
+}
+var can = [!!s.solution, !!s.env, !!(s.units && s.time), true][s.step];
+return {
+cards: cards,
+pjDots: pjDots,
+pj: PJ[at],
+pjNum: pad(at + 1),
+pjTotal: pad(pjN),
+pjPlay: s.paused ? 'paused' : 'running',
+deckPause: function () { self.setState({ paused: true }); },
+deckResume: function () { self.setState({ paused: false }); },
+q1: opts('solution', ['פלטפורמה להטסת רחפנים', 'תחנת תקשורת ניידת', 'מערכת אנרגיה וגנרטורים', 'מתחם פיקוד ושליטה', 'פתרון אחר']),
+q2: opts('env', ['שטח פתוח ותנאי מדבר', 'בסיס או מתקן קבוע', 'מעבר תדיר בין אתרים', 'סביבה ימית או חוף']),
+q3a: opts('units', ['יחידה אחת', '2 עד 5', '6 ומעלה']),
+q3b: opts('time', ['תוך 3 חודשים', '3 עד 6 חודשים', 'יותר מחצי שנה', 'עדיין בשלב אפיון']),
+s1: !s.done && s.step === 0,
+s2: !s.done && s.step === 1,
+s3: !s.done && s.step === 2,
+s4: !s.done && s.step === 3,
+done: s.done,
+showBack: !s.done && s.step > 0,
+showNext: !s.done && s.step < 3,
+showSubmit: !s.done && s.step === 3,
+nextDisabled: !can,
+nextOpacity: can ? '1' : '0.45',
+next: function () { if (can) { self.setState({ step: s.step + 1 }); } },
+back: function () { self.setState({ step: Math.max(0, s.step - 1) }); },
+submit: function (e) { if (e && e.preventDefault) { e.preventDefault(); } self.setState({ done: true }); },
+stepLabel: s.done ? 'הושלם' : 'שלב ' + (s.step + 1) + ' מתוך 4',
+bars: [0, 1, 2, 3].map(function (i) { return { color: (s.done || i <= s.step) ? '#AF201E' : '#E3E3E3' }; }),
+summary: [
+{ k: 'פתרון', v: s.solution },
+{ k: 'סביבה', v: s.env },
+{ k: 'יחידות', v: s.units },
+{ k: 'לוח זמנים', v: s.time }
+]
+};
+}
+}
+</script>
+</body>
+</html>

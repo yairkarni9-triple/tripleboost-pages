@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הצעה לטסרה</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* House style (TripleBoost strategy decks): black hero + alternating white/gray numbered sections, one purple accent. Single fixed look in both themes. */
+  :root {
+    --purple: #605FFB;
+    --purple-light: rgba(96,95,251,0.10);
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-light: #f7f7fd;
+    --gray-mid: #e2e2f0;
+    --gray-text: #62627a;
+    --amber: #9a5418;
+    --font: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--white); color: var(--black); direction: rtl; overflow-x: hidden; font-size: 15px; }
+
+  .progress-bar { position: fixed; top: env(safe-area-inset-top, 0px); right: 0; height: 4px; background: var(--purple); z-index: 1000; width: 0%; transition: width 0.15s linear; }
+  .nav-dots { position: fixed; left: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 999; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gray-mid); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+  .nav-dot.active { background: var(--purple); transform: scale(1.5); }
+
+  .hero { background: var(--black); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-block: 110px 90px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 65% 55% at 50% 45%, rgba(96,95,251,0.22) 0%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-block; background: var(--purple); color: var(--white); font-size: 12px; font-weight: 700; letter-spacing: 2.5px; padding: 7px 20px; border-radius: 2px; margin-bottom: 30px; position: relative; }
+  .hero h1 { color: var(--white); font-size: clamp(34px, 5.5vw, 66px); font-weight: 900; line-height: 1.1; max-width: 860px; position: relative; margin-bottom: 18px; text-wrap: balance; }
+  .hero h1 span { color: var(--purple); }
+  .hero-sub { color: rgba(255,255,255,0.6); font-size: clamp(15px, 1.8vw, 18px); max-width: 640px; line-height: 1.7; position: relative; margin-bottom: 40px; }
+  .hero-chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; position: relative; }
+  .hero-chip { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.7); font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 20px; }
+
+  .sec { display: flex; justify-content: center; padding-block: 90px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .sec.white { background: var(--white); }
+  .sec.gray  { background: var(--gray-light); }
+
+  .inner { max-width: 880px; width: 100%; display: grid; grid-template-columns: 90px 1fr; gap: 48px; align-items: start; }
+  .inner > div:last-child { min-width: 0; }
+  .left-col { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 8px; }
+  .big-num { font-size: clamp(80px, 11vw, 130px); font-weight: 900; color: var(--purple); line-height: 1; opacity: 0.13; user-select: none; }
+  .badge { background: var(--purple); color: var(--white); font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 5px 12px; border-radius: 20px; white-space: nowrap; text-align: center; }
+  .badge.amber { background: var(--amber); }
+
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: 3px; color: var(--purple); margin-bottom: 8px; }
+  .tag.amber { color: var(--amber); }
+  .title { font-size: clamp(26px, 4vw, 42px); font-weight: 900; line-height: 1.15; margin-bottom: 10px; text-wrap: balance; }
+  .title span { color: var(--purple); }
+  .title.dark-txt { color: var(--white); }
+  .micro { font-size: 14.5px; color: var(--gray-text); line-height: 1.7; margin-bottom: 26px; max-width: 620px; }
+  .micro.light { color: rgba(255,255,255,0.6); }
+  .sub-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--gray-text); margin: 30px 0 12px; }
+  .sub-label.light { color: rgba(255,255,255,0.45); }
+
+  .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cards-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .card { border-radius: 14px; padding: 18px 20px; min-width: 0; }
+  .card.purple { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.25); }
+  .card.light  { background: var(--gray-light); border: 1.5px solid var(--gray-mid); }
+  .sec.gray .card.light { background: var(--white); }
+  .card-title { font-size: 14.5px; font-weight: 800; color: var(--black); margin-bottom: 5px; }
+  .card-desc  { font-size: 13px; color: var(--gray-text); line-height: 1.6; }
+  .stat { font-size: 30px; font-weight: 900; color: var(--purple); line-height: 1.1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+
+  .funnel { display: flex; flex-direction: column; gap: 3px; }
+  .funnel-step { border-radius: 10px; padding: 14px 20px; display: flex; align-items: center; gap: 14px; }
+  .funnel-step.s1 { background: #f0f0ff; border: 1px solid rgba(96,95,251,0.2); }
+  .funnel-step.s2 { background: #f0f4ff; border: 1px solid rgba(96,95,251,0.15); margin: 0 12px; }
+  .funnel-step.s3 { background: #f0f7ff; border: 1px solid rgba(96,95,251,0.12); margin: 0 24px; }
+  .funnel-step.s4 { background: linear-gradient(135deg,#605FFB,#4b4ae8); margin: 0 36px; }
+  .funnel-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--purple); color: var(--white); font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .funnel-step.s4 .funnel-icon { background: var(--white); color: var(--purple); }
+  .funnel-text { font-size: 14.5px; font-weight: 800; }
+  .funnel-sub  { font-size: 12.5px; color: var(--gray-text); line-height: 1.5; }
+  .funnel-step.s4 .funnel-text { color: var(--white); }
+  .funnel-step.s4 .funnel-sub  { color: rgba(255,255,255,0.75); }
+
+  .check-list { display: flex; flex-direction: column; gap: 9px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.55; }
+  .check::before { content: '✓'; flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px; background: var(--purple); color: var(--white); font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .check.light { color: rgba(255,255,255,0.8); }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .compare-col { border-radius: 14px; padding: 20px; min-width: 0; }
+  .compare-col.a { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.3); }
+  .compare-col.b { background: var(--white); border: 1.5px solid var(--gray-mid); }
+  .sec.white .compare-col.b { background: var(--gray-light); }
+  .col-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; margin-bottom: 10px; color: var(--purple); }
+  .col-label.muted { color: var(--gray-text); }
+  .col-main { font-size: 17px; font-weight: 900; line-height: 1.4; margin-bottom: 10px; }
+  .compare-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .compare-col li { font-size: 13px; color: var(--gray-text); display: flex; align-items: flex-start; gap: 7px; line-height: 1.5; }
+  .compare-col li::before { content: '+'; color: var(--purple); font-weight: 900; flex-shrink: 0; }
+
+  .ev-when { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: var(--amber); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+  .ev-angle { font-size: 13px; line-height: 1.55; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--gray-mid); }
+  .ev-angle b { color: var(--purple); }
+
+  .kw { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kw span { font-size: 12.5px; padding: 5px 11px; border-radius: 16px; background: var(--white); border: 1px solid var(--gray-mid); }
+  .sec.white .kw span { background: var(--gray-light); }
+
+  /* month calendar */
+  .month { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+  .wk { background: var(--white); border: 1.5px solid var(--gray-mid); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .sec.white .wk { background: var(--gray-light); }
+  .wk-head { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: var(--gray-text); margin-bottom: 2px; }
+  .slot { font-size: 12.5px; line-height: 1.45; border-radius: 8px; padding: 7px 9px; background: var(--white); border: 1px solid var(--gray-mid); }
+  .slot b { display: block; font-size: 10.5px; letter-spacing: 1px; color: var(--gray-text); font-weight: 700; }
+  .slot.rt { background: #fbf2ea; border-color: #e9cdb2; }
+  .slot.rt b { color: var(--amber); }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; font-size: 12.5px; color: var(--gray-text); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-left: 6px; vertical-align: middle; border: 1px solid var(--gray-mid); background: var(--white); }
+  .legend i.rt { background: #fbf2ea; border-color: #e9cdb2; }
+
+  .table-wrap { overflow-x: auto; border-radius: 14px; border: 1.5px solid var(--gray-mid); background: var(--white); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 520px; }
+  th { text-align: right; font-size: 11px; letter-spacing: 1.5px; color: var(--gray-text); font-weight: 700; padding: 12px 16px; background: var(--gray-light); border-bottom: 1.5px solid var(--gray-mid); }
+  td { padding: 11px 16px; border-bottom: 1px solid var(--gray-mid); line-height: 1.5; vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
+  td .s { display: block; font-size: 12px; color: var(--gray-text); }
+  tr.total td { background: #f0f0ff; font-weight: 900; }
+  tr.sub td { background: var(--gray-light); font-weight: 800; }
+  .strike { text-decoration: line-through; color: var(--gray-text); font-weight: 500; margin-left: 8px; }
+
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--purple-light); border: 1px solid rgba(96,95,251,0.2); color: var(--purple); font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; margin-top: 16px; line-height: 1.5; }
+
+  .timeline { display: flex; flex-direction: column; border-right: 2px solid var(--gray-mid); margin-right: 8px; }
+  .tl-item { position: relative; padding: 0 26px 22px 0; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before { content: ''; position: absolute; right: -8px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 3px solid var(--purple); }
+  .tl-when { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--purple); margin-bottom: 4px; }
+  .tl-what { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .tl-desc { font-size: 13px; color: var(--gray-text); line-height: 1.6; }
+
+  .action-sec { background: var(--black); display: flex; justify-content: center; padding-block: 100px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); position: relative; overflow: hidden; }
+  .action-sec::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(96,95,251,0.15) 0%, transparent 70%); pointer-events: none; }
+  .action-inner { max-width: 720px; width: 100%; position: relative; }
+
+  .fade-in { transition: transform 0.6s ease; }
+  .js .fade-in:not(.visible) { transform: translateY(16px); }
+  @media (prefers-reduced-motion: reduce) { .fade-in { transition: none; } .js .fade-in:not(.visible) { transform: none; } }
+
+  footer { background: var(--black); border-top: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.4); text-align: center; padding-block: 28px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font-size: 13px; }
+
+  @media (max-width: 760px) {
+    .inner { grid-template-columns: 1fr; gap: 16px; }
+    .left-col { flex-direction: row; }
+    .big-num { font-size: 52px; }
+    .compare, .cards-grid, .cards-grid.three { grid-template-columns: 1fr; }
+    .month { grid-template-columns: 1fr 1fr; }
+    .funnel-step.s2, .funnel-step.s3, .funnel-step.s4 { margin: 0; }
+    .nav-dots { display: none; }
+    .sec { padding-block: 64px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav-dots" id="navDots" aria-label="ניווט בין פרקים"></nav>
+
+<!-- HERO -->
+<section data-index="0" class="hero">
+  <div class="hero-badge">TESSERA × TRIPLEBOOST</div>
+  <h1>שלושה שירותים<br><span>מערך שיווק אחד</span></h1>
+  <p class="hero-sub">שיווק בזמן אמת שמגיב לאירועים ביטחוניים בעולם, סושיאל שוטף שמתוכנן חודש מראש, ופנייה יזומה שמביאה לשולחן בדיוק את החברות שאתם רוצים לעבוד איתן.</p>
+  <div class="hero-chips">
+    <div class="hero-chip">שיווק בזמן אמת · 6 סרטונים בחודש</div>
+    <div class="hero-chip">YouTube מתעדכן לפי המצב הביטחוני</div>
+    <div class="hero-chip">סושיאל שוטף · LinkedIn + X</div>
+    <div class="hero-chip">Cold Outreach · לידים לשולחן</div>
+  </div>
+</section>
+
+<!-- 1 — שיווק בזמן אמת -->
+<section data-index="1" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">1</div><div class="badge amber">שירות 1</div></div>
+    <div class="fade-in">
+      <div class="tag amber">REAL-TIME MARKETING</div>
+      <div class="title">קורה משהו בעולם<br><span>טסרה מגיבה</span></div>
+      <div class="micro">סוכן בינה סורק אונליין 24/7 את כל האירועים הביטחוניים ברחבי העולם, מגיב אליהם ומקשר אותם לטסרה ולשירות שלה. בערך כל חמישה ימים בוחרים אירוע, בונים לו הקשר ומפיקים סרטון שמראה מה קרה, איפה החולשה, ואיך טסרה הייתה נותנת לזה מענה.</div>
+      <div class="funnel">
+        <div class="funnel-step s1"><div class="funnel-icon">1</div><div><div class="funnel-text">סוכן הבינה סורק 24/7</div><div class="funnel-sub">חדשות, דיווחים רשמיים ורשתות חברתיות, בכל השווקים שמעניינים אתכם</div></div></div>
+        <div class="funnel-step s2"><div class="funnel-icon">2</div><div><div class="funnel-text">שולח עדכון על אירוע רלוונטי</div><div class="funnel-sub">תקציר, מקור, מיקום, ורטיקל, וציון רלוונטיות לשירות של טסרה</div></div></div>
+        <div class="funnel-step s3"><div class="funnel-icon">3</div><div><div class="funnel-text">בוחרים אירוע ובונים הקשר</div><div class="funnel-sub">הזווית, הקישור לטסרה ותסריט קצר. טסרה מאשרת לפני ההפקה</div></div></div>
+        <div class="funnel-step s4"><div class="funnel-icon">4</div><div><div class="funnel-text">סרטון עולה לאוויר</div><div class="funnel-sub">YouTube, LinkedIn ו-X, תוך 48–72 שעות עבודה מהאישור</div></div></div>
+      </div>
+      <div class="sub-label">מה מקבלים בחודש</div>
+      <div class="cards-grid three">
+        <div class="card purple"><div class="stat">6</div><div class="card-title">סרטונים בחודש</div><div class="card-desc">סרטון על אירוע בערך כל חמישה ימים.</div></div>
+        <div class="card light"><div class="stat">24/7</div><div class="card-title">סריקה רציפה</div><div class="card-desc">עדכונים שוטפים על כל אירוע שמתאים לפרופיל של טסרה.</div></div>
+        <div class="card light"><div class="stat">48–72</div><div class="card-title">שעות עבודה</div><div class="card-desc">מאישור האירוע ועד שהסרטון באוויר.</div></div>
+      </div>
+      <div class="sub-label">אירועים מהשבועות האחרונים שהיינו מגיבים עליהם</div>
+      <div class="cards-grid">
+        <div class="card light"><div class="ev-when">17–18.10.2026 · צרפת</div><div class="card-title">מהומות בפריז ובכל צרפת</div><div class="card-desc">יותר מחצי מיליון מפגינים. בנייני עירייה הוצתו, כאלף שוטרים נפצעו ונעצרו מאות.</div><div class="ev-angle"><b>הסרטון:</b> איך מזהים ברשתות התארגנות שמתקרבת לאתר רגיש, ומגינים עליו לפני שהמהומה מגיעה לגדר.</div></div>
+        <div class="card light"><div class="ev-when">אוקטובר 2026 · רוסיה והמפרץ</div><div class="card-title">דאטה סנטרים הפכו למטרה</div><div class="card-desc">דווח על פגיעות של רחפנים בדאטה סנטרים גדולים של Yandex ושל Sberbank, ועל תקיפות של דאטה סנטרים במפרץ הפרסי.</div><div class="ev-angle"><b>הסרטון:</b> למה דאטה סנטר הוא נכס קריטי, ומה אתר בארה"ב או באירופה צריך לבדוק כבר עכשיו.</div></div>
+        <div class="card light"><div class="ev-when">מ-3.10.2026 · הולנד</div><div class="card-title">רחפנים לא מזוהים מעל Eemshaven</div><div class="card-desc">כבר יותר משבועיים מדווחים על רחפנים לא מזוהים מעל הנמל ותחנת הכוח במחוז חרונינגן.</div><div class="ev-angle"><b>הסרטון:</b> זיהוי וסיווג של רחפן מעל מתקן אנרגיה, ומה עושים בדקות הראשונות.</div></div>
+        <div class="card light"><div class="ev-when">2026 · גרמניה</div><div class="card-title">רחפן עם חומר נפץ בשדה תעופה</div><div class="card-desc">רחפן שנשא חומר נפץ נמצא בשדה התעופה בלייפציג, שמשמש לתמיכה באוקראינה.</div><div class="ev-angle"><b>הסרטון:</b> איך שדה תעופה מזהה איום שכבר נחת בתוך הגדר.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 — יוטיוב -->
+<section data-index="2" class="sec gray">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">2</div><div class="badge amber">YouTube</div></div>
+    <div class="fade-in">
+      <div class="tag amber">מוזן משירות 1</div>
+      <div class="title">ערוץ YouTube<br><span>שמתעדכן לפי המצב הביטחוני</span></div>
+      <div class="micro">אנחנו מקימים לכם ערוץ מאפס. סרטוני הזמן האמת הם מה שמזין אותו, כך שהוא מתעדכן לבד כל כמה ימים. המטרה היא שטסרה תהיה הקול המקצועי שמסביר מה קורה ב-Homeland, ב-Civil וב-Industrial Defense.</div>
+      <div class="compare">
+        <div class="compare-col a">
+          <div class="col-label">מה יש בערוץ</div>
+          <div class="col-main">ניתוח של אירועים, מגמות וטכנולוגיות</div>
+          <ul>
+            <li>פירוק של אירוע אמיתי מהעולם והמענה של טסרה</li>
+            <li>חיישנים, רובוטיקה וטכנולוגיות חדשות בתחום</li>
+            <li>מגמות עסקיות באבטחת תשתיות</li>
+          </ul>
+        </div>
+        <div class="compare-col b">
+          <div class="col-label muted">מי צופה</div>
+          <div class="col-main">מי שמחליט, ומי שמשפיע על ההחלטה</div>
+          <ul>
+            <li>COO, CTO ו-CSO של אתרים וקבוצות</li>
+            <li>קב"טים ומנהלי ביטחון</li>
+            <li>אינטגרטורים ושחקנים בתעשייה</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pill">כל סרטון בערוץ משמש גם את המכירות: אפשר לשלוח לינק לפני פגישה או אחריה</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 — סושיאל שוטף -->
+<section data-index="3" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">3</div><div class="badge">שירות 2</div></div>
+    <div class="fade-in">
+      <div class="tag">SOCIAL · LINKEDIN + X</div>
+      <div class="title">סושיאל שוטף<br><span>שמתוכנן חודש מראש</span></div>
+      <div class="micro">שבועיים לפני תחילת כל חודש יושבים יחד ואוספים מה יש לטסרה להגיד. את זה מורידים לרמת הרעיון ובונים ממנו פיד מסודר, שבו רואים מה עולה ומתי. לאורך החודש אנחנו מפרסמים את התכנים ב-LinkedIn וב-X לפי הלוח.</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-when">שבועיים לפני החודש</div><div class="tl-what">פגישת איסוף</div><div class="tl-desc">חידושים, טכנולוגיות, שיטות עבודה, שיתופי פעולה, הצוות, ידע ותוכן ערך. כל מה שאתם יכולים לתת לנו.</div></div>
+        <div class="tl-item"><div class="tl-when">שבוע לפני החודש</div><div class="tl-what">רעיונות ולוח תוכן</div><div class="tl-desc">כל נושא הופך לרעיון לפוסט. אתם מקבלים פיד מסודר לאישור, עם תאריכים, פלטפורמות וטקסטים.</div></div>
+        <div class="tl-item"><div class="tl-when">לאורך החודש</div><div class="tl-what">פרסום</div><div class="tl-desc">2–3 תכנים בשבוע ב-LinkedIn וב-X לפי הלוח שאישרתם. סרטוני הזמן האמת משתלבים בתוך הפיד.</div></div>
+      </div>
+      <div class="sub-label">חודש לדוגמה</div>
+      <div class="month">
+        <div class="wk"><div class="wk-head">שבוע 1</div><div class="slot"><b>LinkedIn</b>שיתוף פעולה חדש</div><div class="slot rt"><b>זמן אמת</b>סרטון על אירוע</div><div class="slot"><b>X</b>נתון מהתחום</div></div>
+        <div class="wk"><div class="wk-head">שבוע 2</div><div class="slot"><b>LinkedIn</b>הכירו את הצוות</div><div class="slot rt"><b>זמן אמת</b>סרטון על אירוע</div><div class="slot"><b>X</b>שרשור על טכנולוגיה</div></div>
+        <div class="wk"><div class="wk-head">שבוע 3</div><div class="slot"><b>LinkedIn</b>איך עובד תרחיש ייחוס</div><div class="slot rt"><b>זמן אמת</b>סרטון על אירוע</div><div class="slot"><b>X</b>תגובה למגמה</div></div>
+        <div class="wk"><div class="wk-head">שבוע 4</div><div class="slot"><b>LinkedIn</b>כנס או תערוכה</div><div class="slot rt"><b>זמן אמת</b>סרטון על אירוע</div><div class="slot"><b>X</b>חיישן חדש בשוק</div></div>
+      </div>
+      <div class="legend"><span><i></i>תוכן מתוכנן (שירות 2)</span><span><i class="rt"></i>סרטון זמן אמת (שירות 1)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 — Cold outreach -->
+<section data-index="4" class="sec gray">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">4</div><div class="badge">שירות 3</div></div>
+    <div class="fade-in">
+      <div class="tag">COLD OUTREACH</div>
+      <div class="title">אתם בוחרים עם מי לעבוד<br><span>אנחנו פותחים את השיחה</span></div>
+      <div class="micro">פנייה יזומה במייל לחברות ספציפיות מאוד שאתם רוצים לעבוד איתן. אנחנו מביאים לשולחן אנשים שמתעניינים, ומשם אתם ממשיכים את השיחה.</div>
+      <div class="funnel">
+        <div class="funnel-step s1"><div class="funnel-icon">1</div><div><div class="funnel-text">לומדים מכם</div><div class="funnel-sub">הלקוחות הקיימים, קהלים שאתם ממליצים עליהם, וכל מידע שיש לכם</div></div></div>
+        <div class="funnel-step s2"><div class="funnel-icon">2</div><div><div class="funnel-text">מאפיינים את קהל היעד</div><div class="funnel-sub">ורטיקל, מדינה, גודל אתר ותפקיד. מגדירים בדיוק למי פונים</div></div></div>
+        <div class="funnel-step s3"><div class="funnel-icon">3</div><div><div class="funnel-text">סורקים את הרשת ושולפים כתובות</div><div class="funnel-sub">במדינות שרלוונטיות לכם, ובודקים שכל כתובת תקינה</div></div></div>
+        <div class="funnel-step s4"><div class="funnel-icon">4</div><div><div class="funnel-text">שולחים בהיקף גדול ומביאים מתעניינים</div><div class="funnel-sub">מייל קצר ואישי מתיבות על שמות אנשים בטסרה, ומי שמגיב עובר אליכם</div></div></div>
+      </div>
+      <div class="sub-label">התשתית</div>
+      <div class="cards-grid">
+        <div class="card purple"><div class="stat">2</div><div class="card-title">דומיינים ייעודיים</div><div class="card-desc">דומיינים נפרדים עם השם של טסרה. הדומיין הרשמי שלכם לא נוגע בשליחה ולא נפגע ממנה.</div></div>
+        <div class="card light"><div class="stat">9</div><div class="card-title">תיבות מייל</div><div class="card-desc">מחולקות בין שני הדומיינים, על שמות אנשים בחברה ועם חתימות מלאות. החימום לוקח כ-3 שבועות לפני השליחה הראשונה.</div></div>
+      </div>
+      <div class="sub-label">לאן מגיעות התשובות</div>
+      <div class="cards-grid">
+        <div class="card light"><div class="card-title">אינבוקס מסודר</div><div class="card-desc">כל התשובות מכל התיבות בתיבה אחת.</div></div>
+        <div class="card light"><div class="card-title">Google Sheets</div><div class="card-desc">גיליון עם הפונה, החברה והתשובה שלו.</div></div>
+        <div class="card light"><div class="card-title">ה-CRM שלכם</div><div class="card-desc">חיבור ישיר למערכת שאתם כבר עובדים איתה.</div></div>
+        <div class="card light"><div class="card-title">קבוצת וואטסאפ</div><div class="card-desc">התראה מיידית לצוות על כל מי שמתעניין.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 — הצעת מחיר -->
+<section data-index="5" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">5</div><div class="badge">השקעה</div></div>
+    <div class="fade-in">
+      <div class="tag">הצעת מחיר</div>
+      <div class="title">16,000 ₪ לחודש<br><span>לכל השירותים</span></div>
+      <div class="micro">המחירים בשקלים, לחודש, לפני מע"מ.</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>שירות</th><th>מה כלול</th><th>חודשי</th></tr></thead>
+          <tbody>
+            <tr><td><b>שיווק בזמן אמת + סושיאל שוטף</b></td><td>סוכן בינה שסורק 24/7 ושולח עדכונים, 6 סרטונים בחודש על אירועים ביטחוניים, הקמת ערוץ YouTube והעלאת הסרטונים אליו. פגישת איסוף חודשית, לוח תוכן ופרסום של 2–3 תכנים בשבוע ב-LinkedIn וב-X.</td><td class="num">9,500 ₪</td></tr>
+            <tr><td><b>Cold Outreach</b></td><td>אפיון קהל, סריקה ואימות כתובות, 2 דומיינים ו-9 תיבות, חימום, כתיבה ושליחה, ניתוב התשובות ודוח שבועי. כל עלויות הטכנולוגיה כלולות.</td><td class="num">6,500 ₪</td></tr>
+            <tr class="total"><td colspan="2">סך הכל לכל השירותים</td><td class="num">16,000 ₪</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 — מה צריך מכם -->
+<section data-index="6" class="action-sec">
+  <div class="action-inner fade-in">
+    <div class="tag">כדי להתחיל</div>
+    <div class="title dark-txt">מה נצטרך<br><span style="color:var(--purple)">מכם</span></div>
+    <div class="micro light">כמה דברים קטנים, וזה מתחיל לעבוד.</div>
+    <div class="check-list">
+      <div class="check light">איש קשר אחד שמאשר תכנים</div>
+      <div class="check light">חומרים קיימים: מצגות, סרטונים, לוגואים ותרחישים שמותר לפרסם</div>
+      <div class="check light">לקוחות קיימים וקהלים מומלצים, כדי לאפיין את הפנייה היזומה</div>
+      <div class="check light">שמות האנשים לתיבות המייל, ואישור שלהם</div>
+      <div class="check light">גישת ניהול ל-LinkedIn ול-X, ובחירה לאן מגיעות התשובות</div>
+    </div>
+  </div>
+</section>
+
+<footer>Tessera × TripleBoost · הצעה ותוכנית שיווק · אוקטובר 2026</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  var progress = document.getElementById('progressBar');
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  });
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.fade-in').forEach(function (el) { obs.observe(el); });
+  } else {
+    document.querySelectorAll('.fade-in').forEach(function (el) { el.classList.add('visible'); });
+  }
+  var sections = document.querySelectorAll('section[data-index]');
+  var nav = document.getElementById('navDots');
+  sections.forEach(function (s, i) {
+    var d = document.createElement('div');
+    d.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', function () { s.scrollIntoView({ behavior: 'smooth' }); });
+    nav.appendChild(d);
+  });
+  var dots = nav.querySelectorAll('.nav-dot');
+  if ('IntersectionObserver' in window) {
+    var dotObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var idx = parseInt(e.target.getAttribute('data-index'), 10);
+          dots.forEach(function (d, i) { d.classList.toggle('active', i === idx); });
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(function (s) { dotObs.observe(s); });
+  }
+</script>
+
+</body>
+</html>

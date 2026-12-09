@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="he">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<title>RT | אסטרטגיית שיווק — Visual Edition</title>
+<style>
+  :root {
+    --navy: #182A5A;
+    --navy-deep: #0d1731;
+    --blue: #5898FF;
+    --blue-soft: #eaf2ff;
+    --ink: #0d1321;
+    --muted: #667085;
+    --line: #dce4f0;
+    --paper: #ffffff;
+    --soft: #f5f7fb;
+    --green: #1f9d65;
+    --orange: #e8902f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    direction: rtl;
+    color: var(--ink);
+    background: var(--paper);
+    overflow-x: hidden;
+  }
+
+  .progress {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 4px;
+    width: 0;
+    z-index: 1200;
+    background: linear-gradient(90deg, var(--blue), #9fc3ff);
+  }
+
+  .nav-dots {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 0;
+    background: #cfd7e6;
+    cursor: pointer;
+    transition: .25s ease;
+  }
+  .nav-dot.active { background: var(--blue); transform: scale(1.55); }
+
+  section { min-height: 100vh; display: flex; align-items: center; position: relative; }
+  .section { padding: 82px 24px; }
+  .white { background: var(--paper); }
+  .soft { background: var(--soft); }
+  .dark { background: var(--navy-deep); color: white; }
+  .navy { background: var(--navy); color: white; }
+
+  .wrap { width: min(1120px, 100%); margin: 0 auto; }
+  .section-grid { display: block; }
+  .rail { display: none; }
+  .rail-label { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: var(--blue); text-transform: uppercase; margin-bottom: 10px; }
+  .rail-title { font-size: 20px; line-height: 1.35; font-weight: 800; color: var(--ink); }
+  .dark .rail-title, .navy .rail-title { color: #fff; }
+  .rail-line { width: 42px; height: 3px; background: var(--blue); margin-top: 18px; border-radius: 9px; }
+
+  .kicker { font-size: clamp(26px, 3.1vw, 40px); font-weight: 950; letter-spacing: -0.5px; line-height: 1.12; color: var(--ink); margin-bottom: 16px; }
+  .dark .kicker, .navy .kicker { color: #fff; }
+  h2 { font-size: clamp(42px, 5.8vw, 72px); line-height: 1.02; font-weight: 950; letter-spacing: -1.8px; margin-bottom: 22px; max-width: 1060px; }
+  h2 span { color: inherit; box-shadow: inset 0 -0.12em 0 rgba(88,152,255,.22); }
+  .lead { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.72; color: var(--ink); max-width: 960px; margin-bottom: 32px; font-weight: 500; }
+  .dark .lead, .navy .lead { color: #fff; }
+  .small-note { font-size: 13px; line-height: 1.65; color: var(--muted); margin-top: 14px; }
+  .dark .small-note, .navy .small-note { color: rgba(255,255,255,.55); }
+
+  .hero {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 18% 25%, rgba(88,152,255,.30), transparent 34%),
+      radial-gradient(circle at 82% 78%, rgba(88,152,255,.18), transparent 30%),
+      linear-gradient(145deg, #081128, #182A5A 58%, #101b3d);
+    color: #fff;
+    overflow: hidden;
+    padding: 64px 24px;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 44px 44px;
+    pointer-events: none;
+  }
+  .hero-inner { width: min(980px, 100%); margin: auto; position: relative; z-index: 2; text-align: center; }
+  .logo-box {
+    display: inline-flex;
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.22);
+    margin-bottom: 30px;
+  }
+  .logo-box img { width: 200px; height: auto; display: block; }
+  .hero .eyebrow { font-size: 13px; letter-spacing: 3px; font-weight: 800; color: #fff; margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(50px, 7vw, 88px); font-weight: 950; line-height: .98; letter-spacing: -2.4px; max-width: 1080px; margin: 0 auto 24px; }
+  .hero h1 span { color: #fff; box-shadow: inset 0 -0.12em 0 rgba(88,152,255,.28); }
+  .hero p { font-size: clamp(18px, 2vw, 22px); line-height: 1.7; color: #fff; max-width: 860px; margin: 0 auto 36px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+  .chip { border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.07); color: #fff; padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+  .scroll-hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-size: 11px; letter-spacing: 2px; color: #fff; z-index: 2; }
+
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+  .card { border: 1px solid var(--line); background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 10px 35px rgba(24,42,90,.04); }
+  .soft .card { background: rgba(255,255,255,.86); }
+  .dark .card, .navy .card { background: rgba(255,255,255,.055); border-color: rgba(255,255,255,.11); box-shadow: none; }
+  .card-title { font-size: 17px; font-weight: 850; margin-bottom: 8px; }
+  .card-desc { font-size: 14px; line-height: 1.7; color: var(--muted); }
+  .dark .card-desc, .navy .card-desc { color: rgba(255,255,255,.58); }
+  .card-icon { width: 42px; height: 42px; display: grid; place-items: center; background: var(--blue-soft); color: var(--navy); border-radius: 12px; margin-bottom: 14px; font-size: 20px; font-weight: 900; }
+  .dark .card-icon, .navy .card-icon { background: rgba(88,152,255,.14); color: #b9d2ff; }
+
+  .social-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 4px; }
+  .social-card { border-radius: 18px; padding: 22px; border: 1px solid var(--line); background: #fff; min-height: 205px; }
+  .social-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .social-logo { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; }
+  .social-name { font-size: 18px; font-weight: 850; }
+  .social-role { font-size: 13px; line-height: 1.65; color: var(--muted); }
+  .social-action { margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.55; font-weight: 650; }
+
+  .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .proof { border-radius: 16px; min-height: 175px; padding: 18px; border: 1px solid var(--line); background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+  .proof strong { font-size: 15px; line-height: 1.45; }
+  .proof p { font-size: 12.5px; line-height: 1.6; color: var(--muted); margin-top: 8px; }
+  .proof-tag { align-self: flex-start; font-size: 10px; font-weight: 800; color: var(--blue); background: var(--blue-soft); padding: 5px 9px; border-radius: 99px; margin-bottom: 16px; }
+
+  .process { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .process-row { display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: start; border: 1px solid rgba(255,255,255,.10); border-radius: 16px; padding: 17px 18px; background: rgba(255,255,255,.045); }
+  .process-num { width: 34px; height: 34px; border-radius: 10px; background: var(--blue); color: #081128; font-size: 14px; font-weight: 900; display: grid; place-items: center; }
+  .process-title { font-size: 15px; font-weight: 850; margin-bottom: 4px; }
+  .process-desc { font-size: 13.5px; line-height: 1.65; color: rgba(255,255,255,.6); }
+
+  .audience-wrap { margin-top: 24px; }
+  .audience-label { font-size: 12px; font-weight: 800; color: #a9c8ff; letter-spacing: 1.4px; margin-bottom: 10px; }
+  .audience-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .aud-tag { padding: 7px 11px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.055); font-size: 12px; color: rgba(255,255,255,.78); }
+  .aud-tag.validate { border-color: rgba(232,144,47,.42); color: #ffd8ab; background: rgba(232,144,47,.10); }
+
+  .metric-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+  .metric { border-radius: 14px; padding: 16px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.1); }
+  .metric b { font-size: 13px; display: block; margin-bottom: 4px; }
+  .metric span { font-size: 11.5px; color: rgba(255,255,255,.52); line-height: 1.5; }
+
+  .channel-flow { display: grid; grid-template-columns: 1fr 54px 1fr 54px 1fr; align-items: stretch; gap: 8px; margin-top: 12px; }
+  .flow-box { border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: #fff; }
+  .flow-box b { font-size: 15px; display: block; margin-bottom: 7px; }
+  .flow-box p { font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+  .flow-arrow { display: grid; place-items: center; font-size: 24px; color: var(--blue); transform: none; }
+
+  .launch-panel { border: 1px solid rgba(255,255,255,.12); border-radius: 24px; overflow: hidden; background: rgba(255,255,255,.04); }
+  .launch-head { padding: 22px 24px; border-bottom: 1px solid rgba(255,255,255,.1); display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .launch-badge { font-size: 11px; padding: 6px 10px; border-radius: 99px; background: rgba(88,152,255,.15); color: #c9dcff; font-weight: 800; white-space: nowrap; }
+  .launch-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .launch-col { padding: 22px 24px; }
+  .launch-col + .launch-col { border-right: 1px solid rgba(255,255,255,.1); }
+  .launch-col h3 { font-size: 16px; margin-bottom: 12px; }
+  .launch-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .launch-col li { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,.62); padding-right: 16px; position: relative; }
+  .launch-col li::before { content: '•'; position: absolute; right: 0; color: var(--blue); font-size: 18px; line-height: 1.1; }
+
+  .reactivation { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .react-card { border-radius: 18px; border: 1px solid var(--line); padding: 21px; background: #fff; }
+  .react-card h3 { font-size: 16px; margin-bottom: 8px; }
+  .react-card p { color: var(--muted); line-height: 1.65; font-size: 13.5px; }
+  .react-card .pill { display: inline-block; margin-top: 13px; background: var(--blue-soft); color: var(--navy); padding: 6px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; }
+
+  .website-note { border-radius: 20px; padding: 24px; background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(24,42,90,.05); }
+  .website-note h3 { font-size: 19px; margin-bottom: 8px; }
+  .website-note p { font-size: 14px; line-height: 1.7; color: var(--muted); }
+  .site-points { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-top: 16px; }
+  .site-point { padding: 13px 15px; border-radius: 12px; background: var(--soft); font-size: 12.5px; line-height: 1.55; font-weight: 650; }
+
+  .optional-box { border: 1px dashed #b5c6e3; border-radius: 20px; padding: 24px; background: rgba(255,255,255,.65); }
+  .optional-badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 99px; color: #805010; background: #fff0da; margin-bottom: 12px; }
+  .optional-box h3 { font-size: 20px; margin-bottom: 8px; }
+  .optional-box p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+  .summary-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .summary-row { display: grid; grid-template-columns: 140px 1fr; gap: 18px; align-items: center; border-radius: 14px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.045); padding: 16px 18px; }
+  .summary-row b { color: #bcd3ff; font-size: 13px; }
+  .summary-row span { font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,.68); }
+  .closing { margin-top: 28px; font-size: 21px; line-height: 1.6; font-weight: 800; max-width: 780px; }
+  .closing em { color: var(--blue); font-style: normal; }
+
+  .fade { opacity: 0; transform: translateY(22px); transition: .65s ease; }
+  .fade.visible { opacity: 1; transform: translateY(0); }
+
+  footer { background: #071022; color: rgba(255,255,255,.36); text-align: center; padding: 25px; font-size: 12px; border-top: 1px solid rgba(255,255,255,.06); }
+
+  @media (max-width: 900px) {
+    .section-grid { grid-template-columns: 1fr; gap: 18px; }
+    .rail { position: static; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .rail-line { width: 26px; margin: 0; }
+    .rail-title { font-size: 16px; }
+    .social-grid, .proof-grid { grid-template-columns: 1fr; }
+    .metric-strip { grid-template-columns: 1fr 1fr; }
+    .channel-flow { grid-template-columns: 1fr; }
+    .flow-arrow { transform: rotate(-90deg); height: 30px; }
+    .launch-body, .reactivation, .site-points { grid-template-columns: 1fr; }
+    .launch-col + .launch-col { border-right: 0; border-top: 1px solid rgba(255,255,255,.1); }
+  }
+  @media (max-width: 650px) {
+    .section { padding: 68px 18px; }
+    .hero { padding: 54px 18px; }
+    .logo-box img { width: 160px; }
+    .cards { grid-template-columns: 1fr; }
+    .metric-strip { grid-template-columns: 1fr; }
+    .summary-row { grid-template-columns: 1fr; gap: 4px; }
+    .nav-dots { display: none; }
+  }
+
+
+  /* FINAL READABILITY PASS — text is only black or white */
+  :root { --muted: var(--ink); }
+  .white, .soft { color: var(--ink); }
+  .dark, .navy { color: #fff; }
+  .kicker, .rail-label, .rail-title, .card-desc, .social-role, .proof p, .proof-tag,
+  .flow-box p, .react-card p, .react-card .pill, .website-note p, .optional-box p,
+  .optional-badge { color: var(--ink) !important; }
+  .dark .kicker, .navy .kicker,
+  .dark .card-desc, .navy .card-desc,
+  .dark .small-note, .navy .small-note,
+  .process-desc, .audience-label, .aud-tag, .aud-tag.validate,
+  .metric span, .launch-badge, .launch-col li,
+  .summary-row b, .summary-row span, .closing em { color: #fff !important; }
+  .hero .eyebrow, .hero p, .hero .chip, .scroll-hint { color: #fff !important; }
+  .card-icon, .process-num { color: var(--ink) !important; }
+  .dark .card-icon, .navy .card-icon { color: #fff !important; }
+  .flow-arrow { color: var(--ink) !important; }
+  .launch-col li::before { color: #fff !important; }
+  footer { color: #fff !important; }
+
+  /* Bigger, full-width section typography */
+  .section-grid { display: block !important; }
+  .rail {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 24px;
+  }
+  .rail-title { display: none !important; }
+  .rail-label {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--blue) !important;
+    margin: 0;
+  }
+  .rail-line {
+    width: 46px;
+    height: 6px;
+    margin: 0;
+    background: var(--blue);
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .fade { width: 100%; }
+  .section { padding: 96px 28px; }
+  .cards, .social-grid, .proof-grid, .channel-flow, .reactivation, .website-note, .optional-box, .summary-stack, .process { width: 100%; }
+
+</style>
+<style>
+/* =====================================================
+   V10 — Visual system adapted from the supplied roofing strategy
+   Content remains RT strategy; presentation system is rebuilt.
+   ===================================================== */
+:root{
+  --purple:#605FFB;
+  --purple-light:rgba(96,95,251,.10);
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --gray-light:#f7f7fd;
+  --gray-mid:#e2e2f0;
+  --gray-text:#6b6b7b;
+  --ink:#0a0a0a;
+  --blue:#605FFB;
+  --blue-soft:#f0f0ff;
+  --line:#e2e2f0;
+  --paper:#fff;
+  --soft:#f7f7fd;
+  --navy:#0a0a0a;
+  --navy-deep:#0a0a0a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Heebo',sans-serif!important;background:#fff;color:#0a0a0a;direction:rtl;overflow-x:hidden}
+.progress{height:4px;background:var(--purple)!important}
+.nav-dot{width:8px;height:8px;background:var(--gray-mid)!important;border-radius:50%;}
+.nav-dot.active{background:var(--purple)!important;transform:scale(1.5)}
+
+/* HERO */
+.hero{
+  background:var(--black)!important;
+  min-height:100vh;
+  padding:60px 24px!important;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 50% 45%,rgba(96,95,251,.22) 0%,transparent 70%);pointer-events:none}
+.hero::after{display:none!important}
+.hero-inner{width:min(900px,100%)!important;margin:auto;position:relative;z-index:2;text-align:center}
+.logo-box{background:#fff;border-radius:8px!important;padding:10px 18px!important;box-shadow:none!important;margin-bottom:24px!important}
+.logo-box img{width:150px!important}
+.hero-badge{display:inline-block;background:var(--purple);color:#fff!important;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:7px 20px;border-radius:2px;margin-bottom:26px}
+.hero h1{font-size:clamp(36px,5.5vw,68px)!important;font-weight:900!important;line-height:1.1!important;letter-spacing:-1px!important;max-width:840px!important;margin:0 auto 18px!important;color:#fff}
+.hero h1 span{color:var(--purple)!important;box-shadow:none!important}
+.hero p{color:rgba(255,255,255,.55)!important;font-size:clamp(15px,1.8vw,18px)!important;max-width:620px!important;line-height:1.7!important;margin:0 auto 38px!important}
+.chips{gap:10px!important}
+.chip{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.12)!important;color:rgba(255,255,255,.65)!important;font-size:12px!important;font-weight:700!important;padding:6px 14px!important;border-radius:20px!important}
+.scroll-hint{color:rgba(255,255,255,.35)!important}
+
+/* SECTIONS — exact overall composition from reference */
+section.section{min-height:100vh!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:80px 24px!important}
+.section.white{background:#fff!important;color:#0a0a0a!important}
+.section.gray{background:var(--gray-light)!important;color:#0a0a0a!important}
+.section.dark{background:var(--black)!important;color:#fff!important}
+.wrap{width:min(820px,100%)!important;margin:0 auto!important}
+.section-grid{display:grid!important;grid-template-columns:90px 1fr!important;gap:48px!important;align-items:start!important}
+.rail{display:flex!important;position:static!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;width:auto!important;margin:0!important;padding-top:8px!important}
+.big-num{font-size:clamp(80px,11vw,130px);font-weight:900;color:var(--purple);line-height:1;opacity:.13;user-select:none;letter-spacing:-6px}
+.dark .big-num{color:#fff;opacity:.08}
+.stage-badge{background:var(--purple);color:#fff;font-size:10px;font-weight:700;letter-spacing:.8px;padding:5px 10px;border-radius:20px;white-space:nowrap;text-align:center;max-width:90px;overflow:hidden;text-overflow:ellipsis}
+.fade{width:100%!important}
+
+.kicker{font-size:11px!important;font-weight:700!important;letter-spacing:3px!important;text-transform:uppercase;color:var(--purple)!important;margin-bottom:8px!important;line-height:1.4!important}
+h2{font-size:clamp(28px,4vw,44px)!important;font-weight:900!important;line-height:1.15!important;letter-spacing:-.7px!important;margin-bottom:10px!important;max-width:100%!important;color:#0a0a0a}
+h2 span{color:var(--purple)!important;box-shadow:none!important}
+.dark h2{color:#fff!important}
+.lead{font-size:14px!important;color:var(--gray-text)!important;line-height:1.65!important;margin-bottom:26px!important;max-width:620px!important;font-weight:400!important}
+.dark .lead{color:rgba(255,255,255,.50)!important}
+.small-note{color:var(--gray-text)!important}
+.dark .small-note{color:rgba(255,255,255,.45)!important}
+
+/* Cards */
+.cards,.social-grid,.proof-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;width:100%!important}
+.card,.social-card,.proof,.react-card,.flow-box,.website-note,.optional-box{border-radius:14px!important;padding:18px 20px!important;background:#f7f7fd!important;border:1.5px solid var(--gray-mid)!important;box-shadow:none!important;min-height:auto!important}
+.card:nth-child(4n+1),.card:nth-child(4n),.proof:nth-child(4n+1),.proof:nth-child(4n){background:#f0f0ff!important;border-color:rgba(96,95,251,.25)!important}
+.dark .card,.dark .social-card,.dark .proof,.dark .react-card,.dark .flow-box,.dark .website-note,.dark .optional-box{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.10)!important}
+.card-icon{font-size:22px!important;width:auto!important;height:auto!important;display:block!important;background:transparent!important;color:inherit!important;border-radius:0!important;margin-bottom:8px!important}
+.card-title,.social-name,.proof strong{font-size:14px!important;font-weight:800!important;color:#0a0a0a!important;margin-bottom:5px!important}
+.card-desc,.social-role,.proof p,.react-card p,.flow-box p,.website-note p,.optional-box p{font-size:13px!important;color:var(--gray-text)!important;line-height:1.55!important}
+.dark .card-title,.dark .social-name,.dark .proof strong,.dark .card-desc,.dark .social-role,.dark .proof p,.dark .react-card p,.dark .flow-box p,.dark .website-note p,.dark .optional-box p{color:#fff!important}
+.dark .card-desc,.dark .social-role,.dark .proof p,.dark .react-card p,.dark .flow-box p,.dark .website-note p,.dark .optional-box p{color:rgba(255,255,255,.48)!important}
+.proof-tag{display:inline-block!important;background:var(--purple-light)!important;color:var(--purple)!important;font-size:10px!important;font-weight:700!important;padding:3px 8px!important;border-radius:10px!important;margin-bottom:8px!important}
+
+/* Process rows */
+.process{gap:10px!important}
+.process-row{grid-template-columns:42px 1fr!important;gap:14px!important;border:1px solid rgba(255,255,255,.10)!important;border-radius:12px!important;padding:16px 20px!important;background:rgba(255,255,255,.05)!important}
+.process-num{width:34px!important;height:34px!important;background:var(--purple)!important;color:#fff!important;border-radius:8px!important;font-size:14px!important;font-weight:900!important}
+.process-title{font-size:14px!important;font-weight:800!important;color:#fff!important}
+.process-desc{font-size:12px!important;color:rgba(255,255,255,.45)!important;line-height:1.55!important}
+.audience-label{color:var(--purple)!important;font-size:11px!important;font-weight:700!important;letter-spacing:1.5px!important}
+.aud-tag{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.10)!important;color:rgba(255,255,255,.62)!important;border-radius:20px!important;font-size:11px!important}
+.aud-tag.validate{border-color:rgba(96,95,251,.45)!important;color:#c9c9ff!important;background:rgba(96,95,251,.10)!important}
+.metric-strip{gap:10px!important}
+.metric{border-radius:12px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.10)!important;padding:16px!important}
+.metric b{color:#fff!important;font-size:13px!important}.metric span{color:rgba(255,255,255,.45)!important;font-size:11.5px!important}
+
+/* Flows / launch */
+.channel-flow{grid-template-columns:1fr 34px 1fr 34px 1fr!important;gap:8px!important}
+.flow-arrow{color:var(--purple)!important;font-size:20px!important}
+.launch-panel{border:1px solid rgba(255,255,255,.10)!important;border-radius:16px!important;background:rgba(255,255,255,.04)!important}
+.launch-head{padding:18px 20px!important}.launch-badge{background:var(--purple-light)!important;color:#b9b9ff!important}
+.launch-col{padding:20px!important}.launch-col li{color:rgba(255,255,255,.55)!important;font-size:13px!important}.launch-col li::before{color:var(--purple)!important}
+
+/* summary / last section */
+.summary-stack{gap:10px!important}.summary-row{grid-template-columns:110px 1fr!important;border-radius:12px!important;border:1px solid rgba(255,255,255,.10)!important;background:rgba(255,255,255,.05)!important;padding:16px 20px!important}.summary-row b{color:#fff!important}.summary-row span{color:rgba(255,255,255,.55)!important}.closing{font-size:18px!important}.closing em{color:var(--purple)!important}
+
+footer{background:var(--black)!important;color:rgba(255,255,255,.3)!important;border-top:1px solid rgba(255,255,255,.06)!important;padding:28px 24px!important}
+
+/* Responsive */
+@media(max-width:700px){
+  section.section{padding:68px 18px!important}
+  .section-grid{grid-template-columns:1fr!important;gap:16px!important}
+  .rail{flex-direction:row!important;justify-content:flex-start!important;gap:12px!important;padding-top:0!important}
+  .big-num{font-size:52px!important;letter-spacing:-3px!important}
+  .cards,.social-grid,.proof-grid,.reactivation,.site-points,.channel-flow,.metric-strip{grid-template-columns:1fr!important}
+  .flow-arrow{transform:rotate(-90deg)!important;height:28px!important}
+  .hero{padding:54px 18px!important}
+  .logo-box img{width:130px!important}
+  .nav-dots{display:none!important}
+  .summary-row{grid-template-columns:1fr!important}
+}
+</style></head>
+<body>
+<div class="progress" id="progress"></div>
+<nav class="nav-dots" id="navDots"></nav>
+<section class="hero" data-index="0">
+<div class="hero-inner fade">
+<div class="logo-box"><img alt="RT logo" src="data:image/png;base64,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"/></div>
+<div class="hero-badge">MARKETING STRATEGY 2026</div>
+<h1>להחזיר את RT לנוכחות חזקה בשוק<br/><span>ולהראות בחוץ את מה שכבר עובד בשטח</span></h1>
+<p>בונים מחדש את הנראות, הופכים את החומרים והניסיון של RT למערכת תוכן, מגיעים ישירות למקבלי החלטות, ומנצלים את השקת המערכת החדשה כדי להחזיר את החברה לשיחה.</p>
+<div class="chips">
+<span class="chip">Social</span>
+<span class="chip">Content</span>
+<span class="chip">Outreach</span>
+<span class="chip">LinkedIn Paid</span>
+<span class="chip">PR</span>
+<span class="chip">Product Launch</span>
+<span class="chip">Website</span>
+<span class="chip">Since 1996</span>
+</div>
+</div>
+<div class="scroll-hint">SCROLL</div>
+</section>
+<section class="section white" data-index="1">
+<div class="wrap section-grid">
+<aside class="rail"><div class="big-num">01</div><div class="stage-badge">FOUNDATION</div></aside>
+<div class="fade">
+<div class="kicker">01. ריברנדינג מלא לרשתות + אתר</div>
+<h2>מי שנכנס ל RT צריך להבין תוך דקה<br/><span>איזו חברה עומדת מולו</span></h2>
+<p class="lead">כרגע יש פער בין מה שהחברה יודעת להראות בפגישה לבין מה שרואים בחוץ. RT פועלת בתחום מאז 1996, והוותק הזה צריך להיות נוכח כבר מהרגע הראשון. מתחילים מבנייה מסודרת של Facebook ו Instagram, הופכים את LinkedIn מעמוד שמזוהה בעיקר עם גיוס עובדים לעמוד שמראה מוצר, פעילות, ניסיון והוכחות — ובמקביל עוברים על האתר הקיים, מזהים איפה אפשר לשפר, מה חסר ומה צריך להתחדש כדי שהאתר ירגיש חי, עדכני ומשכנע יותר.</p>
+<div class="social-grid">
+<div class="social-card">
+<div class="social-top">
+<svg aria-label="Facebook" class="social-logo" viewbox="0 0 24 24"><path d="M24 12.073C24 5.446 18.627.073 12 .073S0 5.446 0 12.073c0 5.99 4.388 10.954 10.125 11.855v-8.385H7.078V12.07h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.473h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="#1877F2"></path></svg>
+<div class="social-name">Facebook</div>
+</div>
+<div class="social-role">הקמת דף ממותג מאפס. עמוד שנראה כמו נכס רשמי של חברה גלובלית, עם מידע ברור, סרטונים, פרויקטים ועדכונים.</div>
+<div class="social-action">המטרה: אמינות, נוכחות ומקום נוסף שבו אפשר להפיץ הוכחות ותוכן.</div>
+</div>
+<div class="social-card">
+<div class="social-top">
+<svg aria-label="Instagram" class="social-logo" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.011 3.585-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.646.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.264-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163C8.741 0 8.332.015 7.052.072 2.695.272.273 2.69.073 7.052.014 8.332 0 8.741 0 12c0 3.26.015 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.332 23.986 8.741 24 12 24c3.26 0 3.668-.015 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.015-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.26 0 12 0zm0 5.838a6.162 6.162 0 100 12.324A6.162 6.162 0 0012 5.838zm0 10.162a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" fill="#E4405F"></path></svg>
+<div class="social-name">Instagram</div>
+</div>
+<div class="social-role">הקמת עמוד ממותג עם דגש ויזואלי. מערכות באוויר, פריסות, שטח, תפעול, אירועים וסרטונים קצרים.</div>
+<div class="social-action">המטרה: להפוך טכנולוגיה שקשה להסביר למשהו שאפשר לראות ולהבין מהר.</div>
+</div>
+<div class="social-card">
+<div class="social-top">
+<svg aria-label="LinkedIn" class="social-logo" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z" fill="#0A66C2"></path></svg>
+<div class="social-name">LinkedIn</div>
+</div>
+<div class="social-role">החייאה מלאה של העמוד. פחות פיד של משרות, יותר חברה, מוצרים, פרויקטים, תוצאות, צוות, טכנולוגיה ופעילות בעולם.</div>
+<div class="social-action">המטרה: שכאשר מקבל החלטה מקבל מאיתנו פנייה, העמוד יחזק את מה שנאמר לו.</div>
+</div>
+<div class="social-card">
+<div class="social-top">
+<div class="social-logo" style="display:grid;place-items:center;font-size:26px;">🌐</div>
+<div class="social-name">Website</div>
+</div>
+<div class="social-role">עוברים על האתר הקיים Section by Section: מה נראה מיושן, איפה חסרות הוכחות, איפה צריך יותר וידאו ותנועה, אילו עמודים כדאי לחדש ומה אפשר להוסיף כדי להפוך אותו לחי יותר.</div>
+<div class="social-action">המטרה: אתר שמרגיש פעיל ועדכני, מחזק את הרושם מהפנייה ומהמדיה, ומוביל את המבקר בצורה ברורה למוצר, להוכחות וליצירת קשר.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section gray" data-index="2">
+<div class="wrap section-grid">
+<aside class="rail"><div class="big-num">02</div><div class="stage-badge">CONTENT</div></aside>
+<div class="fade">
+<div class="kicker">02. סוגי תוכן ומטרתם</div>
+<h2>פחות תמונות תדמית<br/><span>יותר הוכחות מהשטח</span></h2>
+<p class="lead">ל RT כבר יש חומרים, ניסיון ופרויקטים. נשתמש במה שכבר קיים ונבחר בכל שלב את סוגי התוכן שאפשר להוציא מהר ושיעשו את העבודה הכי טוב. המטרה היא שמי שלא מכיר Aerostat יוכל לראות את המערכת בפעולה, להבין מה היא עושה ולמה היא רלוונטית אליו, בלי לנסות להפיק את כל סוגי התוכן בבת אחת.</p>
+<div class="proof-grid">
+<div class="proof"><div><div class="proof-tag">תפעול</div><strong>איך מפעילים את המערכת</strong><p>פתיחה, פריסה, עלייה, עבודה באוויר וירידה. קטעים קצרים, ברורים, עם הסבר מינימלי.</p></div></div>
+<div class="proof"><div><div class="proof-tag">מוצרים</div><strong>סדרה נפרדת לכל מערכת</strong><p>מה היא עושה, לאיזה סוג משימה היא מתאימה, מה היא יכולה לשאת ומה ההבדל בינה לבין המערכות האחרות.</p></div></div>
+<div class="proof"><div><div class="proof-tag">שטח</div><strong>מערכות בפעילות אמיתית</strong><p>חומרים מישראל ומחו״ל, פעילות מבצעית, שמירה על גבולות, אבטחה, אירועים ופריסות.</p></div></div>
+<div class="proof"><div><div class="proof-tag">הוכחה</div><strong>פרויקטים שכבר קרו</strong><p>אירועים בינלאומיים, מדינות, גופים ותרחישים שבהם RT נבחרה והמערכת עבדה בפועל, בהתאם למה שמותר לפרסם.</p></div></div>
+<div class="proof"><div><div class="proof-tag">הסבר</div><strong>Use Cases קצרים</strong><p>כל תוכן מתחיל מהבעיה: גבול, מתקן, קהל גדול, אזור ימי, אירוע חירום. אחר כך מראים איך המערכת נכנסת לתמונה.</p></div></div>
+<div class="proof"><div><div class="proof-tag">וותק</div><strong>פועלים בתחום מאז 1996</strong><p>הוותק של RT הוא חלק מההוכחה. לאורך התוכן נבליט שמדובר בחברה שפועלת בתחום כבר עשרות שנים, עם ניסיון מצטבר, מערכות ופרויקטים מהשטח.</p></div></div>
+<div class="proof"><div><div class="proof-tag">אנשים</div><strong>להכניס גם את RT עצמה לפריים</strong><p>מהנדסים, תפעול, פיתוח, התקנות והאנשים שמאחורי המערכת. זה מחזק את החברה ולא רק את המוצר.</p></div></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section dark" data-index="3">
+<div class="wrap section-grid">
+<aside class="rail"><div class="big-num">03</div><div class="stage-badge">OUTREACH</div></aside>
+<div class="fade">
+<div class="kicker">03. פניות קרות באמצעות מיילים</div>
+<h2>בונים רשימות מדויקות<br/><span>ומגיעים ישירות לאנשים הנכונים</span></h2>
+<p class="lead">הפעילות מתחילה מהגדרת מדינות היעד, סוגי הארגונים והתפקידים הרלוונטיים בכל שוק. משם בונים רשימות חשבונות ואנשי קשר, מחברים כל רשימה לשימוש שבו המערכת יכולה להיות רלוונטית, ופונים במייל וב LinkedIn עם מסר שמתחיל מהצורך של אותו גוף.</p>
+<div class="process">
+<div class="process-row">
+<div class="process-num">1</div>
+<div><div class="process-title">מגדירים את שווקי היעד</div><div class="process-desc">מדינות, אזורים, מוצרים וסוגי ארגונים. המיקוד נקבע לפי ניסיון עבר, מגבלות מכירה, קשרים קיימים והזדמנויות שנראות רלוונטיות כרגע.</div></div>
+</div>
+<div class="process-row">
+<div class="process-num">2</div>
+<div><div class="process-title">בונים רשימות של גופים רלוונטיים</div><div class="process-desc">חברות שהציגו בתערוכות Defense ו HLS בשנים האחרונות, אינטגרטורים, ספקים משלימים, מאגרי תעשייה, אתרי חברות, ממשלות, משטרות, גופי ביטחון ומקורות דאטה נוספים.</div></div>
+</div>
+<div class="process-row">
+<div class="process-num">3</div>
+<div><div class="process-title">מוצאים את האנשים בתוך כל גוף</div><div class="process-desc">מנהלי ביטחון, רכש, מודיעין, תפעול, Border Security, HLS, Program Managers, Integrators וסוכנים מקומיים. לכל איש קשר מוצאים פרטי קשר ומוודאים שהם תקינים.</div></div>
+</div>
+<div class="process-row">
+<div class="process-num">4</div>
+<div><div class="process-title">מחלקים לפי הסיבה שבגללה פונים</div><div class="process-desc">גוף שאחראי על גבול יקבל מסר אחר ממשטרה עירונית. מתקן נפט יקבל מסר אחר מגוף שמאבטח אירוע המוני. הפנייה מתחילה מהבעיה שלו, ואז מחברת לפתרון של RT.</div></div>
+</div>
+<div class="process-row">
+<div class="process-num">5</div>
+<div><div class="process-title">מריצים Email ו LinkedIn במקביל</div><div class="process-desc">רצף קצר של פניות אישיות, Follow Up, חומרים מהשטח ו Case Study שמתאים לאותו Use Case. בלי הודעות גנריות שנראות כמו ספאם.</div></div>
+</div>
+<div class="process-row">
+<div class="process-num">6</div>
+<div><div class="process-title">מודדים ומעבירים לשיחה</div><div class="process-desc">עוקבים אחרי כמות החשבונות, אנשי הקשר שאומתו, תגובות, שיחות שנפתחו ופגישות. ברגע שיש עניין אמיתי, מעבירים את הליד לאיש המכירות המתאים ב RT.</div></div>
+</div>
+</div>
+<div class="audience-wrap">
+<div class="audience-label">סוגי גופים שנרצה לבנות להם רשימות</div>
+<div class="audience-tags">
+<span class="aud-tag">משרדי ממשלה, צבאות ומשרדי ביטחון</span>
+<span class="aud-tag">משטרות ו Safe City</span>
+<span class="aud-tag">Border Security</span>
+<span class="aud-tag">אבטחת מתקנים אסטרטגיים</span>
+<span class="aud-tag">נפט, גז, מכרות ומתקנים רגישים</span>
+<span class="aud-tag">נמלים ואבטחה ימית</span>
+<span class="aud-tag">אירועים המוניים ואבטחת VIP</span>
+<span class="aud-tag">גופי חירום, Search and Rescue ותקשורת בשטח</span>
+<span class="aud-tag">Integrators, Distributors וסוכנים</span>
+<span class="aud-tag validate">גופי כיבוי, ניהול שטחים פתוחים ויערות</span>
+</div>
+</div>
+<div class="metric-strip">
+<div class="metric"><b>Accounts</b><span>כמה ארגונים וחברות נכנסו לרשימה</span></div>
+<div class="metric"><b>Contacts</b><span>כמה אנשי קשר נמצאו ואומתו</span></div>
+<div class="metric"><b>Replies</b><span>איפה יש שיחה אמיתית ואיזה מסר עובד</span></div>
+<div class="metric"><b>Meetings</b><span>כמה פגישות נפתחו מכל מדינה ומכל Use Case</span></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section white" data-index="4">
+<div class="wrap section-grid">
+<aside class="rail"><div class="big-num">04</div><div class="stage-badge">LINKEDIN PAID</div></aside>
+<div class="fade">
+<div class="kicker">04. פרסום ממומן ב LinkedIn</div>
+<h2>אותם אנשים שאנחנו פונים אליהם<br/><span>צריכים גם לפגוש את RT בפיד</span></h2>
+<p class="lead">הפרסום ב LinkedIn לא עומד לבד. הוא עובד יחד עם ה Outreach. כשמקבל החלטה מקבל מאיתנו מייל, נכנס לעמוד, ואז גם רואה סרטון או Case Study בפיד, נוצר רצף שמחזק את ההיכרות עם החברה.</p>
+<div class="channel-flow">
+<div class="flow-box"><b>Targeting</b><p>מדינות, תפקידים, תעשיות, רשימות חברות וקהלים שנבנו מתוך הדאטה שלנו.</p></div>
+<div class="flow-arrow">←</div>
+<div class="flow-box"><b>Creative</b><p>וידאו מהשטח, מוצר בפעולה, Use Case, פרויקט קיים, והכנה להשקת המערכת החדשה.</p></div>
+<div class="flow-arrow">←</div>
+<div class="flow-box"><b>Follow Up</b><p>מי שצפה, ביקר באתר או יצר אינטראקציה נכנס לקהל המשך שאפשר לעבוד איתו שוב.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section gray" data-index="5">
+<div class="wrap section-grid">
+<aside class="rail"><div class="big-num">05</div><div class="stage-badge">PR</div></aside>
+<div class="fade">
+<div class="kicker">05. חדשות, PR ויצירת הייפ</div>
+<h2>לא רק לפרסם כתבה<br/><span>לייצר תחושה שמשהו קורה סביב RT</span></h2>
+<p class="lead">נבנה מהלך תקשורתי קבוע בישראל ובחו״ל סביב עדכונים, סיפורים וזוויות חדשותיות שיש להן כוח לייצר שיחה. במקום לחכות רק להשקה גדולה, נאתר לאורך השנה נקודות שאפשר להפוך לידיעה: פיתוח חדש, עסקה, פעילות במדינה חדשה, פרויקט משמעותי, שיתוף פעולה, Use Case יוצא דופן, נתון מעניין או הדגמה שממחישה יכולת בצורה חזקה. כל ידיעה טובה הופכת לנקודת פתיחה להמשך תוכן, שיתופים, פניות, רימרקטינג ויצירת הייפ סביב החברה.</p>
+<div class="cards">
+<div class="card"><div class="card-icon">🚨</div><div class="card-title">חדשות ועדכונים עם זווית חזקה</div><div class="card-desc">בכל פעם שיש משהו מעניין באמת, בונים ממנו סיפור חדשותי: מה חדש, למה זה חשוב עכשיו, ומה הופך את העדכון לרלוונטי לקהל ולתעשייה.</div></div>
+<div class="card"><div class="card-icon">🇮🇱</div><div class="card-title">ישראל — כלכלה, טכנולוגיה וביטחון</div><div class="card-desc">כתבות, ראיונות ואייטמים בערוצי חדשות ובמדיה עסקית וטכנולוגית, כדי לייצר נוכחות מקומית, הוכחה חברתית ורעש סביב מה שקורה בחברה.</div></div>
+<div class="card"><div class="card-icon">🌍</div><div class="card-title">חו״ל — מדיה מקצועית וחדשותית</div><div class="card-desc">Defense, HLS, Security, Aerospace ואתרים רלוונטיים במדינות היעד. מתאימים את הזווית לכל שוק ולא שולחים את אותו סיפור לכולם.</div></div>
+<div class="card"><div class="card-icon">📣</div><div class="card-title">מכתבה להייפ מתמשך</div><div class="card-desc">לא עוצרים בפרסום עצמו: חותכים ממנו פוסטים, וידאו, ציטוטים, קמפיינים, Email ו LinkedIn, וממשיכים להפיץ את הסיפור כדי לייצר עוד נקודות מגע.</div></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section dark" data-index="6">
+<div class="wrap section-grid">
+<aside class="rail"><div class="big-num">06</div><div class="stage-badge">PRODUCT LAUNCH</div></aside>
+<div class="fade">
+<div class="kicker">06. בניית ציפייה למוצר החדש</div>
+<h2>בונים ציפייה למוצר החדש<br/><span>עוד לפני שהוא נחשף</span></h2>
+<p class="lead">המטרה היא להתחיל את ההשקה עוד לפני יום החשיפה. טיזרים, הצצות, חומרים מהפיתוח ותוכן שמייצר סקרנות יכינו את הקהל, את המדיה ואת אנשי הקשר. ביום ההשקה כל הערוצים יוצאים יחד, ולאחר מכן ממשיכים עם כתבות, פניות וחומרים שמחזירים את מי שכבר הראה עניין.</p>
+<div class="launch-panel">
+<div class="launch-head"><strong>מערך ההשקה</strong><span class="launch-badge">TEASER → LAUNCH → FOLLOW UP</span></div>
+<div class="launch-body">
+<div class="launch-col">
+<h3>לפני ההשקה</h3>
+<ul>
+<li>סרטוני טיזר עם פרטים חלקיים של המערכת</li>
+<li>תוכן שמסביר את הבעיה שהפיתוח בא לפתור</li>
+<li>Behind the scenes מתוך הפיתוח וההכנות</li>
+<li>סדרת פוסטים שמכינה את LinkedIn והמדיה לקראת החשיפה</li>
+</ul>
+</div>
+<div class="launch-col">
+<h3>ביום ההשקה ואחריו</h3>
+<ul>
+<li>סרט השקה שמראה את המערכת בפעולה</li>
+<li>כתבות ו PR בישראל ובחו״ל</li>
+<li>עמוד מוצר מסודר באתר</li>
+<li>Email ו LinkedIn לאנשי קשר קיימים ולרשימות Outreach</li>
+<li>Follow Up עם גופים שהראו עניין סביב ההשקה</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section white" data-index="7">
+<div class="wrap section-grid">
+<aside class="rail"><div class="big-num">07</div><div class="stage-badge">REACTIVATION</div></aside>
+<div class="fade">
+<div class="kicker">07. חידוש קשרים קיימים</div>
+<h2>ל RT יש שנים של קשרים<br/><span>וצריך לחזור אליהם בצורה חכמה</span></h2>
+<p class="lead">במקביל לפנייה לשוק חדש, עושים איפוס על כל הקשרים שכבר נבנו לאורך השנים. ממפים לקוחות, לידים, סוכנים, אינטגרטורים ואנשי קשר מהעבר, בודקים מה עדיין רלוונטי, מה אפשר להציע לכל קשר היום, ואיפה יש סיבה טובה לפתוח מחדש את השיחה.</p>
+<div class="reactivation">
+<div class="react-card"><h3>מיפוי הקשרים הקיימים</h3><p>מרכזים את הלקוחות, הלידים, הסוכנים, האינטגרטורים ואנשי הקשר שכבר נוצר איתם קשר, כדי להבין בצורה ברורה מה יש ומה חסר.</p><span class="pill">לקוחות + קשרים קיימים</span></div>
+<div class="react-card"><h3>בודקים מה רלוונטי היום</h3><p>עוברים על הקשרים ורואים למי יש מוצר, יכולת, פרויקט או עדכון שיכול להיות רלוונטי עכשיו, במקום לשלוח את אותו מסר לכולם.</p><span class="pill">התאמה לפי קשר</span></div>
+<div class="react-card"><h3>מחדשים קשרים</h3><p>פונים לאנשים הרלוונטיים עם סיבה ברורה לחזור לשיחה: מוצר חדש, פעילות חדשה, פרויקט, Case Study או משהו שמתאים למה שכבר עניין אותם בעבר.</p><span class="pill">Email + LinkedIn</span></div>
+<div class="react-card"><h3>יוצרים תמונת מצב חדשה</h3><p>אחרי החידוש ברור אילו קשרים עדיין פעילים, איפה יש עניין, מי כבר לא רלוונטי ואיפה קיימת הזדמנות שאפשר לקדם.</p><span class="pill">מיפוי מחדש</span></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section dark" data-index="8">
+<div class="wrap section-grid">
+<aside class="rail"><div class="big-num">08</div><div class="stage-badge">THE SYSTEM</div></aside>
+<div class="fade">
+<div class="kicker">08. המערכת השיווקית המלאה</div>
+<h2>RT צריכה להיראות בחוץ<br/><span>כמו החברה שפגשנו בחדר</span></h2>
+<p class="lead">כל הערוצים עובדים יחד. הרשתות בונות נוכחות, התוכן מראה הוכחות, ה Outreach פותח שיחות, ה PR מגדיל חשיפה, והאתר סוגר את המעגל למי שכבר גילה עניין.</p>
+<div class="summary-stack">
+<div class="summary-row"><b>Social</b><span>בונה נוכחות קבועה ומקום שבו רואים את המערכות ואת האנשים מאחוריהן.</span></div>
+<div class="summary-row"><b>Content</b><span>הופך טכנולוגיה מורכבת להמחשה שאפשר להבין מהר ולזכור.</span></div>
+<div class="summary-row"><b>Outreach</b><span>מייצר שיחות יזומות עם גופים שהבעיה שלהם מתאימה למה ש RT יודעת לפתור.</span></div>
+<div class="summary-row"><b>LinkedIn Paid</b><span>מחזק את הפניות מול אותם מקבלי החלטות ויוצר עוד נקודות מגע.</span></div>
+<div class="summary-row"><b>PR</b><span>מכניס את RT למדיה שאנשים בתעשייה כבר צורכים וסומכים עליה.</span></div>
+<div class="summary-row"><b>Product Launch</b><span>נותן למערך כולו סיבה חזקה לצאת החוצה באותו זמן ובאותו מסר.</span></div>
+<div class="summary-row"><b>Website</b><span>לוקח את כל התנועה הזאת וממיר אותה להבנה, אמון ופנייה.</span></div>
+</div>
+<div class="closing">היעד הוא לא עוד פיד יפה. היעד הוא שמי ששומע על RT, מקבל פנייה או קורא עליה כתבה, יראה מיד <em>חברה עם מוצר שעובד בשטח ושווה לפתוח איתה שיחה.</em></div>
+</div>
+</div>
+</section>
+<footer>RT | אסטרטגיית שיווק 2026</footer>
+<script>
+  const sections = [...document.querySelectorAll('section[data-index]')];
+  const nav = document.getElementById('navDots');
+  sections.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    b.setAttribute('aria-label', 'Section ' + (i + 1));
+    b.onclick = () => s.scrollIntoView({behavior:'smooth'});
+    nav.appendChild(b);
+  });
+  const dots = [...document.querySelectorAll('.nav-dot')];
+
+  window.addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    document.getElementById('progress').style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+  });
+
+  const fadeObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        fadeObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll('.fade').forEach(el => fadeObs.observe(el));
+
+  const sectionObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const idx = Number(e.target.dataset.index);
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+    });
+  }, {threshold:.45});
+  sections.forEach(s => sectionObs.observe(s));
+</script>
+</body>
+</html>

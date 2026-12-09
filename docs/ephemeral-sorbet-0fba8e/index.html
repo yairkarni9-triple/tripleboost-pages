@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סדנה פרונטלית בפתח תקווה | ללא עלות</title>
+<meta name="description" content="סדנת העצמה עסקית חינמית לבעלי עסקים עם אלון גל ואורית ניסים. גרניט 6, פתח תקווה. מספר המקומות מוגבל.">
+<meta property="og:title" content="סדנה פרונטלית בפתח תקווה | ללא עלות">
+<meta property="og:description" content="כל עסק צריך מגדלור. סדנת העצמה עסקית חינמית לבעלי עסקים.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2440;
+    --navy-2: #173459;
+    --gold: #f2b544;
+    --gold-dark: #d99a22;
+    --ink: #1c2430;
+    --muted: #5b6676;
+    --line: #dfe3ea;
+    --bg: #f6f4ef;
+    --white: #ffffff;
+    --error: #c0392b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Heebo", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(120% 90% at 85% 0%, var(--navy-2) 0%, var(--navy) 60%);
+    color: var(--white);
+    padding: 56px 20px 120px;
+    text-align: center;
+  }
+  .hero::before {
+    /* lighthouse beam */
+    content: "";
+    position: absolute;
+    top: -40%;
+    right: 50%;
+    width: 160%;
+    height: 140%;
+    transform: translateX(50%) rotate(-8deg);
+    background: conic-gradient(from 200deg at 50% 0%, transparent 0deg, rgba(242,181,68,.16) 18deg, transparent 40deg);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; max-width: 720px; margin: 0 auto; }
+  .badge {
+    display: inline-block;
+    background: rgba(242,181,68,.15);
+    color: var(--gold);
+    border: 1px solid rgba(242,181,68,.4);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(30px, 6vw, 48px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin: 0 0 18px;
+  }
+  .lead {
+    font-size: clamp(18px, 2.6vw, 21px);
+    color: #d6deea;
+    margin: 0 auto 26px;
+    max-width: 580px;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .facts li {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-weight: 500;
+    font-size: 16px;
+  }
+
+  /* Layout */
+  .wrap {
+    max-width: 460px;
+    margin: -80px auto 0;
+    padding: 0 16px 56px;
+    position: relative;
+  }
+  .card {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(15,36,64,.12);
+    padding: 32px;
+  }
+
+  /* Story */
+  .story h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin: 0 0 12px;
+    color: var(--navy);
+  }
+  .story p { margin: 0 0 14px; font-size: 18px; }
+  .story .hl { font-weight: 700; color: var(--navy); }
+  .checks { list-style: none; padding: 0; margin: 22px 0; display: grid; gap: 10px; }
+  .checks li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 18px; font-weight: 700;
+  }
+  .checks li::before {
+    content: "✓";
+    display: inline-grid; place-items: center;
+    width: 28px; height: 28px; flex: none;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 800;
+  }
+  .quote {
+    border-right: 4px solid var(--gold);
+    padding: 6px 16px 6px 0;
+    margin: 24px 0 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .location {
+    margin-top: 24px;
+    padding: 16px 18px;
+    background: var(--bg);
+    border-radius: 14px;
+    font-size: 17px;
+  }
+  .location strong { color: var(--navy); }
+
+  /* Form */
+    .form-card h3 {
+    font-size: 24px; font-weight: 800; margin: 0 0 4px; color: var(--navy);
+  }
+  .form-card .sub { color: var(--muted); margin: 0 0 22px; font-size: 16px; }
+  .field { margin-bottom: 16px; }
+  .field > label, .field > .label {
+    display: block; font-weight: 700; margin-bottom: 6px; font-size: 16px;
+  }
+  input[type="text"], input[type="tel"], input[type="email"] {
+    width: 100%;
+    font: inherit;
+    font-size: 17px;
+    padding: 13px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fbfbfd;
+    color: var(--ink);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input[type="tel"], input[type="email"] { direction: ltr; text-align: right; }
+  input:focus {
+    outline: none;
+    border-color: var(--navy-2);
+    box-shadow: 0 0 0 3px rgba(23,52,89,.12);
+    background: var(--white);
+  }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .choice {
+    position: relative;
+    display: flex; align-items: center; gap: 10px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 17px;
+    background: #fbfbfd;
+  }
+  .choice input { width: 20px; height: 20px; accent-color: var(--navy); margin: 0; }
+  .choice:has(input:checked) { border-color: var(--navy); background: #eef2f8; }
+  .err {
+    display: none;
+    color: var(--error);
+    font-size: 14px;
+    margin-top: 5px;
+  }
+  .field.invalid .err { display: block; }
+  .field.invalid input[type="text"],
+  .field.invalid input[type="tel"],
+  .field.invalid input[type="email"],
+  .field.invalid .choice { border-color: var(--error); }
+
+  button {
+    width: 100%;
+    font: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    padding: 15px;
+    margin-top: 6px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--gold);
+    color: var(--navy);
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(217,154,34,.35);
+    transition: transform .1s, background .15s;
+  }
+  button:hover { background: var(--gold-dark); }
+  button:active { transform: translateY(1px); }
+  button[disabled] { opacity: .7; cursor: default; }
+  .urgency {
+    text-align: center; margin: 12px 0 0; font-size: 15px; color: var(--muted);
+  }
+  .send-error { display: none; color: var(--error); text-align: center; margin-top: 10px; }
+
+  .thanks { display: none; text-align: center; padding: 20px 0; }
+  .thanks .icon {
+    width: 64px; height: 64px; margin: 0 auto 14px;
+    border-radius: 50%; background: var(--gold); color: var(--navy);
+    display: grid; place-items: center; font-size: 32px; font-weight: 800;
+  }
+  .thanks h3 { margin-bottom: 8px; }
+  .thanks p { font-size: 18px; margin: 0; }
+
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 0 16px 32px; }
+
+  @media (max-width: 860px) {
+    .hero { padding: 40px 16px 100px; }
+    .wrap { margin-top: -70px; }
+    .card { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="badge">סדנת העצמה עסקית · ללא עלות</span>
+    <h1>סדנה פרונטלית בפתח תקווה | ללא עלות</h1>
+    <p class="lead">בעל עסק! מרגיש שהגיע הזמן לצעד הבא, אבל לא בטוח לאן? 🧭</p>
+    <ul class="facts">
+      <li>💪🏻 סדנה פרונטלית</li>
+      <li>📍 גרניט 6, פתח תקווה</li>
+      <li>✔️ ללא עלות</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <aside class="card form-card" id="register">
+    <form id="leadForm" novalidate>
+      <h3>שריינו מקום בסדנה</h3>
+      <p class="sub">כדי שנוכל להתכונן אליכם ולהתאים את הסדנה לעסק שלכם, מלאו כמה פרטים קצרים.</p>
+
+      <div class="field" data-field="has_business">
+        <span class="label">יש לך עסק?</span>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="has_business" value="כן"> כן</label>
+          <label class="choice"><input type="radio" name="has_business" value="לא"> לא</label>
+        </div>
+        <div class="err">נא לבחור כן או לא</div>
+      </div>
+
+      <div class="field" data-field="full_name">
+        <label for="full_name">שם מלא</label>
+        <input type="text" id="full_name" name="full_name" autocomplete="name">
+        <div class="err">נא למלא שם מלא</div>
+      </div>
+
+      <div class="field" data-field="phone">
+        <label for="phone">טלפון</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="050-0000000">
+        <div class="err">נא למלא מספר טלפון תקין</div>
+      </div>
+
+      <div class="field" data-field="email">
+        <label for="email">אימייל</label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="name@example.com">
+        <div class="err">נא למלא אימייל תקין</div>
+      </div>
+
+      <button type="submit" id="submitBtn">שריינו לי מקום 👈</button>
+      <p class="urgency">מספר המקומות מוגבל</p>
+      <p class="send-error" id="sendError">משהו השתבש בשליחה. נסו שוב בעוד רגע.</p>
+    </form>
+
+    <div class="thanks" id="thanks">
+      <div class="icon">✓</div>
+      <h3>נרשמתם בהצלחה!</h3>
+      <p>שמרנו לכם מקום. ניצור איתכם קשר בקרוב עם כל הפרטים.</p>
+    </div>
+  </aside>
+</main>
+
+
+<script>
+  const WEBHOOK_URL = "https://hook.eu2.make.com/v6fyb6ji7ehvv243w2nvh6fpowxtpny3";
+  const CRM_URL = "https://crm-94031f9c.base44.app/api/functions/zapier_new_lead";
+  // The CRM routes on this exact string (no space after the second "|").
+  const FORM_NAME = "מוצר חדש | סדנא |שאלת סינון";
+  const SOURCE = "דף נחיתה - סדנה פתח תקווה";
+
+  const form = document.getElementById("leadForm");
+  const btn = document.getElementById("submitBtn");
+
+  function setInvalid(name, bad) {
+    form.querySelector(`[data-field="${name}"]`).classList.toggle("invalid", bad);
+    return !bad;
+  }
+
+  function validate() {
+    const hasBusiness = form.querySelector('input[name="has_business"]:checked');
+    const name = form.full_name.value.trim();
+    const phone = form.phone.value.replace(/[^\d+]/g, "");
+    const email = form.email.value.trim();
+    let ok = true;
+    ok = setInvalid("has_business", !hasBusiness) && ok;
+    ok = setInvalid("full_name", name.length < 2) && ok;
+    ok = setInvalid("phone", !/^(\+?972|0)\d{8,9}$/.test(phone)) && ok;
+    ok = setInvalid("email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
+    return ok;
+  }
+
+  form.addEventListener("input", e => {
+    const field = e.target.closest(".field");
+    if (field && field.classList.contains("invalid")) validate();
+  });
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    const params = new URLSearchParams(location.search);
+    const lead = {
+      has_business: form.querySelector('input[name="has_business"]:checked').value,
+      full_name: form.full_name.value.trim(),
+      phone: form.phone.value.trim(),
+      email: form.email.value.trim(),
+      source: SOURCE,
+      page_url: location.href,
+      submitted_at: new Date().toISOString(),
+      utm_source: params.get("utm_source") || "",
+      utm_medium: params.get("utm_medium") || "",
+      utm_campaign: params.get("utm_campaign") || "",
+      utm_content: params.get("utm_content") || "",
+      utm_term: params.get("utm_term") || ""
+    };
+
+    btn.disabled = true;
+    btn.textContent = "שולח...";
+    document.getElementById("sendError").style.display = "none";
+
+    // Backup copy to the Make queue; a form-encoded "simple" request needs no CORS preflight.
+    fetch(WEBHOOK_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(lead), keepalive: true }).catch(() => {});
+
+    try {
+      const res = await fetch(CRM_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mapped_data: {
+            full_name: lead.full_name,
+            phone: lead.phone,
+            email: lead.email,
+            landing_page: FORM_NAME,
+            source: SOURCE
+          },
+          raw_lead_data: {
+            form_name: FORM_NAME,
+            "יש_לך_עסק?": lead.has_business,
+            page_url: lead.page_url,
+            submitted_at: lead.submitted_at,
+            utm_source: lead.utm_source,
+            utm_medium: lead.utm_medium,
+            utm_campaign: lead.utm_campaign,
+            utm_content: lead.utm_content,
+            utm_term: lead.utm_term
+          }
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error("CRM rejected the lead");
+      form.style.display = "none";
+      document.getElementById("thanks").style.display = "block";
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = "שריינו לי מקום 👈";
+      document.getElementById("sendError").style.display = "block";
+    }
+  });
+</script>
+</body>
+</html>

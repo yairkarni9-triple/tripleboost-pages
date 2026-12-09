@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TIRAN by AMY — דוח קמפיין</title>
+<style>
+:root{
+  --bg:#f3f6fa; --card:#fff; --ink:#17212b; --muted:#687684; --line:#e4e9ef;
+  --blue:#156fd1; --blue2:#0b4d95; --blue-soft:#edf5ff; --green:#177356;
+  --amber:#9a6700; --amber-bg:#fff4d6; --shadow:0 10px 28px rgba(31,49,73,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;line-height:1.55}
+.wrap{max-width:1450px;margin:auto;padding:28px 22px 60px}
+.hero{background:linear-gradient(135deg,var(--blue2),var(--blue));color:white;border-radius:24px;padding:34px 36px;box-shadow:var(--shadow)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;opacity:.78}
+h1{font-size:36px;line-height:1.1;margin:5px 0 7px}
+.hero p{margin:0;opacity:.92}
+.period-pill{padding:9px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.27);background:rgba(255,255,255,.1);font-size:13px;white-space:nowrap}
+
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px 16px;box-shadow:0 4px 15px rgba(31,49,73,.035)}
+.kpi .lab{font-size:12px;color:var(--muted);font-weight:750}
+.kpi .val{font-size:26px;font-weight:900;margin-top:4px;letter-spacing:-.025em}
+.kpi.main{background:var(--blue-soft);border-color:#cfe2fa}
+.kpi.main .val{color:var(--blue2)}
+
+.section{margin-top:30px}
+.sec-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:12px}
+.sec-head h2{margin:0;font-size:23px}
+.sec-head p{margin:0;color:var(--muted);font-size:13px}
+
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.summary-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.summary-card .hint{font-size:12px;color:var(--muted);font-weight:700}
+.summary-card .headline{font-size:23px;font-weight:900;margin:4px 0}
+.summary-card .desc{font-size:13px;color:#53616f}
+.summary-card.accent{border-top:4px solid var(--blue)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:1080px}
+thead th{background:#f9fbfd;color:#52606d;font-size:12px;font-weight:800;padding:13px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:13px 14px;border-bottom:1px solid var(--line);font-size:14px;white-space:nowrap;vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#fcfdff}
+.row-title{font-weight:850}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;margin-right:6px;vertical-align:middle}
+.badge.warn{background:var(--amber-bg);color:var(--amber)}
+
+.mini-bar{height:28px;width:190px;background:#eef2f6;border-radius:8px;position:relative;overflow:hidden}
+.mini-bar-fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#9bc6f5,var(--blue));border-radius:8px}
+.mini-bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:850;color:#15314f}
+
+.gender-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.gender-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.gender-name{font-weight:850;font-size:16px}
+.gender-number{font-size:31px;font-weight:950;margin:3px 0 1px}
+.gender-meta{font-size:13px;color:var(--muted)}
+.gender-card.info{background:#f8fafc}
+
+.insight-list{display:grid;grid-template-columns:1.25fr .75fr;gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.note h3{margin:0 0 9px;font-size:17px}
+.note ul{padding-right:19px;margin:0;color:#43515f}
+.note li{margin:7px 0}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.summary-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:780px){
+ .wrap{padding:16px 10px 38px} .hero{padding:25px 21px;border-radius:18px} h1{font-size:29px}
+ .kpis,.summary-grid,.gender-grid,.insight-list{grid-template-columns:1fr 1fr}
+ .sec-head{align-items:flex-start;flex-direction:column;gap:2px}
+}
+@media(max-width:520px){.kpis,.summary-grid,.gender-grid,.insight-list{grid-template-columns:1fr}}
+@media print{body{background:#fff}.wrap{max-width:none;padding:0}.hero,.card,.kpi,.summary-card,.gender-card,.note{box-shadow:none}.section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">META ADS • PERFORMANCE REPORT</div>
+        <h1>TIRAN by AMY</h1>
+        <p>Herzeliya | CBO — ריכוז נתוני הקמפיין לפי קהלים, גיל, מין, פלטפורמה וזמן</p>
+      </div>
+      <div class="period-pill">27.05.2026–22.09.2026</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <h2>תמונת מצב כללית</h2>
+      <p>ללא הצגת סכום ההוצאה הכולל</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi main"><div class="lab">לידים</div><div class="val">1,128</div></div>
+      <div class="kpi main"><div class="lab">עלות ממוצעת לליד</div><div class="val">₪28.73</div></div>
+      <div class="kpi"><div class="lab">חשיפות</div><div class="val">821,280</div></div>
+      <div class="kpi"><div class="lab">אנשים שהגענו אליהם</div><div class="val">127,608</div></div>
+      <div class="kpi"><div class="lab">תדירות</div><div class="val">6.44</div></div>
+      <div class="kpi"><div class="lab">קליקים — הכול</div><div class="val">18,614</div></div>
+      <div class="kpi"><div class="lab">CTR — הכול</div><div class="val">2.27%</div></div>
+      <div class="kpi"><div class="lab">CPC — הכול</div><div class="val">₪1.72</div></div>
+      <div class="kpi"><div class="lab">CPM</div><div class="val">₪38.94</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><h2>מה רואים במבט מהיר</h2><p>הנתונים הבולטים ביותר מתוך הפילוחים שסיפקת</p></div>
+    <div class="summary-grid">
+      <div class="summary-card accent"><div class="hint">פלטפורמה עם יותר לידים</div><div class="headline">Instagram — 580</div><div class="desc">51.4% מהלידים • CPL של ₪27.52</div></div>
+      <div class="summary-card accent"><div class="hint">קבוצת גיל עם הכי הרבה לידים</div><div class="headline">45–54 — 250</div><div class="desc">22.2% מהלידים • CPL של ₪27.54</div></div>
+      <div class="summary-card accent"><div class="hint">פילוח לפי מין</div><div class="headline">זכר — 667</div><div class="desc">CPL של ₪27.87 לעומת ₪29.84 בנקבה</div></div>
+      <div class="summary-card accent"><div class="hint">חודש מלא עם הכי הרבה לידים</div><div class="headline">יוני — 376</div><div class="desc">CPL של ₪23.90</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><h2>פילוח לפי מין</h2><p>הפילוח החדש שהוספת</p></div>
+    <div class="gender-grid">
+      <div class="gender-card">
+        <div class="gender-name">זכר</div>
+        <div class="gender-number">667 לידים</div>
+        <div class="gender-meta">59.1% מכלל הלידים • CPL ₪27.87 • 504,843 חשיפות • Reach 69,565</div>
+      </div>
+      <div class="gender-card">
+        <div class="gender-name">נקבה</div>
+        <div class="gender-number">445 לידים</div>
+        <div class="gender-meta">39.5% מכלל הלידים • CPL ₪29.84 • 303,388 חשיפות • Reach 55,564</div>
+      </div>
+      <div class="gender-card info">
+        <div class="gender-name">הערת סיווג</div>
+        <div class="gender-number">1,112 / 1,128</div>
+        <div class="gender-meta">הצילום מציג 1,112 לידים מסווגים לפי מין. 16 לידים נוספים אינם מופיעים בשתי השורות שהוצגו.</div>
+      </div>
+    </div>
+    <div class="card table-wrap">
+      <table>
+        <thead><tr><th>מין</th><th>לידים</th><th>נתח מהלידים</th><th>עלות לליד</th><th>חשיפות</th><th>Reach</th><th>תדירות מחושבת</th><th>CPM</th><th>נפח לידים</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="row-title">זכר</td>
+          <td><b>667</b></td>
+          <td>59.1%</td>
+          <td>₪27.87</td>
+          <td>504,843</td>
+          <td>69,565</td>
+          <td>7.26</td>
+          <td>₪36.44</td>
+          <td><div class="mini-bar"><div class="mini-bar-fill" style="width:100.0%"></div><span>667 לידים</span></div></td>
+        </tr>
+        <tr>
+          <td class="row-title">נקבה</td>
+          <td><b>445</b></td>
+          <td>39.5%</td>
+          <td>₪29.84</td>
+          <td>303,388</td>
+          <td>55,564</td>
+          <td>5.46</td>
+          <td>₪43.09</td>
+          <td><div class="mini-bar"><div class="mini-bar-fill" style="width:66.7%"></div><span>445 לידים</span></div></td>
+        </tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><h2>פילוח לפי פלטפורמה</h2><p>Facebook מול Instagram</p></div>
+    <div class="card table-wrap">
+      <table>
+        <thead><tr><th>פלטפורמה</th><th>לידים</th><th>נתח מהלידים</th><th>עלות לליד</th><th>חשיפות</th><th>Reach</th><th>תדירות מחושבת</th><th>CPM</th><th>נפח לידים</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="row-title">Facebook</td>
+          <td><b>548</b></td>
+          <td>48.6%</td>
+          <td>₪30.03</td>
+          <td>469,894</td>
+          <td>85,952</td>
+          <td>5.47</td>
+          <td>₪34.38</td>
+          <td><div class="mini-bar"><div class="mini-bar-fill" style="width:94.5%"></div><span>548 לידים</span></div></td>
+        </tr>
+        <tr>
+          <td class="row-title">Instagram</td>
+          <td><b>580</b></td>
+          <td>51.4%</td>
+          <td>₪27.52</td>
+          <td>351,396</td>
+          <td>55,403</td>
+          <td>6.34</td>
+          <td>₪45.03</td>
+          <td><div class="mini-bar"><div class="mini-bar-fill" style="width:100.0%"></div><span>580 לידים</span></div></td>
+        </tr>
+        <tr>
+          <td class="row-title">ללא סיווג</td>
+          <td><b>—</b></td>
+          <td>—</td>
+          <td>—</td>
+          <td>3</td>
+          <td>3</td>
+          <td>1.00</td>
+          <td>₪33.33</td>
+          <td><div class="mini-bar"><div class="mini-bar-fill" style="width:0.0%"></div><span>—</span></div></td>
+        </tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><h2>פילוח לפי גיל</h2><p>כל קבוצות הגיל שנשלחו</p></div>
+    <div class="card table-wrap">
+      <table>
+        <thead><tr><th>גיל</th><th>לידים</th><th>נתח מהלידים</th><th>עלות לליד</th><th>חשיפות</th><th>Reach</th><th>תדירות מחושבת</th><th>CPM</th><th>נפח לידים</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="row-title">18–24</td>
+          <td><b>34</b></td>
+          <td>3.0%</td>
+          <td>₪41.48</td>
+          <td>79,307</td>
+          <td>11,723</td>
+          <td>6.77</td>
+          <td>₪17.78</td>
+          <td><div class="mini-bar"><div class="mini-bar-fill" style="width:13.6%"></div><span>34 לידים</span></div></td>
+        </tr>
+        <tr>
+          <td class="row-title">25–34</td>
+          <td><b>176</b></td>
+          <td>15.6%</td>
+          <td>₪27.40</td>
+          <td>186,432</td>
+          <td>22,928</td>
+          <td>8.13</td>
+          <td>₪25.43</td>
+          <td><div class="mini-bar"><div class="mini-bar-fill" style="width:70.4%"></div><span>176 לידים</span></div></td>
+        </tr>
+        <tr>
+          <td class="row-title">35–44</td>
+          <td><b>191</b></td>
+          <td>16.9%</td>
+          <td>₪26.41</td>
+          <td>129,816</td>
+          <td>17,053</td>
+          <td>7.61</td>
+          <td>₪38.65</td>
+          <td><div class="mini-bar"><div class="mini-bar-fill" style="width:76.4%"></div><span>191 לידים</span></div></td>
+        </tr>
+        <tr>
+          <td class="row-title">45–54</td>
+          <td><b>250</b></td>
+          <td>22.2%</td>
+          <td>₪27.54</td>
+          <td>116,047</td>
+          <td>16,668</td>
+          <td>6.96</td>
+          <td>₪57.90</td>
+          <td><div class="mini-bar"><div class="mini-bar-fill" style="width:100.0%"></div><span>250 לידים</span></div></td>
+        </tr>
+        <tr>
+          <td class="row-title">55–64</td>
+          <td><b>235</b></td>
+          <td>20.8%</td>
+          <td>₪29.29</td>
+          <td>105,761</td>
+          <td>16,448</td>
+          <td>6.43</td>
+          <td>₪63.97</td>
+          <td><div class="mini-bar"><div class="mini-bar-fill" style="width:94.0%"></div><span>235 לידים</span></div></td>
+        </tr>
+        <tr>
+          <td class="row-title">65+</td>
+          <td><b>242</b></td>
+          <td>21.5%</td>
+          <td>₪30.39</td>
+          <td>203,895</td>
+          <td>41,401</td>
+          <td>4.92</td>
+          <td>₪35.92</td>
+          <td><div class="mini-bar"><div class="mini-bar-fill" style="width:96.8%"></div><span>242 לידים</span></div></td>
+        </tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><h2>ביצועים לאורך זמן</h2><p>מאי וספטמבר הן תקופות חלקיות ולכן מסומנות בנפרד</p></div>
+    <div class="card table-wrap">
+      <table>
+        <thead><tr><th>תקופה</th><th>לידים</th><th>נתח מהלידים</th><th>עלות לליד</th><th>חשיפות</th><th>Reach</th><th>תדירות מחושבת</th><th>CPM</th><th>נפח לידים</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="row-title">27–31.05.2026 <span class="badge warn">תקופה חלקית</span></td>
+          <td><b>120</b></td>
+          <td>10.6%</td>
+          <td>₪12.40</td>
+          <td>34,416</td>
+          <td>12,639</td>
+          <td>2.72</td>
+          <td>₪43.23</td>
+          <td><div class="mini-bar"><div class="mini-bar-fill" style="width:31.9%"></div><span>120 לידים</span></div></td>
+        </tr>
+        <tr>
+          <td class="row-title">01–30.06.2026</td>
+          <td><b>376</b></td>
+          <td>33.3%</td>
+          <td>₪23.90</td>
+          <td>235,007</td>
+          <td>48,469</td>
+          <td>4.85</td>
+          <td>₪38.23</td>
+          <td><div class="mini-bar"><div class="mini-bar-fill" style="width:100.0%"></div><span>376 לידים</span></div></td>
+        </tr>
+        <tr>
+          <td class="row-title">01–31.07.2026</td>
+          <td><b>281</b></td>
+          <td>24.9%</td>
+          <td>₪33.19</td>
+          <td>178,761</td>
+          <td>42,237</td>
+          <td>4.23</td>
+          <td>₪51.99</td>
+          <td><div class="mini-bar"><div class="mini-bar-fill" style="width:74.7%"></div><span>281 לידים</span></div></td>
+        </tr>
+        <tr>
+          <td class="row-title">01–31.08.2026</td>
+          <td><b>231</b></td>
+          <td>20.5%</td>
+          <td>₪37.00</td>
+          <td>247,591</td>
+          <td>69,045</td>
+          <td>3.59</td>
+          <td>₪33.32</td>
+          <td><div class="mini-bar"><div class="mini-bar-fill" style="width:61.4%"></div><span>231 לידים</span></div></td>
+        </tr>
+        <tr>
+          <td class="row-title">01–22.09.2026 <span class="badge warn">תקופה חלקית</span></td>
+          <td><b>120</b></td>
+          <td>10.6%</td>
+          <td>₪34.74</td>
+          <td>125,518</td>
+          <td>46,499</td>
+          <td>2.70</td>
+          <td>₪31.55</td>
+          <td><div class="mini-bar"><div class="mini-bar-fill" style="width:31.9%"></div><span>120 לידים</span></div></td>
+        </tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section insight-list">
+    <div class="note">
+      <h3>תובנות מרכזיות</h3>
+      <ul>
+        <li>Instagram הביא 580 לידים לעומת 548 ב-Facebook, עם עלות לליד נמוכה יותר: ₪27.52 לעומת ₪30.03.</li>
+        <li>בפילוח לפי מין, השורה של זכר מציגה 667 לידים בעלות ₪27.87 לליד, לעומת 445 לידים בעלות ₪29.84 בשורה של נקבה.</li>
+        <li>הגילאים 45–54, 55–64 ו-65+ מייצרים יחד 727 לידים — כ-64.5% מכלל הלידים בקמפיין.</li>
+        <li>18–24 היא קבוצת הגיל עם נפח הלידים הנמוך ביותר — 34 — ועם CPL של ₪41.48.</li>
+        <li>מבין החודשים המלאים, יוני מציג 376 לידים ו-CPL של ₪23.90.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>איך לקרוא את הדוח</h3>
+      <ul>
+        <li>Reach הוא מספר האנשים הייחודיים שנחשפו לפחות פעם אחת.</li>
+        <li>תדירות מחושבת = חשיפות ÷ Reach.</li>
+        <li>Reach בפילוחים שונים אינו סכום שאפשר לחבר, משום שאותו אדם יכול להופיע ביותר מפילוח אחד.</li>
+        <li>הוצאה כוללת הושמטה בכוונה מהדוח.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="foot">TIRAN by AMY • נתוני Meta Ads שסופקו עד 22.09.2026</div>
+</main>
+</body>
+</html>

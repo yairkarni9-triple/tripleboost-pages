@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisageX — אסטרטגיית שיווק להאצת סבב הגיוס</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#605FFB;--purple2:#7c5cff;--purpleLight:rgba(96,95,251,.10);
+  --black:#09090c;--white:#fff;--gray:#f7f7fd;--mid:#e4e4ef;--text:#69697a;
+  --green:#22c55e;--red:#ff4b55;--blue:#1d4ed8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Heebo',sans-serif;background:#fff;color:#0a0a0a;direction:rtl;overflow-x:hidden}
+.progress{position:fixed;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--purple),#9b7cff);width:0;z-index:9999}
+.nav-dots{position:fixed;left:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:999}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:#d7d7e3;cursor:pointer;transition:.25s}.nav-dot.active{background:var(--purple);transform:scale(1.55)}
+.hero{min-height:100vh;background:#08080b;display:flex;align-items:center;justify-content:center;text-align:center;padding:70px 24px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 40%,rgba(96,95,251,.25),transparent 68%),linear-gradient(135deg,rgba(96,95,251,.07),transparent 40%)}
+.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(120,100,255,.28);border-radius:50%;top:-170px;left:-150px;box-shadow:0 0 90px rgba(96,95,251,.25)}
+.hero-in{position:relative;z-index:2;max-width:940px}.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(139,120,255,.6);color:#d9d2ff;border-radius:999px;padding:7px 16px;font-size:12px;font-weight:800;margin-bottom:24px;background:rgba(96,95,251,.07)}
+.hero h1{font-size:clamp(38px,6vw,74px);line-height:1.04;font-weight:900;color:#fff;margin-bottom:20px}.hero h1 span{color:#7668ff}.hero-sub{font-size:clamp(16px,2vw,20px);color:rgba(255,255,255,.6);line-height:1.7;max-width:720px;margin:0 auto 32px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.chip{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.055);color:rgba(255,255,255,.75);padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700}
+.hero-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:650px;margin:36px auto 0}.hero-kpi{padding:18px;border:1px solid rgba(255,255,255,.10);border-radius:16px;background:rgba(255,255,255,.04)}.hero-kpi b{display:block;color:#fff;font-size:26px}.hero-kpi span{font-size:12px;color:rgba(255,255,255,.48)}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:2px;color:rgba(255,255,255,.32)}
+.sec{min-height:100vh;padding:84px 24px;display:flex;justify-content:center;align-items:center}.white{background:#fff}.gray{background:var(--gray)}.dark{background:#09090c;color:#fff}.inner{max-width:880px;width:100%;display:grid;grid-template-columns:92px 1fr;gap:46px;align-items:start}.left{display:flex;flex-direction:column;align-items:center;gap:12px}.num{font-size:clamp(84px,10vw,132px);font-weight:900;color:var(--purple);opacity:.12;line-height:.9}.badge{background:var(--purple);color:#fff;font-size:11px;font-weight:800;padding:5px 12px;border-radius:999px;white-space:nowrap}.tag{font-size:11px;color:var(--purple);font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:8px}.title{font-size:clamp(28px,4vw,46px);line-height:1.15;font-weight:900;margin-bottom:12px}.title span{color:var(--purple)}.micro{font-size:14px;line-height:1.75;color:var(--text);max-width:650px;margin-bottom:26px}.dark .micro{color:rgba(255,255,255,.48)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{padding:20px;border-radius:16px;border:1.5px solid var(--mid);background:#fff}.card.purple{background:#f1f0ff;border-color:rgba(96,95,251,.25)}.dark .card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.10)}.icon{font-size:24px;margin-bottom:10px}.card h3{font-size:15px;font-weight:900;margin-bottom:6px}.card p{font-size:13px;line-height:1.6;color:var(--text)}.dark .card p{color:rgba(255,255,255,.48)}
+.stat-line{margin-top:20px;background:linear-gradient(90deg,#efeeff,#f8f7ff);border:1px solid rgba(96,95,251,.2);padding:14px 18px;border-radius:14px;text-align:center;color:#514df3;font-size:14px;font-weight:800}
+.media-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}.media-card{padding:18px 16px;border-radius:15px;border:1px solid #e6e6f2;background:#fff}.media-name{font-size:16px;font-weight:900;margin-bottom:6px}.media-role{font-size:12px;color:var(--text);line-height:1.55}.price{display:inline-block;margin-top:9px;padding:4px 9px;border-radius:999px;background:#efeeff;color:#514df3;font-size:11px;font-weight:800}
+.flow{display:flex;flex-direction:column;gap:5px;margin-top:10px}.flow-step{padding:15px 18px;border-radius:12px;border:1px solid rgba(96,95,251,.18);background:#f2f1ff;display:flex;align-items:center;gap:14px}.flow-step:nth-child(2){margin:0 12px;background:#f3f5ff}.flow-step:nth-child(3){margin:0 24px;background:#f4f8ff}.flow-step:nth-child(4){margin:0 36px;background:linear-gradient(135deg,#605FFB,#4c49dd);color:#fff}.flow-num{width:34px;height:34px;border-radius:9px;background:#fff;color:var(--purple);display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}.flow-step:nth-child(4) .flow-num{background:rgba(255,255,255,.15);color:#fff}.flow h3{font-size:14px}.flow p{font-size:12px;color:var(--text);margin-top:2px}.flow-step:nth-child(4) p{color:rgba(255,255,255,.7)}
+.platform{padding:20px;border-radius:15px;border:1px solid var(--mid);background:#fff}.platform strong{font-size:16px}.platform p{font-size:12.5px;line-height:1.6;color:var(--text);margin-top:6px}
+.fomo-box{background:linear-gradient(135deg,#11111a,#0c0c11);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:28px;display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}.fomo-copy h3{font-size:30px;line-height:1.12;margin-bottom:12px}.fomo-copy h3 span{color:#7d70ff}.fomo-copy p{font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.54)}.newsletter{background:#fff;color:#0a0a0a;border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}.newsletter .from{font-size:11px;color:#6d6d7d;margin-bottom:12px}.newsletter h4{font-size:26px;line-height:1.15;margin-bottom:8px}.newsletter h4 span{color:var(--purple)}.newsletter p{font-size:12px;color:#6c6c7c;line-height:1.55}.cta-red{margin-top:14px;background:var(--red);color:#fff;border-radius:999px;padding:10px;text-align:center;font-size:12px;font-weight:900}
+.budget-big{font-size:56px;font-weight:900;color:var(--purple);line-height:1}.budget-sub{font-size:13px;color:var(--text);margin:8px 0 24px}.budget-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.budget-card{padding:18px;border:1px solid var(--mid);border-radius:14px;background:#fff;text-align:center}.budget-card h3{font-size:14px;margin-bottom:6px}.budget-card p{font-size:12px;color:var(--text);line-height:1.55}.budget-note{margin-top:18px;padding:14px 18px;border-radius:13px;background:#efeeff;color:#514df3;font-size:13px;font-weight:800;text-align:center}
+.summary{min-height:100vh;background:#09090c;padding:90px 24px;display:flex;align-items:center;justify-content:center}.summary-in{max-width:780px;width:100%}.summary-label{text-align:center;color:#9388ff;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:12px}.summary h2{text-align:center;color:#fff;font-size:clamp(30px,4.5vw,50px);line-height:1.15;margin-bottom:30px}.summary h2 span{color:#7568ff}.sum-list{display:flex;flex-direction:column;gap:10px}.sum-row{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.05);border-radius:13px;padding:16px}.sum-n{width:36px;height:36px;background:var(--purple);border-radius:9px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}.sum-row h3{font-size:14px;color:#fff}.sum-row p{font-size:12px;color:rgba(255,255,255,.46);margin-top:3px}.goal{margin-top:24px;border:1px solid rgba(96,95,251,.42);background:rgba(96,95,251,.10);border-radius:14px;color:#d8d3ff;padding:16px 18px;text-align:center;font-size:14px;font-weight:800}
+.fade{opacity:0;transform:translateY(20px);transition:.55s}.fade.show{opacity:1;transform:none}
+.footer{background:#09090c;border-top:1px solid rgba(255,255,255,.06);color:rgba(255,255,255,.28);text-align:center;padding:24px;font-size:12px}
+@media(max-width:760px){.inner{grid-template-columns:1fr;gap:20px}.left{flex-direction:row}.num{font-size:56px}.grid2,.grid3,.grid4,.media-row,.budget-grid,.fomo-box,.hero-kpis{grid-template-columns:1fr}.nav-dots{display:none}.sec{padding:65px 20px}.fomo-copy h3{font-size:26px}.budget-big{font-size:44px}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav class="nav-dots">
+  <div class="nav-dot active" onclick="go(0)"></div><div class="nav-dot" onclick="go(1)"></div><div class="nav-dot" onclick="go(2)"></div><div class="nav-dot" onclick="go(3)"></div><div class="nav-dot" onclick="go(4)"></div><div class="nav-dot" onclick="go(5)"></div><div class="nav-dot" onclick="go(6)"></div>
+</nav>
+
+<section class="hero" data-index="0">
+  <div class="hero-in">
+    <div class="hero-badge">VisageX · אסטרטגיית האצת גיוס</div>
+    <h1>מהלך רחב לבניית נוכחות<br><span>ומומנטום חזק סביב הסבב</span></h1>
+    <p class="hero-sub">נוכחות רחבה בגופי מדיה מובילים, בניית הוכחה חברתית ורעש סביב הסבב, יצירת שכבת דאטה ורימרקטינג, והפצה חכמה ב-Google, Meta ו-Taboola.</p>
+    <div class="hero-chips"><div class="chip">TheMarker</div><div class="chip">Calcalist</div><div class="chip">Maariv</div><div class="chip">The Times of Israel</div><div class="chip">Google</div><div class="chip">Meta</div><div class="chip">Taboola</div></div>
+    <div class="hero-kpis">
+      <div class="hero-kpi"><b>137%</b><span>מיעד הגיוס</span></div>
+      <div class="hero-kpi"><b>$15K</b><span>השקעה מינימלית</span></div>
+      <div class="hero-kpi"><b>40K ₪</b><span>תקציב מומלץ למהלך</span></div>
+    </div>
+  </div>
+  <div class="scroll">SCROLL ↓</div>
+</section>
+
+<section class="sec white" data-index="1">
+  <div class="inner">
+    <div class="left"><div class="num">1</div><div class="badge">חשיפה</div></div>
+    <div class="fade">
+      <div class="tag">שלב ראשון</div>
+      <div class="title">לבנות נוכחות רחבה<br><span>ולחזק אמון בסבב</span></div>
+      <div class="micro">המטרה היא לא להסתמך על מקור חשיפה אחד. אנחנו רוצים שהמשקיע הפוטנציאלי יפגוש את VisageX בכמה גופי תוכן מוכרים, יקבל הוכחה חברתית ממספר מקורות וירגיש שיש סביב הסבב נוכחות, עניין ורעש אמיתי.</div>
+      <div class="media-row" style="grid-template-columns:repeat(3,1fr)">
+        <div class="media-card"><div class="media-name">TheMarker</div><div class="media-role">להמשיך את הנוכחות שכבר נבנתה סביב VisageX ולחזק את שכבת האמון מול קהל המשקיעים.</div></div>
+        <div class="media-card"><div class="media-name">Calcalist</div><div class="media-role">כתבה בגוף כלכלי מרכזי שמייצרת הוכחה חברתית, רעש סביב הסבב ותנועה חדשה לעמוד ההשקעה.</div><div class="price">עלות מדיה: ₪3,000</div></div>
+        <div class="media-card"><div class="media-name">Maariv</div><div class="media-role">כתבה נוספת שמרחיבה את הנוכחות, מחזקת את התחושה שהמהלך נמצא בתנועה ומייצרת נקודת כניסה נוספת לעמוד הסבב.</div><div class="price">עלות מדיה: ₪1,800</div></div>
+      </div>
+      <div class="stat-line">המטרה: להשתמש ב-TheMarker, כלכליסט ומעריב קודם כול כהוכחה חברתית וכמנוע ליצירת רעש ונוכחות — ובמקביל להפוך את החשיפה גם לתנועה מדידה לעמוד הסבב.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec gray" data-index="2">
+  <div class="inner">
+    <div class="left"><div class="num">2</div><div class="badge">דאטה</div></div>
+    <div class="fade">
+      <div class="tag">שלב שני</div>
+      <div class="title">כל חשיפה צריכה להפוך<br><span>לדאטה שניתן לעבוד איתו</span></div>
+      <div class="micro">לא מספיק שמשקיע יקרא כתבה. המהלך צריך להיות מדיד, מתויג ומתוכנן כך שנוכל לזהות התעניינות, לצבור קהלים ולהחזיר מתעניינים שוב למסלול ההשקעה.</div>
+      <div class="flow">
+        <div class="flow-step"><div class="flow-num">1</div><div><h3>חשיפה בכתבה / ניוזלטר / מודעה</h3><p>המשקיע פוגש את VisageX בנקודת מגע ראשונה.</p></div></div>
+        <div class="flow-step"><div class="flow-num">2</div><div><h3>כניסה לעמוד הסבב</h3><p>כל תנועה נשלחת עם UTM ומדידה מסודרת כדי להבין מאיפה הגיע העניין.</p></div></div>
+        <div class="flow-step"><div class="flow-num">3</div><div><h3>בניית קהלי רימרקטינג</h3><p>פיקסל בכל נכס שבו הדבר אפשרי + צבירת קהלים בעמוד הסבב ובנכסים שבשליטתנו.</p></div></div>
+        <div class="flow-step"><div class="flow-num">4</div><div><h3>החזרה להשקעה</h3><p>Google, Meta ו-Taboola מחזירים את המתעניין שוב ושוב למסרים חזקים יותר.</p></div></div>
+      </div>
+      <div class="stat-line">היעד: להפוך כל חשיפה שנרכשת למדיה שאפשר להמשיך לעבוד איתה — ולא לאבד את המתעניין אחרי ביקור אחד.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white" data-index="3">
+  <div class="inner">
+    <div class="left"><div class="num">3</div><div class="badge">מדיה</div></div>
+    <div class="fade">
+      <div class="tag">שלב שלישי</div>
+      <div class="title">מעטפת מדיה רחבה<br><span>שדוחפת את הסבב קדימה</span></div>
+      <div class="micro">לאחר שבנינו אמון וצבענו את המתעניינים, אנחנו מעלים שכבת פרסום רחבה שמטרתה לחזק תדירות, לייצר עוד כניסות ולתפוס את המשקיע בכמה פלטפורמות במקביל.</div>
+      <div class="grid3">
+        <div class="platform"><strong>Google</strong><p>Search לקהלים עם כוונת חיפוש גבוהה, Brand Search, Display/YouTube לפי הצורך ורימרקטינג למי שכבר נחשף.</p></div>
+        <div class="platform"><strong>Meta</strong><p>Facebook + Instagram לקהלים רלוונטיים, Lookalikes ורימרקטינג עם מסרי מומנטום, הוכחה ו-FOMO.</p></div>
+        <div class="platform"><strong>Taboola</strong><p>הרחבת Reach דרך Native, הפצת כתבות ותוכן למשקיעים חדשים והחזרת מתעניינים למסלול.</p></div>
+      </div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="card purple"><div class="icon">🎯</div><h3>קהל חדש</h3><p>להביא עוד משקיעים פוטנציאליים אל התוכן ואל עמוד הסבב.</p></div>
+        <div class="card"><div class="icon">🔁</div><h3>קהל שכבר התעניין</h3><p>לרדוף חכם אחרי מי שכבר קרא, נכנס, בדק או התעניין — אבל עדיין לא השקיע.</p></div>
+      </div>
+      <div class="stat-line">המטרה האסטרטגית: מהלך מספיק רחב כדי שהשקעה משמעותית אחת תוכל להצדיק את כל פעילות המדיה.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" data-index="4">
+  <div class="inner">
+    <div class="left"><div class="num" style="color:#fff;opacity:.08">4</div><div class="badge">FOMO</div></div>
+    <div class="fade">
+      <div class="tag">שלב רביעי</div>
+      <div class="title">להפוך את המומנטום<br><span>לטריגר לפעולה</span></div>
+      <div class="micro">כאן אנחנו משתמשים בנתון החזק ביותר שיש לנו כרגע: VisageX כבר הגיעה ל-137% מיעד הגיוס. המהלך נועד לקחת את ההוכחה הזו ולהחזיר באמצעותה את כל מי שכבר נחשף, קרא, נכנס לעמוד או התעניין — אבל עדיין לא השקיע.</div>
+      <div class="fomo-box">
+        <div class="fomo-copy">
+          <h3>עברנו <span>137%</span> מהיעד.<br>הגיוס כבר עבר את היעד המקורי.</h3>
+          <p>זה המסר המרכזי של הניוזלטר ב-The Times of Israel: הסבב כבר קיבל אמון ממשקיעים ועבר את יעד הגיוס. במקביל נריץ ריטרגטינג לכל מי שכבר היה בעמוד, ונשלח אימייל ממוקד לקהל שהתעניין בעבר ולא השקיע — באותו עיקרון של המהלך שכבר עבד לנו מצוין בפעם הקודמת.</p>
+        </div>
+        <div class="newsletter">
+          <div class="from">The Times of Israel · Investor Update</div>
+          <h4>VisageX כבר על <span>137% מיעד הגיוס</span></h4>
+          <p>הסבב כבר עבר את היעד המקורי וקיבל אמון ממשקיעים שכבר הצטרפו. עכשיו אנחנו חוזרים למי שכבר נחשף והביע עניין, עם עדכון שממחיש את המומנטום שנבנה סביב החברה.</p>
+          <div class="cta-red">לצפייה בעמוד ההשקעה →</div>
+        </div>
+      </div>
+      <div class="grid3" style="margin-top:14px">
+        <div class="card"><h3>Newsletter</h3><p>עדכון ייעודי ב-The Times of Israel סביב 137% מהיעד והעובדה שהסבב כבר עבר את היעד המקורי.</p></div>
+        <div class="card"><h3>Retargeting</h3><p>חזרה לכל מי שביקר בעמוד הסבב עם מסרים של מומנטום, הוכחה חברתית ו-FOMO.</p></div>
+        <div class="card"><h3>Email לקהל חם</h3><p>הוצאה יזומה של אימייל למי שהתעניין בעבר ולא השקיע — במתכונת שכבר עבדה לנו מצוין במהלך הקודם.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white" data-index="5">
+  <div class="inner">
+    <div class="left"><div class="num">5</div><div class="badge">תקציב</div></div>
+    <div class="fade">
+      <div class="tag">המלצה תקציבית</div>
+      <div class="title">תקציב מומלץ למהלך:<br><span>40,000 ₪</span></div>
+      <div class="micro">התקציב נועד להתחלק בין נוכחות מדיה, הפצה, רימרקטינג וניוזלטר — ולא להיות “תקציב פלטפורמה” בלבד. המטרה היא לבנות מערכת של כמה נקודות מגע שמחזקות זו את זו.</div>
+      <div class="budget-big">₪40,000</div>
+      <div class="budget-sub">תקציב כולל מומלץ למהלך הרחב</div>
+      <div class="budget-grid">
+        <div class="budget-card"><h3>כתבות וחשיפה</h3><p>TheMarker · Calcalist · Maariv</p></div>
+        <div class="budget-card"><h3>הפצה ורימרקטינג</h3><p>Google · Meta · Taboola</p></div>
+        <div class="budget-card"><h3>מדידה ודאטה</h3><p>UTM, פיקסלים, קהלים, מעקב אחרי מקורות.</p></div>
+        <div class="budget-card"><h3>Newsletter + Email</h3><p>The Times of Israel + מסר 137% + אימייל לקהל שכבר התעניין.</p></div>
+      </div>
+      <div class="budget-note">החלוקה בין הערוצים תהיה דינמית ותותאם לביצועים בפועל, לקצב הסבב ולעלות החשיפה/הכניסה מכל מקור.</div>
+    </div>
+  </div>
+</section>
+
+<section class="summary" data-index="6">
+  <div class="summary-in fade">
+    <div class="summary-label">סיכום האסטרטגיה</div>
+    <h2>חשיפה רחבה. דאטה חכם.<br><span>רימרקטינג. מומנטום. סגירה.</span></h2>
+    <div class="sum-list">
+      <div class="sum-row"><div class="sum-n">1</div><div><h3>הוכחה חברתית ורעש דרך גופי תוכן מובילים</h3><p>TheMarker, כלכליסט ומעריב מחזקים אמון, מייצרים נוכחות סביב הסבב וגם מביאים תנועה חדשה לעמוד ההשקעה.</p></div></div>
+      <div class="sum-row"><div class="sum-n">2</div><div><h3>בניית שכבת דאטה סביב כל נקודת מגע</h3><p>UTM, פיקסלים היכן שניתן, צביעת קהלים ומעקב אחרי הכניסות לעמוד הסבב.</p></div></div>
+      <div class="sum-row"><div class="sum-n">3</div><div><h3>מעטפת מדיה ב-Google, Meta ו-Taboola</h3><p>גם רכישת קהל חדש וגם רימרקטינג אגרסיבי וחכם לקהל שכבר התעניין.</p></div></div>
+      <div class="sum-row"><div class="sum-n">4</div><div><h3>Newsletter + Retargeting + Email</h3><p>137% מהיעד הופך למסר החזק שמחזיר את כל מי שכבר התעניין: ניוזלטר ב-The Times of Israel, ריטרגטינג לכל מי שהיה בעמוד ואימייל ייעודי לקהל החם.</p></div></div>
+    </div>
+    <div class="goal">המטרה: לייצר סביב VisageX יותר אמון, יותר רעש ויותר נקודות מגע — ואז להשתמש ב-137% מהיעד כדי להחזיר מתעניינים חמים ולייצר השקעות משמעותיות נוספות.</div>
+  </div>
+</section>
+
+<footer class="footer">VisageX — אסטרטגיית שיווק להאצת סבב הגיוס · 2026</footer>
+<script>
+window.addEventListener('scroll',()=>{const d=document.documentElement;document.getElementById('progress').style.width=((d.scrollTop)/(d.scrollHeight-d.clientHeight)*100)+'%'});
+const fades=document.querySelectorAll('.fade');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});fades.forEach(x=>io.observe(x));
+const sections=document.querySelectorAll('section[data-index]'),dots=document.querySelectorAll('.nav-dot');const dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.index;dots.forEach((d,n)=>d.classList.toggle('active',n===i))}}),{threshold:.45});sections.forEach(s=>dio.observe(s));
+function go(i){document.querySelector('[data-index="'+i+'"]').scrollIntoView({behavior:'smooth'})}
+</script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<title>מפת ביקוש לקורסים · נועם סילמן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F3EF; --surface:#FFFFFF; --ink:#1E2326; --muted:#5D6670; --line:#DCD8D0;
+  --accent:#17655F; --accent-soft:#DCEEEB; --warm:#B4543A; --warm-soft:#F6E3DC;
+  --bar:#17655F; --bar2:#9DBFBA; --chip:#ECE8E1;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#15191B; --surface:#1D2326; --ink:#ECEAE5; --muted:#A3ABB2; --line:#33393D;
+    --accent:#5FBDB2; --accent-soft:#1F3533; --warm:#E58D72; --warm-soft:#3A2620;
+    --bar:#5FBDB2; --bar2:#35605B; --chip:#2A3033;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#15191B; --surface:#1D2326; --ink:#ECEAE5; --muted:#A3ABB2; --line:#33393D;
+  --accent:#5FBDB2; --accent-soft:#1F3533; --warm:#E58D72; --warm-soft:#3A2620;
+  --bar:#5FBDB2; --bar2:#35605B; --chip:#2A3033;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Assistant","Heebo",system-ui,sans-serif;font-size:17px;line-height:1.6;direction:rtl;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{font-family:"Frank Ruhl Libre","David",serif;text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,5vw,44px);font-weight:900}
+h2{font-size:28px;font-weight:700;margin-bottom:8px}
+h3{font-size:22px;font-weight:700}
+p{margin:0;max-width:68ch}
+.num,table td.n{font-family:"IBM Plex Sans Hebrew","Assistant",sans-serif;font-variant-numeric:tabular-nums}
+header{padding-block:48px 28px;border-bottom:1px solid var(--line);display:grid;gap:14px}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--accent);font-weight:700}
+.meta{color:var(--muted);font-size:15px}
+section{padding-block:36px;border-bottom:1px solid var(--line);display:grid;gap:18px}
+.lead{font-size:19px}
+.insights{display:grid;gap:12px;padding:0;margin:0;list-style:none}
+.insights li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.insights li b{color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:9px;justify-self:center}
+.dot.w{background:var(--warm)}
+/* chart */
+.chart{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.row{display:grid;grid-template-columns:minmax(150px,230px) 1fr 64px;gap:12px;align-items:center}
+.row .lbl{font-size:15px;font-weight:600}
+.track{height:16px;background:var(--chip);border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--bar)}
+.fill.cur{background:var(--warm)}
+.fill.lm{background:var(--bar2)}
+.row .v{font-size:15px;text-align:left}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);padding-top:6px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.sw{width:12px;height:12px;border-radius:2px;display:inline-block}
+@media (max-width:560px){.row{grid-template-columns:1fr 56px}.row .lbl{grid-column:1/-1}}
+/* course cards */
+.course{display:grid;gap:14px;padding-block:28px;border-top:1px solid var(--line)}
+.course:first-of-type{border-top:0;padding-top:4px}
+.chead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline}
+.rank{font-family:"IBM Plex Sans Hebrew",sans-serif;font-weight:600;color:var(--accent);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;background:var(--chip);border-radius:999px;padding:3px 11px;color:var(--ink)}
+.tag.good{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.tag.warn{background:var(--warm-soft);color:var(--warm);font-weight:700}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:16px}
+.kv dt{color:var(--muted);font-weight:600}
+.kv dd{margin:0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:420px}
+th{font-weight:600;color:var(--muted);text-align:right;font-size:13px;letter-spacing:.03em;padding:6px 10px;border-bottom:1px solid var(--line)}
+td{padding:6px 10px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:left}
+.note{background:var(--warm-soft);border-radius:8px;padding:14px 16px;font-size:15px}
+.note b{color:var(--warm)}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:4px;align-content:start}
+.step small{color:var(--muted);font-size:13px}
+.step b{font-size:16px}
+footer{padding-top:28px;color:var(--muted);font-size:14px;display:grid;gap:8px}
+</style>
+
+<div class="wrap">
+<header>
+<meta name="robots" content="noindex,nofollow">
+  <div class="eyebrow">מחקר מילות מפתח · אוקטובר 2026</div>
+  <h1>על מה אנשים מחפשים עזרה, ואיזה קורס עונה על זה</h1>
+  <p class="lead">ניתוח ביקוש בגוגל לקורס הבא של נועם סילמן, פסיכותרפיסט APT, אחרי "ממכרה לחברה" (תוכנית דיגיטלית של 21 יום לנשים, ₪197).</p>
+  <p class="meta">מקור: Google Keyword Planner, ישראל, ממוצע חודשי ספטמבר 2025 – אוגוסט 2026. נבדקו 4,692 מונחים שנאספו מההשלמה האוטומטית של גוגל סביב 80 נושאים רגשיים וזוגיים.</p>
+</header>
+
+<section>
+  <h2>השורה התחתונה</h2>
+  <ul class="insights">
+    <li><span class="dot"></span><p><b>הביקוש הכי גדול הוא בזוגיות פגועה: נרקיסיזם וקשרים רעילים.</b> בערך 7,800 חיפושים בחודש, תחרות נמוכה, והקליק בגוגל זול מאוד (₪0.05–0.22). זה המועמד הראשון לקורס הבא.</p></li>
+    <li><span class="dot"></span><p><b>אחריו: חרדה ומחשבות טורדניות (≈4,000), ביטחון עצמי ותסמונת המתחזה (≈3,900) וזוגיות ודייטים (≈3,100).</b> בזוגיות ודייטים המפרסמים כבר משלמים ₪5–13 לקליק, וזה סימן שיש שם כסף.</p></li>
+    <li><span class="dot w"></span><p><b>הנושא של הקורס הנוכחי, בדידות וחברות, קטן בחיפוש (≈1,250 בחודש).</b> אנשים לא מקלידים "אין לי חברות". את הקהל הזה מוצאים ברשתות החברתיות ולא בגוגל. לעומת זאת, "בדידות" עולה ₪17.78 לקליק, אז מי שכן מחפש שווה הרבה.</p></li>
+    <li><span class="dot w"></span><p><b>כמעט אף אחד לא מחפש "קורס" או "סדנה".</b> "קורס ביטחון עצמי" מקבל 70 חיפושים בחודש ו"סדנת העצמה לנשים" 50. אנשים מחפשים את הבעיה. לכן המשפך צריך להתחיל בתוכן על הבעיה (מאמר, סרטון, מיני־קורס חינמי) ורק אחריו להוביל לקורס בתשלום.</p></li>
+  </ul>
+</section>
+
+<section>
+  <h2>ביקוש לפי נושא</h2>
+  <p class="meta">סכום החיפושים החודשיים של המונחים הרלוונטיים בכל אשכול. הוצאתי רעשים: שמות של אנשים, סדרות, תשחצים, אתרי היכרויות, גזע כלבים ומונחים רפואיים.</p>
+  <div class="chart" role="img" aria-label="תרשים ביקוש חודשי לפי נושא">
+    <div class="row"><span class="lbl">נרקיסיזם וקשרים רעילים</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v num">7,800</span></div>
+    <div class="row"><span class="lbl">מיינדפולנס</span><div class="track"><div class="fill lm" style="width:56.4%"></div></div><span class="v num">4,400</span></div>
+    <div class="row"><span class="lbl">חרדה ומחשבות טורדניות</span><div class="track"><div class="fill" style="width:51.3%"></div></div><span class="v num">4,000</span></div>
+    <div class="row"><span class="lbl">ביטחון עצמי, מתחזה, פרפקציוניזם</span><div class="track"><div class="fill" style="width:50%"></div></div><span class="v num">3,900</span></div>
+    <div class="row"><span class="lbl">זוגיות, דייטים, סגנון התקשרות</span><div class="track"><div class="fill" style="width:39.7%"></div></div><span class="v num">3,100</span></div>
+    <div class="row"><span class="lbl">מוטיבציה, דחיינות, שחיקה</span><div class="track"><div class="fill lm" style="width:38.5%"></div></div><span class="v num">3,000</span></div>
+    <div class="row"><span class="lbl">פרידה ולב שבור (רגשי)</span><div class="track"><div class="fill" style="width:15.4%"></div></div><span class="v num">1,200</span></div>
+    <div class="row"><span class="lbl">בדידות וחברות (הקורס הנוכחי)</span><div class="track"><div class="fill cur" style="width:16%"></div></div><span class="v num">1,250</span></div>
+    <div class="row"><span class="lbl">כעס, קנאה, רגשות אשם</span><div class="track"><div class="fill lm" style="width:7.7%"></div></div><span class="v num">600</span></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--bar)"></i>מתאים לקורס בתשלום</span>
+      <span><i class="sw" style="background:var(--bar2)"></i>מתאים לתוכן חינמי שמביא לידים</span>
+      <span><i class="sw" style="background:var(--warm)"></i>הנושא הנוכחי</span>
+    </div>
+  </div>
+  <p class="meta">מחוץ לתרשים: דיכאון (≈3,500) וטראומה (≈400) הם נושאים קליניים. לא הייתי בונה עליהם קורס מכירה. בנוסף, "זוגיות" קפץ ל-9,900 חיפושים (עלייה של 517% בשלושה חודשים), כנראה בגלל אירוע תקשורתי, ולכן לא נכלל בסכום.</p>
+</section>
+
+<section>
+  <h2>הקורסים שהייתי בונה, לפי סדר עדיפות</h2>
+
+  <article class="course">
+    <div class="chead"><span class="rank">עדיפות 1</span><h3>לצאת מקשר רעיל: לזהות נרקיסיסט ולבנות את עצמך מחדש</h3></div>
+    <div class="tags"><span class="tag good">ביקוש ≈7,800 בחודש</span><span class="tag good">תחרות נמוכה</span><span class="tag good">קליק זול</span><span class="tag">התאמה גבוהה לנועם</span></div>
+    <dl class="kv">
+      <dt>למי</dt><dd>נשים בקשר רעיל, נשים שיצאו ממנו, ובנות של הורה נרקיסיסט</dd>
+      <dt>הבעיה</dt><dd>"אני לא בטוחה אם זה אני או הוא", תלות רגשית, גזלייטינג, וקושי לעזוב או להחלים</dd>
+      <dt>מבנה</dt><dd>אותו פורמט של 21 יום: לזהות, להשתחרר, לבנות גבולות וזהות חדשה</dd>
+    </dl>
+    <div class="tbl"><table>
+      <thead><tr><th>מונח חיפוש</th><th class="n">חיפושים בחודש</th><th class="n">ביד לראש העמוד</th></tr></thead>
+      <tbody>
+        <tr><td>נרקיסיסט</td><td class="n">4,400</td><td class="n">₪0.11</td></tr>
+        <tr><td>נרקיסיסטית</td><td class="n">590</td><td class="n">₪0.04</td></tr>
+        <tr><td>נרקיסיסט סמוי</td><td class="n">590</td><td class="n">₪0.06</td></tr>
+        <tr><td>נרקיסיסטית בזוגיות</td><td class="n">320</td><td class="n">₪0.22</td></tr>
+        <tr><td>זוגיות רעילה</td><td class="n">260</td><td class="n">₪3.11</td></tr>
+        <tr><td>חולשות של נרקיסיסט</td><td class="n">260</td><td class="n">₪0.05</td></tr>
+        <tr><td>תלות רגשית</td><td class="n">170</td><td class="n">—</td></tr>
+        <tr><td>גזלייטינג זוגיות</td><td class="n">140</td><td class="n">₪2.57</td></tr>
+        <tr><td>הורה נרקיסיסט</td><td class="n">140</td><td class="n">₪0.04</td></tr>
+        <tr><td>זוגיות רעילה סימנים / איך לזהות נרקיסיסט</td><td class="n">90 / 50</td><td class="n">₪0.11</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+
+  <article class="course">
+    <div class="chead"><span class="rank">עדיפות 2</span><h3>מרווקה לזוגית: בלי פחד מדחייה</h3></div>
+    <div class="tags"><span class="tag good">ביקוש ≈3,100 בחודש</span><span class="tag good">מפרסמים משלמים ₪5–13 לקליק</span><span class="tag good">המשך טבעי לקורס הנוכחי</span></div>
+    <dl class="kv">
+      <dt>למי</dt><dd>רווקות בנות 28–45 שמרגישות שהחלון נסגר. זה אותו קהל של "ממכרה לחברה".</dd>
+      <dt>הבעיה</dt><dd>פחד מדחייה, סגנון התקשרות חרדתי או נמנע, ודייטים שלא מתקדמים</dd>
+      <dt>למה עכשיו</dt><dd>השיטה כבר קיימת ("מבפנים החוצה": קודם החסם, אחר כך הכלים), ואותה רשימת לקוחות היא קהל מוכן ל-upsell</dd>
+    </dl>
+    <div class="tbl"><table>
+      <thead><tr><th>מונח חיפוש</th><th class="n">חיפושים בחודש</th><th class="n">ביד לראש העמוד</th></tr></thead>
+      <tbody>
+        <tr><td>ספיד דייטים</td><td class="n">1,000</td><td class="n">₪7.62</td></tr>
+        <tr><td>דייטים</td><td class="n">1,000</td><td class="n">₪7.38</td></tr>
+        <tr><td>רווקות מאוחרת</td><td class="n">140</td><td class="n">—</td></tr>
+        <tr><td>הכרויות למטרה רצינית</td><td class="n">140</td><td class="n">₪5.07</td></tr>
+        <tr><td>זוגיות טובה / זוגיות בריאה</td><td class="n">140 / 90</td><td class="n">₪5.37</td></tr>
+        <tr><td>סגנון התקשרות</td><td class="n">110</td><td class="n">—</td></tr>
+        <tr><td>סגנון התקשרות נמנע / התקשרות חרדה</td><td class="n">50 / 40</td><td class="n">—</td></tr>
+        <tr><td>איך למצוא זוגיות</td><td class="n">50</td><td class="n">₪11.23</td></tr>
+        <tr><td>תקשורת זוגית</td><td class="n">50</td><td class="n">₪13.43</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+
+  <article class="course">
+    <div class="chead"><span class="rank">עדיפות 3</span><h3>שקט בראש: לצאת מלופ המחשבות</h3></div>
+    <div class="tags"><span class="tag good">ביקוש ≈4,000 בחודש</span><span class="tag">קליק ₪2.5–4.8</span><span class="tag warn">דורש ניסוח זהיר</span></div>
+    <dl class="kv">
+      <dt>למי</dt><dd>אנשים עם חרדה יומיומית, חשיבת יתר ומחשבות שלא עוזבות</dd>
+      <dt>הבעיה</dt><dd>"חרדה שלא עוברת", התקפים, וחוסר שקט שפוגע בשינה, בעבודה ובקשרים</dd>
+      <dt>שימו לב</dt><dd>למכור כלים לניהול עצמי ולא טיפול. צריך לכתוב בדף במפורש שהקורס לא מחליף טיפול, ולהוסיף הפניה לעזרה מקצועית במקרים קשים.</dd>
+    </dl>
+    <div class="tbl"><table>
+      <thead><tr><th>מונח חיפוש</th><th class="n">חיפושים בחודש</th><th class="n">ביד לראש העמוד</th></tr></thead>
+      <tbody>
+        <tr><td>חרדה</td><td class="n">1,900</td><td class="n">₪4.83</td></tr>
+        <tr><td>מחשבות טורדניות</td><td class="n">880</td><td class="n">₪2.59</td></tr>
+        <tr><td>התקפי חרדה מתמשכים</td><td class="n">260</td><td class="n">₪4.52</td></tr>
+        <tr><td>חרדה שלא עוברת</td><td class="n">170</td><td class="n">₪4.07</td></tr>
+        <tr><td>מחשבות טורדניות טיפול עצמי</td><td class="n">140</td><td class="n">₪2.60</td></tr>
+        <tr><td>חרדה קיומית</td><td class="n">110</td><td class="n">₪4.25</td></tr>
+        <tr><td>חרדה כללית / מוכללת / כלכלית</td><td class="n">90 / 70 / 70</td><td class="n">₪3.13</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+
+  <article class="course">
+    <div class="chead"><span class="rank">עדיפות 4</span><h3>להפסיק להרגיש מתחזה: ביטחון עצמי למי שכבר מצליחה</h3></div>
+    <div class="tags"><span class="tag good">ביקוש ≈3,900 בחודש</span><span class="tag">תחרות נמוכה</span><span class="tag">קהל: נשים בקריירה</span></div>
+    <dl class="kv">
+      <dt>למי</dt><dd>נשים מצליחות מבחוץ שמרגישות שהן לא מספיק טובות, ושיום אחד "יגלו" אותן</dd>
+      <dt>הבעיה</dt><dd>תסמונת המתחזה, פרפקציוניזם, ביקורת עצמית וערך עצמי נמוך</dd>
+    </dl>
+    <div class="tbl"><table>
+      <thead><tr><th>מונח חיפוש</th><th class="n">חיפושים בחודש</th><th class="n">ביד לראש העמוד</th></tr></thead>
+      <tbody>
+        <tr><td>תסמונת המתחזה</td><td class="n">1,300</td><td class="n">—</td></tr>
+        <tr><td>פרפקציוניזם</td><td class="n">880</td><td class="n">—</td></tr>
+        <tr><td>ביטחון עצמי</td><td class="n">720</td><td class="n">₪4.13</td></tr>
+        <tr><td>ביישנות</td><td class="n">320</td><td class="n">—</td></tr>
+        <tr><td>ערך עצמי</td><td class="n">260</td><td class="n">—</td></tr>
+        <tr><td>חוסר ביטחון עצמי</td><td class="n">90</td><td class="n">₪6.77</td></tr>
+        <tr><td>קורס ביטחון עצמי</td><td class="n">70</td><td class="n">₪7.61</td></tr>
+        <tr><td>ערך עצמי נמוך / ביטחון עצמי נמוך</td><td class="n">70 / 50</td><td class="n">₪5.43</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+
+  <article class="course">
+    <div class="chead"><span class="rank">עדיפות 5</span><h3>אחרי הפרידה: להחלים מלב שבור ומגירושין</h3></div>
+    <div class="tags"><span class="tag">ביקוש רגשי ≈1,200 בחודש</span><span class="tag">ועוד ≈2,800 חיפושים משפטיים על גירושין</span></div>
+    <dl class="kv">
+      <dt>למי</dt><dd>נשים אחרי פרידה או באמצע גירושין</dd>
+      <dt>הערה</dt><dd>רוב החיפושים על גירושין הם משפטיים (הסכם, רבנות, חלוקת רכוש), עם קליק של ₪8–31. כדאי לפנות לקהל הזה דרך תוכן ופרסום, אבל ההחלטה לקנות קורס רגשי תבוא אחרי שלב העורך דין.</dd>
+    </dl>
+    <div class="tbl"><table>
+      <thead><tr><th>מונח חיפוש</th><th class="n">חיפושים בחודש</th><th class="n">ביד לראש העמוד</th></tr></thead>
+      <tbody>
+        <tr><td>לב שבור</td><td class="n">880</td><td class="n">—</td></tr>
+        <tr><td>גירושין</td><td class="n">880</td><td class="n">₪16.93</td></tr>
+        <tr><td>גירושין בהסכמה</td><td class="n">590</td><td class="n">₪12.50</td></tr>
+        <tr><td>איך להתגבר על פרידה</td><td class="n">110</td><td class="n">₪0.08</td></tr>
+        <tr><td>אובססיביות אחרי פרידה</td><td class="n">70</td><td class="n">—</td></tr>
+        <tr><td>גירושין איך מתחילים</td><td class="n">70</td><td class="n">₪6.09</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+</section>
+
+<section>
+  <h2>תוכן חינמי שמביא לידים</h2>
+  <p>לנושאים האלה יש הרבה חיפושים, אבל מי שמחפש לא מחכה לקנות קורס. כדאי להשתמש בהם כדי לבנות רשימת תפוצה ולהוביל ממנה לקורסים בתשלום.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>נושא</th><th class="n">חיפושים בחודש</th><th>רעיון</th></tr></thead>
+    <tbody>
+      <tr><td>מיינדפולנס, למתחילים, לשינה, 5 דקות</td><td class="n">3,600 / 390 / 260 / 70</td><td>סדרת "5 דקות של שקט" בוואטסאפ, שמובילה לקורס "שקט בראש"</td></tr>
+      <tr><td>מוטיבציה, חוסר מוטיבציה, מוטיבציה פנימית</td><td class="n">1,300 / 50 / 90</td><td>מיני־קורס של 3 ימים</td></tr>
+      <tr><td>דחיינות</td><td class="n">390</td><td>מאמר וסרטון, שמובילים לקורס "מתחזה ופרפקציוניזם"</td></tr>
+      <tr><td>שחיקה, שחיקה בעבודה</td><td class="n">480 / 140</td><td>שאלון אבחון עצמי שאוסף לידים</td></tr>
+      <tr><td>משבר גיל 40 / 30</td><td class="n">260 / 70</td><td>תוכן לרשתות</td></tr>
+      <tr><td>ניהול כעס</td><td class="n">110 (₪12.38 לקליק)</td><td>נישה קטנה. מתאימה לסדנה ממוקדת בעתיד</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>איך זה מתחבר לסולם מוצרים</h2>
+  <div class="ladder">
+    <div class="step"><small>כניסה, חינם</small><b>תוכן ומיני־קורסים</b><span>מיינדפולנס, מוטיבציה, "איך לזהות נרקיסיסט"</span></div>
+    <div class="step"><small>₪197–297</small><b>תוכניות של 21 יום</b><span>ממכרה לחברה, לצאת מקשר רעיל, מרווקה לזוגית, שקט בראש</span></div>
+    <div class="step"><small>פרימיום</small><b>ליווי קבוצתי או אישי</b><span>"אימון אישי" מקבל 590 חיפושים בחודש, עם קליק של ₪13</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>על מה לא לבנות קורס</h2>
+  <div class="note"><b>דיכאון</b> (2,400 חיפושים, ועוד דיכאון אחרי לידה, דיכאון עמיד ודיכאון כרוני), <b>פוסט טראומה</b> ו<b>טראומה</b>. יש ביקוש, אבל אלה מצבים קליניים. מכירת קורס דיגיטלי עליהם מסוכנת אתית ותדמיתית, וגם פרסום ממומן עליהם מוגבל במדיניות של גוגל ומטא. מתאים לטיפול פרטני בקליניקה ולא למוצר דיגיטלי.</div>
+</section>
+
+<footer>
+  <p><b>שיטה:</b> קציר של 5,358 הצעות מההשלמה האוטומטית של גוגל (עברית, ישראל) על בסיס 80 נושאי פתיחה. אחרי סינון נשארו 4,692 מונחים, שנבדקו ב-Keyword Planner. מונחים מתחת ל-40 חיפושים בחודש לא נאספו במלואם, ולכן הסכומים שמרניים.</p>
+  <p><b>"ביד לראש העמוד"</b> הוא הסכום שמפרסמים מציעים כדי להופיע ראשונים בגוגל. ככל שהוא גבוה יותר, כך מתחרים יותר על המונח ויש בו יותר כוונת קנייה.</p>
+  <p>מונחים שנבדקו ויצאו נמוכים, מתחת ל-40 בחודש: חרדה חברתית, אהבה עצמית, פחד מדחייה, איך להגיד לא, הצבת גבולות בזוגיות, ויסות רגשי, חשיבת יתר, פחד ממחויבות.</p>
+</footer>
+</div>

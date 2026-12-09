@@ -1,0 +1,463 @@
+<title>אסטרטגיה The Chosen One</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* House style (TripleBoost strategy decks): black hero + alternating white/gray numbered sections, one purple accent. Single fixed look in both themes. */
+  :root {
+    --purple: #605FFB;
+    --purple-light: rgba(96,95,251,0.10);
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-light: #f7f7fd;
+    --gray-mid: #e2e2f0;
+    --gray-text: #62627a;
+    --amber: #9a5418;
+    --font: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { background: var(--white); }
+  body { font-family: var(--font); background: var(--white); color: var(--black); direction: rtl; overflow-x: hidden; font-size: 15px; }
+
+  .progress-bar { position: fixed; top: env(safe-area-inset-top, 0px); right: 0; height: 4px; background: var(--purple); z-index: 1000; width: 0%; transition: width 0.15s linear; }
+  .nav-dots { position: fixed; left: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 999; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gray-mid); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+  .nav-dot.active { background: var(--purple); transform: scale(1.5); }
+
+  .hero { background: var(--black); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-block: 110px 90px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 65% 55% at 50% 45%, rgba(96,95,251,0.22) 0%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-block; background: var(--purple); color: var(--white); font-size: 12px; font-weight: 700; letter-spacing: 2.5px; padding: 7px 20px; border-radius: 2px; margin-bottom: 30px; position: relative; }
+  .hero h1 { color: var(--white); font-size: clamp(34px, 5.5vw, 66px); font-weight: 900; line-height: 1.1; max-width: 860px; position: relative; margin-bottom: 18px; text-wrap: balance; }
+  .hero h1 span { color: var(--purple); }
+  .hero-sub { color: rgba(255,255,255,0.6); font-size: clamp(15px, 1.8vw, 18px); max-width: 640px; line-height: 1.7; position: relative; margin-bottom: 40px; }
+  .hero-chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; position: relative; }
+  .hero-chip { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.7); font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 20px; }
+
+  .sec { display: flex; justify-content: center; padding-block: 90px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .sec.white { background: var(--white); }
+  .sec.gray  { background: var(--gray-light); }
+
+  .inner { max-width: 880px; width: 100%; display: grid; grid-template-columns: 90px 1fr; gap: 48px; align-items: start; }
+  .inner > div:last-child { min-width: 0; }
+  .left-col { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 8px; }
+  .big-num { font-size: clamp(80px, 11vw, 130px); font-weight: 900; color: var(--purple); line-height: 1; opacity: 0.13; user-select: none; }
+  .badge { background: var(--purple); color: var(--white); font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 5px 12px; border-radius: 20px; white-space: nowrap; text-align: center; }
+  .badge.amber { background: var(--amber); }
+
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: 3px; color: var(--purple); margin-bottom: 8px; }
+  .tag.amber { color: var(--amber); }
+  .title { font-size: clamp(26px, 4vw, 42px); font-weight: 900; line-height: 1.15; margin-bottom: 10px; text-wrap: balance; }
+  .title span { color: var(--purple); }
+  .title span.amber { color: var(--amber); }
+  .title.dark-txt { color: var(--white); }
+  .micro { font-size: 14.5px; color: var(--gray-text); line-height: 1.7; margin-bottom: 26px; max-width: 620px; }
+  .sub-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--gray-text); margin: 30px 0 12px; }
+  .sub-label.light { color: rgba(255,255,255,0.45); }
+
+  .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cards-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .card { border-radius: 14px; padding: 18px 20px; min-width: 0; }
+  .card.purple { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.25); }
+  .card.light  { background: var(--gray-light); border: 1.5px solid var(--gray-mid); }
+  .sec.gray .card.light { background: var(--white); }
+  .card-title { font-size: 14.5px; font-weight: 800; color: var(--black); margin-bottom: 5px; }
+  .card-desc  { font-size: 13px; color: var(--gray-text); line-height: 1.6; }
+  .stat { font-size: 30px; font-weight: 900; color: var(--purple); line-height: 1.1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+
+  /* campaign tree */
+  .tree { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .platform { background: var(--white); border: 1.5px solid var(--gray-mid); border-radius: 16px; padding: 18px; min-width: 0; }
+  .platform-name { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--gray-text); margin-bottom: 10px; }
+  .camp { background: var(--black); color: var(--white); border-radius: 10px; padding: 12px 14px; }
+  .camp b { display: block; font-size: 10.5px; letter-spacing: 1.5px; color: rgba(255,255,255,0.5); margin-bottom: 3px; }
+  .camp span { font-size: 14px; font-weight: 800; }
+  .branch { margin-right: 14px; padding-right: 16px; border-right: 2px solid var(--gray-mid); display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
+  .leaf { position: relative; border-radius: 10px; padding: 10px 12px; }
+  .leaf::before { content: ''; position: absolute; right: -18px; top: 20px; width: 16px; height: 2px; background: var(--gray-mid); }
+  .leaf.p1 { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.3); }
+  .leaf.p2 { background: #fbf2ea; border: 1.5px solid #e9cdb2; }
+  .leaf.later { background: transparent; border: 1.5px dashed var(--gray-mid); }
+  .leaf b { display: block; font-size: 10.5px; letter-spacing: 1.5px; color: var(--gray-text); margin-bottom: 2px; }
+  .leaf .leaf-name { font-size: 14px; font-weight: 800; }
+  .leaf.later .leaf-name { color: var(--gray-text); font-weight: 700; }
+  .leaf .leaf-sub { font-size: 12px; color: var(--gray-text); line-height: 1.5; margin-top: 2px; }
+
+  /* product sheet */
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fact { border-radius: 12px; padding: 13px 15px; min-width: 0; background: var(--gray-light); border: 1.5px solid var(--gray-mid); }
+  .sec.gray .fact { background: var(--white); }
+  .fact b { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--gray-text); margin-bottom: 5px; }
+  .fact span { font-size: 13.5px; line-height: 1.6; }
+  .fact.wide { grid-column: 1 / -1; }
+  .fact.msg-p1 { background: #f0f0ff; border-color: rgba(96,95,251,0.3); }
+  .fact.msg-p2 { background: #fbf2ea; border-color: #e9cdb2; }
+  .fact.msg-p1 span, .fact.msg-p2 span { font-size: 15px; font-weight: 800; }
+
+  .ads { display: flex; flex-direction: column; gap: 8px; }
+  .ad { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: start; border-radius: 12px; padding: 12px 14px; background: var(--white); border: 1.5px solid var(--gray-mid); }
+  .sec.white .ad { background: var(--gray-light); }
+  .ad-kind { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: var(--purple); padding-top: 2px; }
+  .ad-kind.amber { color: var(--amber); }
+  .ad-hook { font-size: 14px; font-weight: 800; line-height: 1.5; }
+  .ad-note { font-size: 12.5px; color: var(--gray-text); line-height: 1.55; margin-top: 2px; }
+
+  .kw { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kw span { font-size: 12.5px; padding: 5px 11px; border-radius: 16px; background: var(--white); border: 1px solid var(--gray-mid); }
+  .sec.white .kw span { background: var(--gray-light); }
+  .kw.neg span { text-decoration: line-through; color: var(--gray-text); }
+
+  .funnel { display: flex; flex-direction: column; gap: 3px; }
+  .funnel-step { border-radius: 10px; padding: 14px 20px; display: flex; align-items: center; gap: 14px; }
+  .funnel-step.s1 { background: #f0f0ff; border: 1px solid rgba(96,95,251,0.2); }
+  .funnel-step.s2 { background: #f0f4ff; border: 1px solid rgba(96,95,251,0.15); margin: 0 12px; }
+  .funnel-step.s3 { background: #f0f7ff; border: 1px solid rgba(96,95,251,0.12); margin: 0 24px; }
+  .funnel-step.s4 { background: linear-gradient(135deg,#605FFB,#4b4ae8); margin: 0 36px; }
+  .funnel-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--purple); color: var(--white); font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .funnel-step.s4 .funnel-icon { background: var(--white); color: var(--purple); }
+  .funnel-text { font-size: 14.5px; font-weight: 800; }
+  .funnel-sub  { font-size: 12.5px; color: var(--gray-text); line-height: 1.5; }
+  .funnel-step.s4 .funnel-text { color: var(--white); }
+  .funnel-step.s4 .funnel-sub  { color: rgba(255,255,255,0.75); }
+
+  .check-list { display: flex; flex-direction: column; gap: 9px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.55; }
+  .check::before { content: '✓'; flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px; background: var(--purple); color: var(--white); font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .check.light { color: rgba(255,255,255,0.8); }
+  .check.no::before { content: '✕'; background: var(--gray-text); }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .compare-col { border-radius: 14px; padding: 20px; min-width: 0; }
+  .compare-col.a { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.3); }
+  .compare-col.b { background: var(--white); border: 1.5px solid var(--gray-mid); }
+  .sec.white .compare-col.b { background: var(--gray-light); }
+  .col-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; margin-bottom: 10px; color: var(--purple); }
+  .col-label.muted { color: var(--gray-text); }
+  .col-main { font-size: 17px; font-weight: 900; line-height: 1.4; margin-bottom: 10px; }
+  .compare-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .compare-col li { font-size: 13px; color: var(--gray-text); display: flex; align-items: flex-start; gap: 7px; line-height: 1.5; }
+  .compare-col li::before { content: '+'; color: var(--purple); font-weight: 900; flex-shrink: 0; }
+  .compare-col.b.was li::before { content: '–'; color: var(--gray-text); }
+
+  /* lead-form questions */
+  .qs { display: flex; flex-direction: column; gap: 8px; }
+  .q { display: grid; grid-template-columns: 28px 1fr; gap: 12px; background: var(--white); border: 1.5px solid var(--gray-mid); border-radius: 12px; padding: 12px 14px; }
+  .q-num { width: 28px; height: 28px; border-radius: 8px; background: var(--purple-light); color: var(--purple); font-weight: 900; font-size: 13px; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+  .q-text { font-size: 14px; font-weight: 800; line-height: 1.45; }
+  .q-opts { font-size: 12.5px; color: var(--gray-text); line-height: 1.55; margin-top: 3px; }
+  .q-opts em { font-style: normal; color: var(--black); font-weight: 700; }
+
+  /* naming + budget tables */
+  .table-wrap { overflow-x: auto; border-radius: 14px; border: 1.5px solid var(--gray-mid); background: var(--white); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 520px; }
+  th { text-align: right; font-size: 11px; letter-spacing: 1.5px; color: var(--gray-text); font-weight: 700; padding: 12px 16px; background: var(--gray-light); border-bottom: 1.5px solid var(--gray-mid); }
+  td { padding: 11px 16px; border-bottom: 1px solid var(--gray-mid); line-height: 1.5; vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
+  td code { font-family: var(--font); font-weight: 700; background: var(--purple-light); color: var(--black); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+  tr.total td { background: #f0f0ff; font-weight: 900; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-left: 6px; vertical-align: middle; }
+  .dot.p1 { background: var(--purple); }
+  .dot.p2 { background: var(--amber); }
+
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--purple-light); border: 1px solid rgba(96,95,251,0.2); color: var(--purple); font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; margin-top: 16px; line-height: 1.5; }
+
+  .tools-list { display: flex; flex-direction: column; gap: 10px; }
+  .tool-row { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px 20px; display: flex; align-items: flex-start; gap: 14px; }
+  .tool-num { width: 34px; height: 34px; background: var(--purple); color: var(--white); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; flex-shrink: 0; }
+  .tool-title { font-size: 14.5px; font-weight: 800; color: var(--white); }
+  .tool-sub   { font-size: 12.5px; color: rgba(255,255,255,0.55); margin-top: 3px; line-height: 1.55; }
+
+  .timeline { display: flex; flex-direction: column; border-right: 2px solid var(--gray-mid); margin-right: 8px; }
+  .tl-item { position: relative; padding: 0 26px 22px 0; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before { content: ''; position: absolute; right: -8px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 3px solid var(--purple); }
+  .tl-when { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--purple); margin-bottom: 4px; }
+  .tl-what { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .tl-desc { font-size: 13px; color: var(--gray-text); line-height: 1.6; }
+
+  .action-sec { background: var(--black); display: flex; justify-content: center; padding-block: 100px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); position: relative; overflow: hidden; }
+  .action-sec::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(96,95,251,0.15) 0%, transparent 70%); pointer-events: none; }
+  .action-inner { max-width: 720px; width: 100%; position: relative; }
+
+  .fade-in { transition: transform 0.6s ease; }
+  .js .fade-in:not(.visible) { transform: translateY(16px); }
+  @media (prefers-reduced-motion: reduce) { .fade-in { transition: none; } .js .fade-in:not(.visible) { transform: none; } }
+
+  footer { background: var(--black); border-top: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.4); text-align: center; padding-block: 28px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font-size: 13px; }
+
+  @media (max-width: 760px) {
+    .inner { grid-template-columns: 1fr; gap: 16px; }
+    .left-col { flex-direction: row; }
+    .big-num { font-size: 52px; }
+    .compare, .cards-grid, .cards-grid.three, .tree, .facts { grid-template-columns: 1fr; }
+    .ad { grid-template-columns: 1fr; gap: 4px; }
+    .funnel-step.s2, .funnel-step.s3, .funnel-step.s4 { margin: 0; }
+    .nav-dots { display: none; }
+    .sec { padding-block: 64px; }
+  }
+</style>
+<style>
+  .hero h1 { font-size: clamp(36px, 6vw, 72px); }
+  .hero-camps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 760px; width: 100%; position: relative; margin-bottom: 34px; }
+  .hero-camp { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 20px 14px; text-align: center; }
+  .hero-camp.main { background: rgba(96,95,251,0.18); border-color: rgba(96,95,251,0.6); }
+  .hero-camp .n { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: rgba(255,255,255,0.45); margin-bottom: 6px; }
+  .hero-camp .t { font-size: 22px; font-weight: 900; color: var(--white); margin-bottom: 4px; }
+  .hero-camp .s { font-size: 12.5px; color: rgba(255,255,255,0.6); }
+  .hero-camp.main .s { color: #c9c8ff; }
+
+  /* system map */
+  .map { display: flex; flex-direction: column; gap: 0; }
+  .map-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .map-node { border-radius: 14px; padding: 16px; text-align: center; min-width: 0; }
+  .map-node.camp-n { background: var(--black); color: var(--white); }
+  .map-node.camp-n.main { background: var(--purple); }
+  .map-node b { display: block; font-size: 10.5px; letter-spacing: 1.5px; opacity: 0.6; margin-bottom: 4px; }
+  .map-node span { font-size: 16px; font-weight: 900; }
+  .map-node.dest { background: var(--white); border: 1.5px solid var(--gray-mid); }
+  .map-node.dest span { font-size: 14.5px; }
+  .map-node.dest small { display: block; font-size: 12px; color: var(--gray-text); margin-top: 3px; line-height: 1.5; }
+  .map-node.hub { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.35); }
+  .map-arrows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; height: 34px; }
+  .map-arrows div { position: relative; }
+  .map-arrows div::before { content: ''; position: absolute; left: 50%; top: 4px; bottom: 8px; width: 2px; background: var(--gray-mid); }
+  .map-arrows div::after { content: ''; position: absolute; left: calc(50% - 5px); bottom: 2px; border: 6px solid transparent; border-top-color: var(--gray-text); border-bottom: 0; }
+  .map-arrows div.none::before, .map-arrows div.none::after { display: none; }
+  .map-span { grid-column: 1 / -1; }
+
+  /* campaign detail cards */
+  .camp-card { border-radius: 18px; overflow: hidden; border: 1.5px solid var(--gray-mid); background: var(--white); }
+  .camp-head { background: var(--black); color: var(--white); padding: 20px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .camp-head.main { background: linear-gradient(135deg,#605FFB,#4b4ae8); }
+  .camp-head .ct { font-size: 22px; font-weight: 900; }
+  .camp-head .cs { font-size: 12.5px; opacity: 0.7; margin-top: 2px; }
+  .camp-chip { font-size: 11.5px; font-weight: 800; letter-spacing: 1px; padding: 6px 14px; border-radius: 20px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); white-space: nowrap; }
+  .camp-body { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .camp-cell { padding: 16px 20px; border-left: 1px solid var(--gray-mid); min-width: 0; }
+  .camp-cell:last-child { border-left: 0; }
+  .camp-cell b { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--gray-text); margin-bottom: 5px; }
+  .camp-cell span { font-size: 14.5px; font-weight: 800; line-height: 1.5; }
+
+  /* whatsapp mock */
+  .wa { background: #e9e4dc; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px; max-width: 420px; margin-top: 4px; }
+  .wa-top { display: flex; align-items: center; gap: 10px; background: #075e54; color: var(--white); margin: -18px -18px 6px; padding: 12px 16px; border-radius: 18px 18px 0 0; }
+  .wa-av { width: 32px; height: 32px; border-radius: 50%; background: var(--purple); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; }
+  .wa-name { font-size: 14px; font-weight: 800; }
+  .wa-sub { font-size: 11px; opacity: 0.75; }
+  .wa-msg { background: var(--white); border-radius: 10px 0 10px 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.55; align-self: flex-start; max-width: 92%; box-shadow: 0 1px 1px rgba(0,0,0,0.08); }
+  .wa-msg b { font-weight: 800; }
+  .wa-time { display: block; text-align: left; font-size: 10.5px; color: #8a8a8a; margin-top: 4px; }
+  .wa-btn { background: var(--white); border-radius: 10px; padding: 9px 12px; font-size: 13.5px; font-weight: 800; color: #0a7cff; text-align: center; align-self: stretch; box-shadow: 0 1px 1px rgba(0,0,0,0.08); }
+
+  /* budget bar */
+  .budget-big { font-size: clamp(56px, 9vw, 96px); font-weight: 900; color: var(--purple); line-height: 1; font-variant-numeric: tabular-nums; margin-bottom: 18px; }
+  .budget-big small { font-size: 0.35em; color: var(--gray-text); font-weight: 700; margin-right: 6px; }
+  .bar { display: flex; height: 54px; border-radius: 14px; overflow: hidden; gap: 3px; }
+  .bar div { display: flex; align-items: center; justify-content: center; font-size: 13.5px; font-weight: 800; color: var(--white); padding: 0 10px; text-align: center; }
+  .bar .a { flex: 3; background: var(--purple); }
+  .bar .c { flex: 1; background: #9c9bfd; }
+  .bar .t { flex: 1; background: var(--amber); }
+  .bar-note { font-size: 12.5px; color: var(--gray-text); margin-top: 10px; }
+
+  @media (max-width: 760px) {
+    .hero-camps, .map-row, .map-arrows, .camp-body { grid-template-columns: 1fr; }
+    .map-arrows { display: none; }
+    .map-row { gap: 8px; margin-bottom: 8px; }
+    .camp-cell { border-left: 0; border-bottom: 1px solid var(--gray-mid); }
+    .camp-cell:last-child { border-bottom: 0; }
+    .bar { flex-direction: column; height: auto; }
+    .bar div { padding: 12px; }
+    .map-node[style*="hidden"] { display: none; }
+  }
+</style>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav-dots" id="navDots" aria-label="ניווט בין פרקים"></nav>
+
+<!-- HERO -->
+<section data-index="0" class="hero">
+  <div class="hero-badge">THE CHOSEN ONE × TRIPLEBOOST</div>
+  <h1>המבנה שאנחנו<br><span>הולכים לעבוד בו</span></h1>
+  <p class="hero-sub">3 קמפיינים במטא, וואטסאפ אוטומטי דרך WAPI, וכל הנרשמים ב-CRM מסודר בנושן.</p>
+  <div class="hero-camps">
+    <div class="hero-camp main"><div class="n">01</div><div class="t">אקדמיה</div><div class="s">קבוע · מביא לקוחות</div></div>
+    <div class="hero-camp"><div class="n">02</div><div class="t">קהילה</div><div class="s">כניסה ישירה לקהילה</div></div>
+    <div class="hero-camp"><div class="n">03</div><div class="t">טורנירים</div><div class="s">עונתי · לפי פתיחה</div></div>
+  </div>
+  <div class="hero-chips">
+    <div class="hero-chip">100 ₪ תקציב פרסום</div>
+    <div class="hero-chip">CRM בנושן</div>
+    <div class="hero-chip">וואטסאפ דרך WAPI</div>
+  </div>
+</section>
+
+<!-- 1 — המפה -->
+<section data-index="1" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">1</div><div class="badge">המבנה</div></div>
+    <div class="fade-in">
+      <div class="tag">התמונה המלאה</div>
+      <div class="title">3 קמפיינים<br><span>מערך אחד</span></div>
+      <div class="micro">כל קמפיין מקבל מטרה אחת, כדי שמטא תדע בדיוק מה לחפש ולמי להראות את המודעות. האקדמיה היא הקמפיין הקבוע שמביא לקוחות, הקהילה מכניסה אנשים ישר לקבוצה, והטורנירים עולים רק כשנפתח טורניר. מה שמחבר את הכל: מי שנרשם מקבל וואטסאפ אוטומטי ונשמר ב-CRM, כך שאף נרשם לא הולך לאיבוד.</div>
+      <div class="map">
+        <div class="map-row">
+          <div class="map-node camp-n main"><b>קמפיין 1 · קבוע</b><span>אקדמיה</span></div>
+          <div class="map-node camp-n"><b>קמפיין 2</b><span>קהילה</span></div>
+          <div class="map-node camp-n"><b>קמפיין 3 · עונתי</b><span>טורנירים</span></div>
+        </div>
+        <div class="map-arrows"><div></div><div></div><div></div></div>
+        <div class="map-row">
+          <div class="map-node dest"><span>טופס לידים</span><small>מודעות במטא</small></div>
+          <div class="map-node dest"><span>קהילת הוואטסאפ</span><small>כניסה ישירה</small></div>
+          <div class="map-node dest"><span>הרשמה לטורניר</span><small>לפי פתיחה</small></div>
+        </div>
+        <div class="map-arrows"><div></div><div class="none"></div><div class="none"></div></div>
+        <div class="map-row">
+          <div class="map-node dest"><span>וואטסאפ אוטומטי</span><small>אימון ניסיון + הזדמנות להיכנס לקהילה</small></div>
+          <div class="map-node dest" style="visibility:hidden"></div>
+          <div class="map-node dest" style="visibility:hidden"></div>
+        </div>
+        <div class="map-arrows"><div></div><div class="none"></div><div class="none"></div></div>
+        <div class="map-row">
+          <div class="map-node dest hub"><span>CRM בנושן</span><small>מקום אחד מסודר לכל הנרשמים</small></div>
+          <div class="map-node dest" style="visibility:hidden"></div>
+          <div class="map-node dest" style="visibility:hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 — אקדמיה -->
+<section data-index="2" class="sec gray">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">2</div><div class="badge">אקדמיה</div></div>
+    <div class="fade-in">
+      <div class="tag">קמפיין 1</div>
+      <div class="title">אקדמיה<br><span>הקמפיין שמביא לקוחות</span></div>
+      <div class="micro">זה הקמפיין המרכזי. הוא רץ כל הזמן, באופן שוטף, ומקבל את רוב התקציב, כי ממנו מגיעים הלקוחות הקבועים של האקדמיה.</div>
+      <div class="camp-card">
+        <div class="camp-head main"><div><div class="ct">אקדמיה</div><div class="cs">טופס לידים ומודעות במטא</div></div><div class="camp-chip">רץ קבוע</div></div>
+        <div class="camp-body">
+          <div class="camp-cell"><b>מתי</b><span>באופן שוטף</span></div>
+          <div class="camp-cell"><b>לאן</b><span>טופס לידים</span></div>
+          <div class="camp-cell"><b>תוצאה</b><span>לקוחות לאקדמיה</span></div>
+        </div>
+      </div>
+
+      <div class="sub-label">מה קורה למי שנרשם</div>
+      <div class="micro">כל השלבים קורים לבד, מהרגע שמישהו נרשם. לא צריך להעתיק פרטים ידנית ולא לשלוח הודעות אחת אחת.</div>
+      <div class="funnel">
+        <div class="funnel-step s1"><div class="funnel-icon">1</div><div><div class="funnel-text">רואה מודעה וממלא טופס לידים</div><div class="funnel-sub">המודעה עולה בפייסבוק ובאינסטגרם. בלחיצה נפתח טופס קצר בתוך האפליקציה, בלי לצאת לאתר, והפרטים כבר ממולאים</div></div></div>
+        <div class="funnel-step s2"><div class="funnel-icon">2</div><div><div class="funnel-text">מקבל וואטסאפ אוטומטי</div><div class="funnel-sub">שניות אחרי ההרשמה יוצאת הודעה דרך WAPI, עם הפרטים של אימון הניסיון והזדמנות להיכנס לקהילה. WAPI הוא חיבור רשמי לוואטסאפ, כך שאפשר לשלוח להרבה נרשמים בלי שהמספר ייחסם</div></div></div>
+        <div class="funnel-step s4"><div class="funnel-icon">3</div><div><div class="funnel-text">נכנס ל-CRM בנושן</div><div class="funnel-sub">הנרשם נשמר אוטומטית ב-CRM בנושן. שם אתם רואים את כל הנרשמים במקום אחד מסודר, במקום רשימות בגוגל שיט</div></div></div>
+      </div>
+
+      <div class="sub-label">ההודעה בוואטסאפ</div>
+      <div class="micro">כך זה נראה אצל מי שנרשם: תודה על ההרשמה, פרטי אימון הניסיון, והזמנה לקהילת הוואטסאפ.</div>
+      <div class="wa">
+        <div class="wa-top"><div class="wa-av">TCO</div><div><div class="wa-name">The Chosen One</div><div class="wa-sub">הודעה אוטומטית · WAPI</div></div></div>
+        <div class="wa-msg"><b>היי [שם] 👋</b><br>תודה שנרשמת לאקדמיה של The Chosen One! 🏀<br><br>שמרנו לך מקום באימון ניסיון:<br>📅 שבת<br>📍 תל אביב<br>⏰ השעה לפי שכבת הגיל שלך<br><br>מחכים לראות אותך על המגרש 💪<span class="wa-time">10:42</span></div>
+        <div class="wa-msg">ועוד משהו 👇<br>הצטרפו לקהילת הוואטסאפ של The Chosen One, כדי להיות הראשונים לשמוע על אימונים וטורנירים 🔥<span class="wa-time">10:42</span></div>
+        <div class="wa-btn">💬 להצטרפות לקהילת הוואטסאפ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 — קהילה -->
+<section data-index="3" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">3</div><div class="badge">קהילה</div></div>
+    <div class="fade-in">
+      <div class="tag">קמפיין 2</div>
+      <div class="title">קהילה<br><span>כניסה ישירות לקהילה</span></div>
+      <div class="micro">בקמפיין הזה אין טופס בדרך. מי שרואה את המודעה ולוחץ עליה נכנס ישר לקהילת הוואטסאפ, בלחיצה אחת. ככה הקהילה גדלה, וכל מי שבתוכה שומע עליכם ראשון.</div>
+      <div class="camp-card">
+        <div class="camp-head"><div><div class="ct">קהילה</div><div class="cs">מודעות במטא</div></div><div class="camp-chip">כניסה ישירה</div></div>
+        <div class="camp-body">
+          <div class="camp-cell"><b>לאן</b><span>ישר לקהילת הוואטסאפ</span></div>
+          <div class="camp-cell"><b>בלי</b><span>טופס בדרך</span></div>
+          <div class="camp-cell"><b>תוצאה</b><span>חברים בקהילה</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 — טורנירים -->
+<section data-index="4" class="sec gray">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">4</div><div class="badge amber">טורנירים</div></div>
+    <div class="fade-in">
+      <div class="tag amber">קמפיין 3</div>
+      <div class="title">טורנירים<br><span class="amber">קמפיין עונתי</span></div>
+      <div class="micro">הקמפיין הזה לא רץ כל הזמן. הוא עולה לפי פתיחה של טורניר ומביא נרשמים לאותו טורניר. בין טורניר לטורניר הוא לא רץ, והתקציב נשאר לקמפיינים הקבועים.</div>
+      <div class="camp-card">
+        <div class="camp-head" style="background: var(--amber);"><div><div class="ct">טורנירים</div><div class="cs">מודעות במטא</div></div><div class="camp-chip">עונתי</div></div>
+        <div class="camp-body">
+          <div class="camp-cell"><b>מתי</b><span>לפי פתיחה של טורניר</span></div>
+          <div class="camp-cell"><b>לאן</b><span>הרשמה לטורניר</span></div>
+          <div class="camp-cell"><b>תוצאה</b><span>נרשמים לטורניר</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 — תקציב -->
+<section data-index="5" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">5</div><div class="badge">תקציב</div></div>
+    <div class="fade-in">
+      <div class="tag">תקציב פרסום</div>
+      <div class="budget-big">100 ₪<small>בסך הכל</small></div>
+      <div class="bar">
+        <div class="a">אקדמיה · הרוב</div>
+        <div class="c">קהילה</div>
+        <div class="t">טורנירים</div>
+      </div>
+      <div class="bar-note">רוב התקציב הולך לאקדמיה</div>
+      <div class="micro" style="margin-top:22px">100 ₪ התקציב לפרסום. רובו הולך לאקדמיה, כי זה הקמפיין שרץ קבוע ומביא לקוחות. החלק הקטן יותר מתחלק בין הקהילה לבין הטורנירים, כשיש טורניר פתוח.</div>
+    </div>
+  </div>
+</section>
+
+<footer>The Chosen One × TripleBoost · נובמבר 2026</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  var progress = document.getElementById('progressBar');
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  });
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.fade-in').forEach(function (el) { obs.observe(el); });
+  } else {
+    document.querySelectorAll('.fade-in').forEach(function (el) { el.classList.add('visible'); });
+  }
+  var sections = document.querySelectorAll('section[data-index]');
+  var nav = document.getElementById('navDots');
+  sections.forEach(function (s, i) {
+    var d = document.createElement('div');
+    d.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', function () { s.scrollIntoView({ behavior: 'smooth' }); });
+    nav.appendChild(d);
+  });
+  var dots = nav.querySelectorAll('.nav-dot');
+  if ('IntersectionObserver' in window) {
+    var dotObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var idx = parseInt(e.target.getAttribute('data-index'), 10);
+          dots.forEach(function (d, i) { d.classList.toggle('active', i === idx); });
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(function (s) { dotObs.observe(s); });
+  }
+</script>

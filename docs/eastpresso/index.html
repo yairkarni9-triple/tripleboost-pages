@@ -1,0 +1,432 @@
+<!doctype html><html><head>
+<meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Eastpresso — תוכנית השקה</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* House style (TripleBoost strategy decks): black hero + alternating white/gray numbered sections, one purple accent. Single fixed look in both themes. */
+  :root {
+    --purple: #605FFB;
+    --purple-light: rgba(96,95,251,0.10);
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-light: #f7f7fd;
+    --gray-mid: #e2e2f0;
+    --gray-text: #62627a;
+    --coffee: #6b3f24;
+    --font: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--white); color: var(--black); direction: rtl; overflow-x: hidden; font-size: 15px; }
+
+  .progress-bar { position: fixed; top: env(safe-area-inset-top, 0px); right: 0; height: 4px; background: var(--purple); z-index: 1000; width: 0%; transition: width 0.15s linear; }
+  .nav-dots { position: fixed; left: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 999; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gray-mid); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+  .nav-dot.active { background: var(--purple); transform: scale(1.5); }
+
+  .hero { background: var(--black); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-block: 110px 90px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 65% 55% at 50% 45%, rgba(96,95,251,0.22) 0%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-block; background: var(--purple); color: var(--white); font-size: 12px; font-weight: 700; letter-spacing: 2.5px; padding: 7px 20px; border-radius: 2px; margin-bottom: 30px; position: relative; }
+  .hero h1 { color: var(--white); font-size: clamp(34px, 5.5vw, 66px); font-weight: 900; line-height: 1.1; max-width: 860px; position: relative; margin-bottom: 18px; text-wrap: balance; }
+  .hero h1 span { color: var(--purple); }
+  .hero-sub { color: rgba(255,255,255,0.6); font-size: clamp(15px, 1.8vw, 18px); max-width: 620px; line-height: 1.7; position: relative; margin-bottom: 40px; }
+  .hero-chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; position: relative; }
+  .hero-chip { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.7); font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 20px; }
+
+  .sec { display: flex; justify-content: center; padding-block: 90px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .sec.white { background: var(--white); }
+  .sec.gray  { background: var(--gray-light); }
+  .sec.dark  { background: var(--black); }
+
+  .inner { max-width: 880px; width: 100%; display: grid; grid-template-columns: 90px 1fr; gap: 48px; align-items: start; }
+  .inner > div:last-child { min-width: 0; }
+  .left-col { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 8px; }
+  .big-num { font-size: clamp(80px, 11vw, 130px); font-weight: 900; color: var(--purple); line-height: 1; opacity: 0.13; user-select: none; }
+  .badge { background: var(--purple); color: var(--white); font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 5px 12px; border-radius: 20px; white-space: nowrap; text-align: center; }
+
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: 3px; color: var(--purple); margin-bottom: 8px; }
+  .title { font-size: clamp(26px, 4vw, 42px); font-weight: 900; line-height: 1.15; margin-bottom: 10px; text-wrap: balance; }
+  .title span { color: var(--purple); }
+  .title.dark-txt { color: var(--white); }
+  .micro { font-size: 14.5px; color: var(--gray-text); line-height: 1.7; margin-bottom: 26px; max-width: 600px; }
+  .micro.light { color: rgba(255,255,255,0.6); }
+  .sub-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--gray-text); margin: 28px 0 12px; }
+  .sub-label.light { color: rgba(255,255,255,0.45); }
+
+  .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cards-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .card { border-radius: 14px; padding: 18px 20px; min-width: 0; }
+  .card.purple { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.25); }
+  .card.light  { background: var(--gray-light); border: 1.5px solid var(--gray-mid); }
+  .sec.gray .card.light { background: var(--white); }
+  .card.dark   { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+  .card-icon { font-size: 22px; margin-bottom: 8px; }
+  .card-title { font-size: 14.5px; font-weight: 800; color: var(--black); margin-bottom: 5px; }
+  .card-title.light { color: var(--white); }
+  .card-desc  { font-size: 13px; color: var(--gray-text); line-height: 1.6; }
+  .card-desc.light { color: rgba(255,255,255,0.55); }
+
+  /* category cards */
+  .cat-card { border-radius: 16px; padding: 22px; min-width: 0; }
+  .cat-card.c1 { background: linear-gradient(135deg,#fbf3ec,#f5e6d8); border: 1.5px solid #e8cdb5; }
+  .cat-card.c2 { background: linear-gradient(135deg,#f0f0ff,#e7e7ff); border: 1.5px solid rgba(96,95,251,0.25); }
+  .cat-level { font-size: 11px; font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; }
+  .cat-card.c1 .cat-level { color: var(--coffee); }
+  .cat-card.c2 .cat-level { color: var(--purple); }
+  .cat-title { font-size: 19px; font-weight: 900; margin-bottom: 6px; }
+  .cat-desc { font-size: 13px; color: var(--gray-text); line-height: 1.6; margin-bottom: 14px; }
+  .cat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .cat-mini { background: rgba(255,255,255,0.7); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+  .cat-mini b { display: block; font-size: 11px; letter-spacing: 1.5px; color: var(--gray-text); margin-bottom: 4px; }
+  .cat-mini span { font-size: 13px; line-height: 1.5; }
+  .cat-msg { background: rgba(255,255,255,0.9); border-radius: 10px; padding: 13px 15px; font-size: 14px; font-weight: 700; line-height: 1.6; }
+
+  .funnel { display: flex; flex-direction: column; gap: 3px; }
+  .funnel-step { border-radius: 10px; padding: 14px 20px; display: flex; align-items: center; gap: 14px; }
+  .funnel-step.s1 { background: #f0f0ff; border: 1px solid rgba(96,95,251,0.2); }
+  .funnel-step.s2 { background: #f0f4ff; border: 1px solid rgba(96,95,251,0.15); margin: 0 12px; }
+  .funnel-step.s3 { background: #f0f7ff; border: 1px solid rgba(96,95,251,0.12); margin: 0 24px; }
+  .funnel-step.s4 { background: linear-gradient(135deg,#605FFB,#4b4ae8); margin: 0 36px; }
+  .funnel-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--purple); color: var(--white); font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .funnel-step.s4 .funnel-icon { background: var(--white); color: var(--purple); }
+  .funnel-text { font-size: 14.5px; font-weight: 800; }
+  .funnel-sub  { font-size: 12.5px; color: var(--gray-text); line-height: 1.5; }
+  .funnel-step.s4 .funnel-text { color: var(--white); }
+  .funnel-step.s4 .funnel-sub  { color: rgba(255,255,255,0.75); }
+
+  .check-list { display: flex; flex-direction: column; gap: 9px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.55; }
+  .check::before { content: '✓'; flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px; background: var(--purple); color: var(--white); font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .check.light { color: rgba(255,255,255,0.8); }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .compare-col { border-radius: 14px; padding: 22px 20px; min-width: 0; }
+  .compare-col.a { background: #f0f0ff; border: 1.5px solid rgba(96,95,251,0.3); }
+  .compare-col.b { background: var(--white); border: 1.5px solid var(--gray-mid); }
+  .col-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; margin-bottom: 10px; color: var(--purple); }
+  .col-main { font-size: 17px; font-weight: 900; line-height: 1.4; margin-bottom: 10px; }
+  .compare-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .compare-col li { font-size: 13px; color: var(--gray-text); display: flex; align-items: flex-start; gap: 7px; line-height: 1.5; }
+  .compare-col li::before { content: '+'; color: var(--purple); font-weight: 900; flex-shrink: 0; }
+
+  /* monthly CRM calendar */
+  .month { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .week { background: var(--white); border: 1.5px solid var(--gray-mid); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .week-name { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--gray-text); }
+  .send { border-radius: 9px; padding: 9px 10px; font-size: 12.5px; line-height: 1.45; }
+  .send b { display: block; font-size: 11px; letter-spacing: 1px; margin-bottom: 2px; }
+  .send.mail { background: #f0f0ff; border: 1px solid rgba(96,95,251,0.25); }
+  .send.mail b { color: var(--purple); }
+  .send.sms { background: #fbf3ec; border: 1px solid #e8cdb5; }
+  .send.sms b { color: var(--coffee); }
+
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--purple-light); border: 1px solid rgba(96,95,251,0.2); color: var(--purple); font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; margin-top: 16px; line-height: 1.5; }
+
+  .tools-list { display: flex; flex-direction: column; gap: 10px; }
+  .tool-row { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px 20px; display: flex; align-items: flex-start; gap: 14px; }
+  .tool-num { width: 34px; height: 34px; background: var(--purple); color: var(--white); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; flex-shrink: 0; }
+  .tool-title { font-size: 14.5px; font-weight: 800; color: var(--white); }
+  .tool-sub   { font-size: 12.5px; color: rgba(255,255,255,0.55); margin-top: 3px; line-height: 1.55; }
+
+  .timeline { display: flex; flex-direction: column; border-right: 2px solid var(--gray-mid); margin-right: 8px; }
+  .tl-item { position: relative; padding: 0 26px 22px 0; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before { content: ''; position: absolute; right: -8px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 3px solid var(--purple); }
+  .tl-when { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--purple); margin-bottom: 4px; }
+  .tl-what { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .tl-desc { font-size: 13px; color: var(--gray-text); line-height: 1.6; }
+
+  .action-sec { background: var(--black); display: flex; justify-content: center; padding-block: 100px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); position: relative; overflow: hidden; }
+  .action-sec::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(96,95,251,0.15) 0%, transparent 70%); pointer-events: none; }
+  .action-inner { max-width: 720px; width: 100%; position: relative; }
+
+  .fade-in { transition: transform 0.6s ease; }
+  .js .fade-in:not(.visible) { transform: translateY(16px); }
+  @media (prefers-reduced-motion: reduce) { .fade-in { transition: none; } .js .fade-in:not(.visible) { transform: none; } }
+
+  footer { background: var(--black); border-top: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.4); text-align: center; padding-block: 28px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font-size: 13px; }
+
+  @media (max-width: 760px) {
+    .inner { grid-template-columns: 1fr; gap: 16px; }
+    .left-col { flex-direction: row; }
+    .big-num { font-size: 52px; }
+    .compare, .cards-grid, .cards-grid.three, .cat-row { grid-template-columns: 1fr; }
+    .month { grid-template-columns: 1fr 1fr; }
+    .funnel-step.s2, .funnel-step.s3, .funnel-step.s4 { margin: 0; }
+    .nav-dots { display: none; }
+    .sec { padding-block: 64px; }
+  }
+</style>
+
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav-dots" id="navDots" aria-label="ניווט בין פרקים"></nav>
+
+<!-- HERO -->
+<section data-index="0" class="hero">
+  <div class="hero-badge">EASTPRESSO × TRIPLEBOOST</div>
+  <h1>תוכנית אסטרטגית<br><span>להשקה</span></h1>
+  <p class="hero-sub">מתחילים ממה שכבר נמכר באתר. שתי הקטגוריות המובילות עולות במטה עם מבצע בחזית, לצד קמפיין B2B לעסקים מהתכנים שכבר צילמתם. גוגל עובד לפי קטגוריות ועם Performance Max רחב, ו-Flashy שולח 2 מיילים ו-2 SMS בכל חודש.</p>
+  <div class="hero-chips">
+    <div class="hero-chip">מטא · קמפיין אחד · 2 קטגוריות</div>
+    <div class="hero-chip">מטא · קמפיין B2B ל-CRM</div>
+    <div class="hero-chip">גוגל לפי קטגוריות</div>
+    <div class="hero-chip">PMax כללי</div>
+    <div class="hero-chip">2 מיילים + 2 SMS בחודש</div>
+    <div class="hero-chip">הכל על הנכסים שלכם</div>
+  </div>
+</section>
+
+<!-- 1 — הגישה -->
+<section data-index="1" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">1</div><div class="badge">הגישה</div></div>
+    <div class="fade-in">
+      <div class="tag">מתחילים מהדאטה</div>
+      <div class="title">משווקים את מה<br><span>שכבר הוכיח שהוא נמכר</span></div>
+      <div class="micro">לא מנחשים ולא מפזרים תקציב על כל הקטלוג. קודם עוברים על נתוני המכירות של האתר, ובוחרים את הקטגוריות שיש להן דאטה ומכירות מהעבר. ככה כל שקל של פרסום הולך למקום עם הסיכוי הכי גבוה להחזיר את עצמו.</div>
+      <div class="funnel">
+        <div class="funnel-step s1"><div class="funnel-icon">1</div><div><div class="funnel-text">דוח מכירות מהאתר</div><div class="funnel-sub">אילו קטגוריות ומוצרים הכניסו הכי הרבה, מה הסל הממוצע, ומה חוזר לקנייה</div></div></div>
+        <div class="funnel-step s2"><div class="funnel-icon">2</div><div><div class="funnel-text">בוחרים 2 קטגוריות מובילות</div><div class="funnel-sub">מרכזים את התקציב כדי ללמוד מהר מה עובד</div></div></div>
+        <div class="funnel-step s3"><div class="funnel-icon">3</div><div><div class="funnel-text">מבצע בחזית לכל קטגוריה</div><div class="funnel-sub">הנחה אחת ברורה, שמופיעה במודעה, בדף הקטגוריה ובמיילים</div></div></div>
+        <div class="funnel-step s4"><div class="funnel-icon">4</div><div><div class="funnel-text">מגדילים את מה שעובד</div><div class="funnel-sub">קטגוריה שמחזירה את עצמה מקבלת עוד תקציב, ורק אז מוסיפים קטגוריה שלישית</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 — מטא -->
+<section data-index="2" class="sec gray">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">2</div><div class="badge">מטא</div></div>
+    <div class="fade-in">
+      <div class="tag">פייסבוק ואינסטגרם</div>
+      <div class="title">קמפיין אחד<br><span>שתי קטגוריות מובילות</span></div>
+      <div class="micro">עולים לאוויר עם קמפיין מכירות אחד, ובתוכו שתי הקטגוריות שהכי נמכרו בעבר. כל קטגוריה מקבלת מודעות משלה ומבצע משלה, שמופיע כבר בתמונה הראשונה.</div>
+
+      <div class="cards-grid">
+        <div class="cat-card c1">
+          <div class="cat-level">קטגוריה מובילה 1</div>
+          <div class="cat-title">נבחרת לפי דוח המכירות</div>
+          <div class="cat-desc">הקטגוריה עם ההכנסה הגבוהה ביותר בשנה האחרונה, שיש לה כבר קונים חוזרים ודאטה בפיקסל.</div>
+          <div class="cat-row">
+            <div class="cat-mini"><b>מבצע בחזית</b><span>הנחה על כל הקטגוריה, בקוד אחד</span></div>
+            <div class="cat-mini"><b>מודעות</b><span>תמונה, קרוסלה מהקטלוג, סרטון קצר</span></div>
+          </div>
+          <div class="cat-msg">"X% הנחה על כל [הקטגוריה], רק השבוע. קלייה טרייה מחורפיש, עד הבית."</div>
+        </div>
+        <div class="cat-card c2">
+          <div class="cat-level">קטגוריה מובילה 2</div>
+          <div class="cat-title">נבחרת לפי דוח המכירות</div>
+          <div class="cat-desc">הקטגוריה השנייה בהכנסות, עדיף כזו שנקנית שוב ושוב ומביאה לקוח שחוזר לאתר.</div>
+          <div class="cat-row">
+            <div class="cat-mini"><b>מבצע בחזית</b><span>הנחה או מתנה ברכישה מעל סכום</span></div>
+            <div class="cat-mini"><b>מודעות</b><span>תמונה, קרוסלה מהקטלוג, סרטון קצר</span></div>
+          </div>
+          <div class="cat-msg">"קונים [הקטגוריה] ב-₪X ומעלה? מקבלים [מתנה / הנחה]. משלוח חינם מעל ₪499."</div>
+        </div>
+      </div>
+
+      <div class="sub-label">איך הקמפיין בנוי</div>
+      <div class="check-list">
+        <div class="check">מטרת רכישות באתר, על הפיקסל והקטלוג הקיימים של Eastpresso (בדקנו, הפיקסל עובד)</div>
+        <div class="check">3 מודעות לפחות לכל קטגוריה, כדי לראות מהר איזה מסר מוכר</div>
+        <div class="check">קהל רחב עם קריאייטיב שמכוון, ורימרקטינג למי שצפה במוצרים או השאיר עגלה</div>
+        <div class="check">המבצע מופיע גם בראש דף הקטגוריה באתר, כדי שמי שלוחץ יראה בדיוק את מה שהבטחנו</div>
+      </div>
+      <div class="pill">המבצע והאחוזים ננעלים יחד אתכם אחרי שנעבור על דוח המכירות והרווחיות</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 — B2B -->
+<section data-index="3" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">3</div><div class="badge">B2B</div></div>
+    <div class="fade-in">
+      <div class="tag">מטא · לקוחות עסקיים</div>
+      <div class="title">קמפיין B2B<br><span>מהתכנים שכבר יש לכם</span></div>
+      <div class="micro">קמפיין לידים נפרד במטא, לבתי קפה, מסעדות ומשרדים. הוא בנוי מהתכנים והסרטונים היפים שכבר צילמתם. אנחנו נותנים להם שיפוץ קטן ומשיקים אותם, וכל פנייה נכנסת ישר ל-CRM.</div>
+      <div class="funnel">
+        <div class="funnel-step s1"><div class="funnel-icon">1</div><div><div class="funnel-text">אוספים את התכנים הקיימים</div><div class="funnel-sub">הסרטונים, התמונות והחומרים שיש לכם: הקלייה, המכונות, ההתקנות אצל לקוחות</div></div></div>
+        <div class="funnel-step s2"><div class="funnel-icon">2</div><div><div class="funnel-text">שיפוץ קטן</div><div class="funnel-sub">חיתוך לפורמט מובייל, כתוביות בעברית, פתיחה חזקה בשניות הראשונות וקריאה לפעולה בסוף</div></div></div>
+        <div class="funnel-step s3"><div class="funnel-icon">3</div><div><div class="funnel-text">קמפיין לידים במטא</div><div class="funnel-sub">טופס קצר בתוך פייסבוק ואינסטגרם: שם העסק, סוג העסק, טלפון וכמה קפה צורכים</div></div></div>
+        <div class="funnel-step s4"><div class="funnel-icon">4</div><div><div class="funnel-text">ישר ל-CRM</div><div class="funnel-sub">כל ליד נכנס אוטומטית ל-CRM ב-Notion, עם סטטוס ומקור, ומחכה לשיחה</div></div></div>
+      </div>
+      <div class="sub-label">מה מציעים לעסק</div>
+      <div class="cards-grid three">
+        <div class="card purple"><div class="card-title">מכונה בלי עלות</div><div class="card-desc">המסלול העסקי הקיים: מכונה לעסק ואספקה קבועה של פולים.</div></div>
+        <div class="card purple"><div class="card-title">קלייה טרייה מחורפיש</div><div class="card-desc">ספק אחד לפולים, לשירות ולתיקונים, בלי לרדוף אחרי כמה ספקים.</div></div>
+        <div class="card light"><div class="card-title">טעימה או פגישה</div><div class="card-desc">הצעה בטופס: לתאם טעימה או שיחת התאמה למכונה.</div></div>
+      </div>
+      <div class="pill">מה שעובד בקמפיין הזה מתחבר בהמשך לאוטומציית וואטסאפ מה-CRM, כשתהיה תנועה קבועה של לידים</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 — גוגל -->
+<section data-index="4" class="sec gray">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">4</div><div class="badge">גוגל</div></div>
+    <div class="fade-in">
+      <div class="tag">Google Ads</div>
+      <div class="title">קמפיין לפי קטגוריות<br><span>ו-PMax כללי</span></div>
+      <div class="micro">בגוגל רצים שני קמפיינים במקביל. אחד תופס את מי שכבר מחפש מוצר מסוים, והשני עובד על כל הקטלוג ומוצא קונים גם מחוץ לקטגוריות שבחרנו.</div>
+      <div class="compare">
+        <div class="compare-col a">
+          <div class="col-label">קמפיין 1</div>
+          <div class="col-main">קמפיין לפי קטגוריות</div>
+          <ul>
+            <li>קבוצת מודעות נפרדת לכל קטגוריה</li>
+            <li>מילות חיפוש של מי שמוכן לקנות: קפסולות תואמות, פולי קפה, מכונות</li>
+            <li>מודעה שמציגה את המבצע של אותה קטגוריה</li>
+            <li>שליטה בתקציב של כל קטגוריה בנפרד</li>
+          </ul>
+        </div>
+        <div class="compare-col b">
+          <div class="col-label">קמפיין 2</div>
+          <div class="col-main">Performance Max כללי</div>
+          <ul>
+            <li>כל הקטלוג מתוך Merchant Center</li>
+            <li>שופינג, יוטיוב, דיסקברי, ג'ימייל ורשת המדיה</li>
+            <li>רימרקטינג אוטומטי למי שביקר באתר</li>
+            <li>לומד מהרכישות ומביא קונים חדשים</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-label">לפני שעולים</div>
+      <div class="check-list">
+        <div class="check">בדיקה של פיד המוצרים ב-Merchant Center: מחירים, תמונות ומוצרים שנפסלו</div>
+        <div class="check">בדיקה של מעקב הרכישות ב-Tag Manager, כדי שגוגל יידע מה באמת נמכר</div>
+        <div class="check">הכל נבנה מחדש בחשבון שלכם. קמפיינים ישנים לא נמחקים</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 — Flashy -->
+<section data-index="5" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">5</div><div class="badge">Flashy</div></div>
+    <div class="fade-in">
+      <div class="tag">דיוור ללקוחות קיימים</div>
+      <div class="title">2 מיילים ו-2 SMS<br><span>בכל חודש</span></div>
+      <div class="micro">הרשימה שלכם היא הקהל הכי זול שיש. כל חודש יוצאים ארבעה דיוורים קבועים, שמחזקים את המבצעים שרצים בפרסום ומחזירים לקוחות לאתר.</div>
+      <div class="month">
+        <div class="week"><div class="week-name">שבוע 1</div><div class="send mail"><b>מייל</b>מבצע הקטגוריה הראשונה של החודש</div></div>
+        <div class="week"><div class="week-name">שבוע 2</div><div class="send sms"><b>SMS</b>תזכורת קצרה למבצע, עם קישור ישיר</div></div>
+        <div class="week"><div class="week-name">שבוע 3</div><div class="send mail"><b>מייל</b>מבצע הקטגוריה השנייה, או מבצע בזק</div></div>
+        <div class="week"><div class="week-name">שבוע 4</div><div class="send sms"><b>SMS</b>"נשארו יומיים" לפני שהמבצע נסגר</div></div>
+      </div>
+      <div class="sub-label">לקראת Black Friday</div>
+      <div class="check-list">
+        <div class="check">עד סוף נובמבר מגדילים את רשימת מבצעי הבזק, דרך התוסף שבניתם באתר</div>
+        <div class="check">בשבוע של Black Friday מוכרים לרשימה ישירות, בלי לשלם על פרסום כשהעלויות קופצות</div>
+        <div class="check">בודקים מול Flashy את בעיית הוואטסאפ. עד שתיפתר עובדים עם מייל, SMS ופוש</div>
+        <div class="check">מוודאים שהאוטומציה לעגלות נטושות פעילה במייל וב-SMS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 — שקיפות -->
+<section data-index="6" class="sec gray">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">6</div><div class="badge">בעלות</div></div>
+    <div class="fade-in">
+      <div class="tag">שליטה מלאה</div>
+      <div class="title">הנכסים שלכם<br><span>נשארים שלכם</span></div>
+      <div class="micro">אנחנו עובדים על החשבונות הקיימים שלכם כשותף בלבד, ואפשר להסיר אותנו בכל רגע. אין התחייבות מינימלית, ו-30 הימים הראשונים הם תקופת ניסיון.</div>
+      <div class="cards-grid three">
+        <div class="card light"><div class="card-title">Meta Business</div><div class="card-desc">חשבון המודעות, הפיקסל והקטלוג נשארים בפורטפוליו שלכם. אנחנו מחוברים כשותף.</div></div>
+        <div class="card light"><div class="card-title">Google Ads ו-Merchant</div><div class="card-desc">משתמש בחשבון שלכם. בפגישה מחקנו חשבון Merchant Center שלא היה רלוונטי.</div></div>
+        <div class="card light"><div class="card-title">Tag Manager</div><div class="card-desc">משתמש בחשבון שלכם, עם בדיקה של כל המדידה.</div></div>
+        <div class="card light"><div class="card-title">Flashy והאתר</div><div class="card-desc">משתמש בחשבונות שלכם. הרשימות והלקוחות שלכם בלבד.</div></div>
+        <div class="card light"><div class="card-title">CRM לעסקים</div><div class="card-desc">נבנה ב-Notion על המנוי שלכם. הלידים מקמפיין ה-B2B נכנסים אליו אוטומטית.</div></div>
+        <div class="card purple"><div class="card-title">סודיות</div><div class="card-desc">ההסכם כולל סעיפי סודיות והגנה על המידע העסקי.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 — לוח זמנים -->
+<section data-index="7" class="sec white">
+  <div class="inner">
+    <div class="left-col"><div class="big-num">7</div><div class="badge">30 יום</div></div>
+    <div class="fade-in">
+      <div class="tag">לוח זמנים</div>
+      <div class="title">30 הימים<br><span>הראשונים</span></div>
+      <div class="micro">כל שלב נבנה על הנתונים של השלב הקודם, ובסוף החודש תקבלו דוח מסודר.</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-when">ימים 1–3</div><div class="tl-what">דאטה ובדיקת נכסים</div><div class="tl-desc">דוח המכירות מהאתר, בחירת 2 הקטגוריות והמבצעים, בדיקת הפיקסל, הפיד ו-Flashy.</div></div>
+        <div class="tl-item"><div class="tl-when">ימים 4–7</div><div class="tl-what">קריאייטיב והקמה</div><div class="tl-desc">מודעות לכל קטגוריה, באנר מבצע בדפי הקטגוריות, שיפוץ הסרטונים הקיימים ל-B2B, חיבור טופס הלידים ל-CRM, והקמת הקמפיינים במטא ובגוגל.</div></div>
+        <div class="tl-item"><div class="tl-when">שבוע 2</div><div class="tl-what">עולים לאוויר</div><div class="tl-desc">מטא עם 2 הקטגוריות, קמפיין B2B ללידים עסקיים, גוגל לפי קטגוריות ו-PMax כללי, והמייל הראשון ב-Flashy.</div></div>
+        <div class="tl-item"><div class="tl-when">שבועות 3–4</div><div class="tl-what">אופטימיזציה ודוח ראשון</div><div class="tl-desc">מעבירים תקציב למודעות ולקטגוריה שמוכרות, ושולחים דוח חודשי עם הוצאות, הכנסות ו-ROAS לפי ערוץ.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- סיכום -->
+<section data-index="8" class="action-sec">
+  <div class="action-inner fade-in">
+    <div class="tag">סיכום התוכנית</div>
+    <div class="title dark-txt" style="margin-bottom:32px;">פחות פיזור.<br><span>יותר מכירות ממה שכבר עובד.</span></div>
+    <div class="tools-list">
+      <div class="tool-row"><div class="tool-num">1</div><div><div class="tool-title">מטא</div><div class="tool-sub">קמפיין אחד · 2 הקטגוריות המובילות · מבצע בחזית לכל אחת</div></div></div>
+      <div class="tool-row"><div class="tool-num">2</div><div><div class="tool-title">מטא B2B</div><div class="tool-sub">קמפיין לידים לעסקים · הסרטונים הקיימים אחרי שיפוץ · כל ליד נכנס ל-CRM</div></div></div>
+      <div class="tool-row"><div class="tool-num">3</div><div><div class="tool-title">גוגל לפי קטגוריות</div><div class="tool-sub">קבוצה לכל קטגוריה · מילות חיפוש של קונים · המבצע במודעה</div></div></div>
+      <div class="tool-row"><div class="tool-num">4</div><div><div class="tool-title">Performance Max כללי</div><div class="tool-sub">כל הקטלוג · שופינג, יוטיוב ורימרקטינג</div></div></div>
+      <div class="tool-row"><div class="tool-num">5</div><div><div class="tool-title">Flashy</div><div class="tool-sub">2 מיילים + 2 SMS בחודש · רשימת מבצעי בזק לקראת Black Friday</div></div></div>
+      <div class="tool-row"><div class="tool-num">6</div><div><div class="tool-title">דוח חודשי</div><div class="tool-sub">הוצאות, הכנסות, רכישות ו-ROAS לפי ערוץ ולפי קטגוריה</div></div></div>
+    </div>
+    <div class="sub-label light" style="margin-top:32px;">מה צריך מכם כדי להתחיל</div>
+    <div class="check-list">
+      <div class="check light">דוח מכירות והכנסות מהאתר (או גישת ניהול לחנות)</div>
+      <div class="check light">אישור לאחוז ההנחה בכל אחת משתי הקטגוריות</div>
+      <div class="check light">תמונות מוצר ותמונות מהקלייה בחורפיש, אם יש</div>
+      <div class="check light">כל הסרטונים והתכנים שצילמתם, לקמפיין ה-B2B (קישור לתיקייה)</div>
+      <div class="check light">פתיחת מנוי Notion ל-CRM, ושליחת קישור התשלום</div>
+    </div>
+  </div>
+</section>
+
+<footer>Eastpresso × TripleBoost · תוכנית השקה · אוקטובר 2026</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  var progress = document.getElementById('progressBar');
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  });
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.fade-in').forEach(function (el) { obs.observe(el); });
+  } else {
+    document.querySelectorAll('.fade-in').forEach(function (el) { el.classList.add('visible'); });
+  }
+  var sections = document.querySelectorAll('section[data-index]');
+  var nav = document.getElementById('navDots');
+  sections.forEach(function (s, i) {
+    var d = document.createElement('div');
+    d.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', function () { s.scrollIntoView({ behavior: 'smooth' }); });
+    nav.appendChild(d);
+  });
+  var dots = nav.querySelectorAll('.nav-dot');
+  var dotObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        var idx = parseInt(e.target.getAttribute('data-index'), 10);
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === idx); });
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(function (s) { dotObs.observe(s); });
+</script>
+
+</body></html>

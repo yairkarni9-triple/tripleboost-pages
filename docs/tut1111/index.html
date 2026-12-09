@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>דוח קמפייני מטא</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column, summary tiles → merged אינטימי block → cost-per-lead chart → full tables → takeaways */
+:root {
+  --bg: #f5f6f9;
+  --surface: #ffffff;
+  --fg: #172036;
+  --muted: #5d6680;
+  --line: #e1e4ec;
+  --accent: #2a4fd6;
+  --accent-soft: #e7ecfd;
+  --rose: #b8355f;
+  --rose-soft: #fbe9ef;
+  --good: #1d7a4c;
+  --bad: #b3361f;
+  --bar: #c5cde3;
+  --f-display: "Rubik", "Heebo", "Arial Hebrew", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans Hebrew", "Arial Hebrew", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151f; --surface: #191f2c; --fg: #e8ebf3; --muted: #9aa3ba; --line: #2a3242;
+    --accent: #7f9cff; --accent-soft: #1f2a4d; --rose: #f08cab; --rose-soft: #3a1c28;
+    --good: #5fd39a; --bad: #ff8a73; --bar: #3a4560; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151f; --surface: #191f2c; --fg: #e8ebf3; --muted: #9aa3ba; --line: #2a3242;
+  --accent: #7f9cff; --accent-soft: #1f2a4d; --rose: #f08cab; --rose-soft: #3a1c28;
+  --good: #5fd39a; --bad: #ff8a73; --bar: #3a4560; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f-body); font-size: 15px; line-height: 1.6;
+  padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.25; }
+h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 700; }
+h2 { font-size: 21px; font-weight: 600; }
+h3 { font-size: 16px; font-weight: 600; }
+p { margin: 0; }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.eyebrow { font-size: 12.5px; letter-spacing: .06em; color: var(--muted); font-weight: 500; }
+.sub { color: var(--muted); max-width: 65ch; }
+header { display: flex; flex-direction: column; gap: 10px; }
+.note { font-size: 13.5px; color: var(--muted); border-inline-start: 3px solid var(--line); padding-inline-start: 10px; max-width: 70ch; }
+section { display: flex; flex-direction: column; gap: 16px; }
+
+/* KPI tiles */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.kpi .v { font-family: var(--f-display); font-size: 26px; font-weight: 600; }
+.kpi .l { font-size: 13px; color: var(--muted); }
+
+/* Merged אינטימי block */
+.intimate { background: var(--rose-soft); border-radius: 14px; padding: 24px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; }
+.intimate .head { display: flex; flex-direction: column; gap: 14px; }
+.tag { align-self: flex-start; background: var(--rose); color: var(--surface); font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 99px; }
+.big { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.big div { display: flex; flex-direction: column; }
+.big .v { font-family: var(--f-display); font-size: 30px; font-weight: 700; color: var(--rose); }
+.big .l { font-size: 13px; color: var(--muted); }
+.share { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
+.share-bar { height: 10px; border-radius: 99px; background: var(--surface); overflow: hidden; display: flex; }
+.share-bar span { background: var(--rose); display: block; height: 100%; }
+
+/* Tables */
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 11px 14px; text-align: start; white-space: nowrap; }
+thead th { font-size: 12.5px; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line); background: var(--surface); }
+tbody td { border-bottom: 1px solid var(--line); }
+tbody tr:last-child td { border-bottom: 0; }
+td.n, th.n { text-align: end; font-variant-numeric: tabular-nums; }
+td.n span { direction: ltr; unicode-bidi: isolate; }
+.intimate .tbl { border-color: transparent; }
+tr.merged td { background: var(--rose-soft); font-weight: 600; }
+tr.merged td:first-child { color: var(--rose); }
+tr.total td { font-weight: 600; background: var(--accent-soft); }
+tr.sub td { font-size: 13px; color: var(--muted); }
+tr.sub td:first-child { padding-inline-start: 28px; }
+.name { font-weight: 500; }
+.pill { font-size: 12px; padding: 1px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.pill.on { color: var(--good); border-color: currentColor; }
+.cheap { color: var(--good); }
+.pricey { color: var(--bad); }
+tfoot td { font-size: 12.5px; color: var(--muted); white-space: normal; padding-top: 10px; }
+
+/* CPL chart */
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+.row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 70px; gap: 12px; align-items: center; font-size: 14px; }
+.row .track { position: relative; height: 22px; }
+.row .fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 4px; background: var(--bar); }
+.row.hl .fill { background: var(--rose); }
+.row.hl .lbl { color: var(--rose); font-weight: 600; }
+.row .val { text-align: end; font-variant-numeric: tabular-nums; font-weight: 500; }
+.avg { position: absolute; inset-block: -6px; width: 0; border-inline-start: 2px dashed var(--accent); }
+.legend { font-size: 12.5px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 14px; height: 0; border-top: 2px dashed var(--accent); vertical-align: middle; margin-inline-end: 6px; }
+
+/* Takeaways */
+.takeaways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.takeaways li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.takeaways b { font-family: var(--f-display); font-weight: 600; }
+.takeaways p { color: var(--muted); font-size: 14px; }
+
+@media (max-width: 820px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .intimate { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .takeaways { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: 120px minmax(0, 1fr) 60px; font-size: 13px; }
+}
+@media (max-width: 420px) {
+  .kpi .v { font-size: 22px; }
+  .big .v { font-size: 25px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap" dir="rtl" lang="he">
+
+  <header>
+    <span class="eyebrow">מנהל המודעות של מטא · סיכום קמפיינים</span>
+    <h1>דוח קמפיינים, עם אינטימי מאוחד</h1>
+    <p class="sub">שלושת קמפייני האינטימי (2.9, 14.9, 4.10) מחוברים כאן לשורה אחת. שאר הקמפיינים מוצגים כמו שהם במנהל המודעות.</p>
+    <p class="note">צילומי המסך לא מציגים את טווח התאריכים של הנתונים. כדאי לרשום אותו לפני שמעבירים את הדוח.</p>
+  </header>
+
+  <section aria-label="סיכום כללי">
+    <div class="kpis">
+      <div class="kpi"><span class="l">סך ההוצאה</span><span class="v num">₪79,641</span></div>
+      <div class="kpi"><span class="l">לידים מטופס</span><span class="v num">2,377</span></div>
+      <div class="kpi"><span class="l">עלות ממוצעת לליד</span><span class="v num">₪27.47</span></div>
+      <div class="kpi"><span class="l">חשיפות</span><span class="v num">1,415,774</span></div>
+    </div>
+  </section>
+
+  <section aria-label="כל הקמפיינים">
+    <h2>כל הקמפיינים, לפי הסדר במנהל המודעות</h2>
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr><th>קמפיין</th><th>סטטוס</th><th>סוג תוצאה</th><th class="n">תוצאות</th><th class="n">עלות לתוצאה</th><th class="n">הוצאה</th><th class="n">חשיפות</th><th class="n">תפוצה</th><th class="n">תדירות</th><th class="n">תקציב יומי</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="name">קמפיין לידים חדש</td><td><span class="pill">טיוטה</span></td><td>—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n"><span>₪75</span></td></tr>
+          <tr class="merged"><td>אינטימי | מאמן (3 קמפיינים)</td><td><span class="pill">כבוי</span></td><td>לידים</td><td class="n">1,427</td><td class="n cheap"><span>₪24.43</span></td><td class="n"><span>₪34,864.36</span></td><td class="n">552,051</td><td class="n">264,922*</td><td class="n">2.08*</td><td class="n"><span>₪3,500</span></td></tr>
+          <tr class="sub"><td>↳ אינטימי | מאמן | 4.10</td><td></td><td>לידים</td><td class="n">730</td><td class="n"><span>₪22.67</span></td><td class="n"><span>₪16,545.88</span></td><td class="n">272,578</td><td class="n">123,309</td><td class="n">2.21</td><td class="n"><span>₪1,000</span></td></tr>
+          <tr class="sub"><td>↳ אינטימי | מאמן | 14.9</td><td></td><td>לידים</td><td class="n">611</td><td class="n"><span>₪26.47</span></td><td class="n"><span>₪16,174.11</span></td><td class="n">234,939</td><td class="n">107,911</td><td class="n">2.18</td><td class="n"><span>₪1,600</span></td></tr>
+          <tr class="sub"><td>↳ אינטימי | מאמן | 2.9</td><td></td><td>לידים</td><td class="n">86</td><td class="n"><span>₪24.93</span></td><td class="n"><span>₪2,144.37</span></td><td class="n">44,534</td><td class="n">33,702</td><td class="n">1.32</td><td class="n"><span>₪900</span></td></tr>
+          <tr><td class="name">TB | כלכלי | Qmark | cbo | 15.06</td><td><span class="pill">כבוי</span></td><td>לידים</td><td class="n">687</td><td class="n cheap"><span>₪19.80</span></td><td class="n"><span>₪13,602.61</span></td><td class="n">273,337</td><td class="n">103,798</td><td class="n">2.63</td><td class="n"><span>₪900</span></td></tr>
+          <tr><td class="name">Qmark-פאנל חדש ווצאפ</td><td><span class="pill on">פעיל</span></td><td>שיחות וואטסאפ</td><td class="n">923</td><td class="n"><span>₪14.65</span></td><td class="n"><span>₪13,521.41</span></td><td class="n">348,880</td><td class="n">159,447</td><td class="n">2.19</td><td class="n"><span>₪600</span></td></tr>
+          <tr><td class="name">אוטוריטי - TBnew #1</td><td><span class="pill">כבוי</span></td><td>לידים</td><td class="n">28</td><td class="n pricey"><span>₪109.89</span></td><td class="n"><span>₪3,076.91</span></td><td class="n">20,644</td><td class="n">12,466</td><td class="n">1.66</td><td class="n"><span>₪200</span></td></tr>
+          <tr><td class="name">AI לעסקים</td><td><span class="pill on">פעיל</span></td><td>לידים</td><td class="n">96</td><td class="n"><span>₪31.24</span></td><td class="n"><span>₪2,999.37</span></td><td class="n">20,196</td><td class="n">14,468</td><td class="n">1.40</td><td class="n">לפי סט מודעות</td></tr>
+          <tr><td class="name">אוטוריטי - TBnew #2</td><td><span class="pill">כבוי</span></td><td>לידים</td><td class="n">22</td><td class="n pricey"><span>₪131.93</span></td><td class="n"><span>₪2,902.37</span></td><td class="n">26,657</td><td class="n">16,438</td><td class="n">1.62</td><td class="n"><span>₪100</span></td></tr>
+          <tr><td class="name">Brand &amp; Followers</td><td><span class="pill">כבוי</span></td><td>כניסות לפרופיל</td><td class="n">2,588</td><td class="n"><span>₪0.32</span></td><td class="n"><span>₪819.96</span></td><td class="n">49,604</td><td class="n">38,913</td><td class="n">1.27</td><td class="n"><span>₪25</span></td></tr>
+          <tr><td class="name">יעוץ עסקי | מיכל תיכון | TB</td><td><span class="pill on">פעיל</span></td><td>לידים</td><td class="n">117</td><td class="n"><span>₪67.13</span></td><td class="n"><span>₪7,854.09</span></td><td class="n">124,405</td><td class="n">50,396</td><td class="n">2.47</td><td class="n"><span>₪260</span></td></tr>
+          <tr class="total"><td>סה״כ קמפייני לידים</td><td></td><td>לידים</td><td class="n">2,377</td><td class="n"><span>₪27.47</span></td><td class="n"><span>₪65,299.71</span></td><td class="n">1,017,290</td><td class="n">—</td><td class="n">—</td><td class="n"></td></tr>
+          <tr class="total"><td>סה״כ כל הקמפיינים</td><td></td><td></td><td class="n">—</td><td class="n">—</td><td class="n"><span>₪79,641.08</span></td><td class="n">1,415,774</td><td class="n">—</td><td class="n">—</td><td class="n"></td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="10">הסדר הוא כמו במנהל המודעות (לפי הסכום ששולם). האינטימי מופיע במקום של הקמפיין הראשון שלו, ומתחתיו שלושת הקמפיינים שמרכיבים אותו. "יעוץ עסקי | מיכל תיכון" הגיע מצילום המסך השני ולכן הוא בסוף.<br>* התפוצה של האינטימי היא חיבור פשוט של שלושת הקמפיינים. אותו אדם יכול היה לראות יותר מקמפיין אחד, ולכן המספר האמיתי נמוך יותר והתדירות גבוהה יותר.</td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section class="intimate" aria-label="אינטימי מאוחד">
+    <div class="head">
+      <span class="tag">3 קמפיינים מחוברים</span>
+      <h2>אינטימי | מאמן</h2>
+      <div class="big">
+        <div><span class="v num">1,427</span><span class="l">לידים</span></div>
+        <div><span class="v num">₪24.43</span><span class="l">עלות לליד</span></div>
+        <div><span class="v num">₪34,864</span><span class="l">הוצאה</span></div>
+        <div><span class="v num">552,051</span><span class="l">חשיפות</span></div>
+      </div>
+      <div class="share">
+        <span>44% מכל ההוצאה, 60% מכל הלידים</span>
+        <div class="share-bar" title="חלק מהלידים"><span style="width:60%"></span></div>
+      </div>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr><th>קמפיין</th><th class="n">לידים</th><th class="n">עלות לליד</th><th class="n">הוצאה</th><th class="n">תקציב יומי</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="name">אינטימי | מאמן | 4.10</td><td class="n">730</td><td class="n"><span>₪22.67</span></td><td class="n"><span>₪16,545.88</span></td><td class="n"><span>₪1,000</span></td></tr>
+          <tr><td class="name">אינטימי | מאמן | 14.9</td><td class="n">611</td><td class="n"><span>₪26.47</span></td><td class="n"><span>₪16,174.11</span></td><td class="n"><span>₪1,600</span></td></tr>
+          <tr><td class="name">אינטימי | מאמן | 2.9</td><td class="n">86</td><td class="n"><span>₪24.93</span></td><td class="n"><span>₪2,144.37</span></td><td class="n"><span>₪900</span></td></tr>
+          <tr class="total"><td>סה״כ</td><td class="n">1,427</td><td class="n"><span>₪24.43</span></td><td class="n"><span>₪34,864.36</span></td><td class="n"><span>₪3,500</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-label="עלות לליד">
+    <h2>עלות לליד לפי קמפיין</h2>
+    <p class="sub">באותו סדר כמו בטבלה.</p>
+    <div class="chart" role="img" aria-label="עלות לליד: אינטימי 24.43, Qmark כלכלי 19.80, אוטוריטי 1 109.89, AI לעסקים 31.24, אוטוריטי 2 131.93, מיכל תיכון 67.13">
+      <!-- scale: 0 → ₪140 = 0% → 100% -->
+      <div class="row hl"><span class="lbl">אינטימי (מאוחד)</span><div class="track"><span class="fill" style="width:17.45%"></span><span class="avg" style="inset-inline-start:19.62%"></span></div><span class="val num">₪24.43</span></div>
+      <div class="row"><span class="lbl">Qmark כלכלי</span><div class="track"><span class="fill" style="width:14.14%"></span><span class="avg" style="inset-inline-start:19.62%"></span></div><span class="val num">₪19.80</span></div>
+      <div class="row"><span class="lbl">אוטוריטי #1</span><div class="track"><span class="fill" style="width:78.49%"></span><span class="avg" style="inset-inline-start:19.62%"></span></div><span class="val num">₪109.89</span></div>
+      <div class="row"><span class="lbl">AI לעסקים</span><div class="track"><span class="fill" style="width:22.31%"></span><span class="avg" style="inset-inline-start:19.62%"></span></div><span class="val num">₪31.24</span></div>
+      <div class="row"><span class="lbl">אוטוריטי #2</span><div class="track"><span class="fill" style="width:94.24%"></span><span class="avg" style="inset-inline-start:19.62%"></span></div><span class="val num">₪131.93</span></div>
+      <div class="row"><span class="lbl">מיכל תיכון</span><div class="track"><span class="fill" style="width:47.95%"></span><span class="avg" style="inset-inline-start:19.62%"></span></div><span class="val num">₪67.13</span></div>
+      <div class="legend"><span><i></i>ממוצע כל קמפייני הלידים: ₪27.47</span></div>
+    </div>
+  </section>
+
+  <section aria-label="מסקנות">
+    <h2>מה רואים בנתונים</h2>
+    <ul class="takeaways">
+      <li><b>אינטימי הוא הקמפיין המרכזי</b><p>44% מההוצאה הביאו 60% מהלידים, ב־₪24.43 לליד. זה מתחת לממוצע הכללי של ₪27.47.</p></li>
+      <li><b>Qmark כלכלי הכי זול</b><p>₪19.80 לליד, 687 לידים. העלות הכי נמוכה מבין קמפייני הלידים.</p></li>
+      <li><b>אוטוריטי יקר פי 5</b><p>שני הקמפיינים ביחד הביאו 50 לידים ב־₪5,979, כלומר בערך ₪120 לליד.</p></li>
+      <li><b>בתוך האינטימי, 4.10 עדיף</b><p>₪22.67 לליד מול ₪26.47 ב־14.9, למרות שהתקציב היומי שלו נמוך יותר (₪1,000 מול ₪1,600).</p></li>
+    </ul>
+  </section>
+
+</div>
+
+</body>
+</html>
