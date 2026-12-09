@@ -12,7 +12,7 @@ public GitHub repo yairkarni9-triple/tripleboost-pages (GitHub Pages serves it).
 
 Types used so far: אסטרטגיה, דף נחיתה, בריף לצוות, דשבורד, מחקר, אחר.
 """
-import argparse, datetime, json, re, shutil, subprocess, sys, tempfile, urllib.parse, urllib.request
+import argparse, datetime, json, re, shutil, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -138,11 +138,20 @@ def import_site(name, slug=None, title=None, client=None, typ=None, do_push=True
         sys.exit(f"no Netlify site named {name}")
     files = napi(site["token"], f"sites/{site['id']}/files")
     tmp = Path(tempfile.mkdtemp(prefix="nl-"))
+    tmp.chmod(0o755)
+    # The API's raw-file endpoint returns metadata, so take each file from the live site itself.
+    base = site["url"].rstrip("/")
     for f in files:
         rel = f["path"].lstrip("/")
-        if not rel or rel.startswith(".netlify/"):
+        if not rel or rel.startswith(".netlify/") or rel in ("netlify.toml", "_redirects", "_headers"):
             continue
-        data = napi(site["token"], f"sites/{site['id']}/files/{urllib.parse.quote(rel)}", raw=True)
+        req = urllib.request.Request(f"{base}/{urllib.parse.quote(rel)}", headers={"User-Agent": "tripleboost-pages"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = r.read()
+        except urllib.error.HTTPError as e:
+            print(f"skipped /{rel} ({e.code})")
+            continue
         p = tmp / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(data)
