@@ -65,6 +65,8 @@ def push(message):
         return
     git(*COMMITTER, "commit", "-qm", message)
     subprocess.run(["git", "-C", str(ROOT), "-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential",
+                    "pull", "-q", "--rebase", "origin", "main"], check=True)
+    subprocess.run(["git", "-C", str(ROOT), "-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential",
                     "push", "-q", "origin", "main"], check=True)
 
 
@@ -114,7 +116,13 @@ def napi(token, path, raw=False):
         return r.read() if raw else json.load(r)
 
 
+_SITES = None
+
+
 def all_netlify_sites():
+    global _SITES
+    if _SITES is not None:
+        return _SITES
     out = []
     for tok in netlify_tokens():
         page = 1
@@ -129,6 +137,7 @@ def all_netlify_sites():
                             "updated": pd.get("published_at") or s.get("updated_at"),
                             "functions": bool(pd.get("available_functions"))})
             page += 1
+    _SITES = out
     return out
 
 
