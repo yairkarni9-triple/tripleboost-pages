@@ -141,6 +141,12 @@ footer img { height: 24px; width: auto; }
   .nav img { height: 24px; }
   .hero-card { padding: 24px 20px 12px; }
 }
+.hero-card .big--he { direction: rtl; font-size: clamp(1.7rem, 1.2rem + 1.2vw, 2.3rem); line-height: 1.15; }
+.cards--dark .card { background: var(--n0); }
+.room--ink .cards--dark .card { background: #0d1016; }
+.flow--dark .st { background: #0d1016; }
+.flow--dark .st .n { color: var(--tb-cyan); opacity: 1; }
+.t--wide td { white-space: normal; }
 
 </style>
 </head>
@@ -148,160 +154,159 @@ footer img { height: 24px; width: auto; }
 <!-- HERO -->
 <section class="room room--dark">
  <div class="in">
-  <div class="nav"><img src="data:image/png;base64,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" alt="TripleBoost"><span class="pill">טיוטה לשיחה · 14.12.2026</span></div>
+  <div class="nav"><img src="data:image/png;base64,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" alt="TripleBoost"><span class="pill">תוכנית שיווק · 14.12.2026</span></div>
   <div class="hero">
    <div class="hero-copy">
-    <div class="eyebrow">קיוטון · מערכת איתור והשבתה לטרקטורון<span class="tag">QTON</span></div>
+    <div class="eyebrow">קיוטון · תוכנית שיווק לבליץ<span class="tag">QTON</span></div>
     <h1>1,000 מערכות בחודש. <b>מכבים לגנב את המנוע מהטלפון.</b></h1>
-    <p class="lede">תוכנית אחת לבליץ של קיוטון: מה מתקנים קודם, איך מייצרים רעש, איך מוכרים בלי לחנוק איש מכירות אחד, וכמה כסף זה מכניס.</p>
+    <p class="lede">רעש בתקשורת, יום צילום אחד שמזין את כל המודעות, יוצרי תוכן בערבית, ודף נחיתה שמוכר ומתאם התקנה. הפרסום הממומן ב-Meta לוקח את כל התוכן הזה ומביא את הקונים.</p>
    </div>
    <div class="hero-card">
-    <div class="k">המוצר שמובילים איתו</div>
-    <div class="big">Extrack</div>
-    <div class="row"><span>מערכת + התקנה</span><b>1,290₪</b></div>
+    <div class="k">המסר של כל הקמפיין</div>
+    <div class="big big--he">מכבים לגנב את המנוע מהטלפון</div>
+    <div class="row"><span>ההצעה</span><b>1,290₪ כולל התקנה</b></div>
     <div class="row"><span>מנוי</span><b>29.9₪ לחודש</b></div>
-    <div class="row"><span>היתרון</span><b>השבתת מנוע מהאפליקציה</b></div>
-    <div class="row"><span>נמכר היום</span><b>כ-50 בחודש</b></div>
+    <div class="row"><span>הסגירה</span><b>קנייה בדף או שיחה</b></div>
+    <div class="row"><span>יעד</span><b>1,000 מערכות בחודש</b></div>
    </div>
   </div>
   <div class="stats">
-   <div class="stat"><span class="v">40,579</span><span class="l">טרקטורונים ורייזרים פעילים</span><span class="s">משרד התחבורה, 2026</span></div>
-   <div class="stat"><span class="v">~380</span><span class="l">כלים חדשים נרשמים בחודש</span><span class="s">ינואר הוא חודש השיא</span></div>
-   <div class="stat"><span class="v">50</span><span class="l">מכירות בחודש היום</span><span class="s">500 לידים, סגירה 1:10</span></div>
-   <div class="stat"><span class="v"><i>1,000</i></span><span class="l">היעד בחודש</span><span class="s">פי 20 מהיום</span></div>
+   <div class="stat"><span class="v">6</span><span class="l">ערוצים שעובדים יחד</span><span class="s">תקשורת, טלוויזיה, צילום, ערבית, דף, Meta</span></div>
+   <div class="stat"><span class="v">4</span><span class="l">שבועות עד הבליץ</span><span class="s">עולים ב-12.1, לפני השיא של ינואר</span></div>
+   <div class="stat"><span class="v">2</span><span class="l">מסלולי מכירה</span><span class="s">רכישה אונליין, ולידים לאיש מכירות</span></div>
+   <div class="stat"><span class="v"><i>1,000</i></span><span class="l">מערכות בחודש</span><span class="s">פי 20 מהיום</span></div>
   </div>
  </div>
 </section>
 
-<!-- MONEY -->
+<!-- 01 MESSAGE -->
 <section class="room room--ink">
  <div class="in">
   <div class="sh">
-   <div class="eyebrow">01 · כמה זה שווה</div>
-   <h2>כמה לקוח משלם, <b>וכמה זה מכניס ב-1,000 בחודש</b></h2>
-   <p>הכסף הגדול נכנס ביום ההתקנה. המנוי מצטבר כל חודש ונשאר, כל עוד הלקוחות נשארים. המחירים כוללים מע"מ.</p>
+   <div class="eyebrow">01 · המסר וההצעה</div>
+   <h2>דבר אחד שאף מתחרה <b>לא יכול להגיד</b></h2>
+   <p>כל המתחרים אומרים "הכלי שלך שמור". רק קיוטון מכבה את המנוע מהאפליקציה. זה המסר בכל מודעה, כתבה, סרטון ודף.</p>
   </div>
-  <div class="two">
-   <table class="t">
-    <caption>לקוח אחד</caption>
-    <tr><th>מערכת + התקנה</th><td>1,290₪</td></tr>
-    <tr><th>מנוי שנתי (29.9₪ × 12)</th><td>359₪</td></tr>
-    <tr class="hl"><th>שנה ראשונה</th><td>1,649₪</td></tr>
-    <tr><th>אחרי שנתיים</th><td>2,008₪</td></tr>
-    <tr><th>אחרי שלוש שנים</th><td>2,366₪</td></tr>
-   </table>
-   <table class="t">
-    <caption>1,000 מכירות בכל חודש, שנה שלמה</caption>
-    <tr><th>חודש 1 · מנויים פעילים</th><td>1,000 · 29,900₪ לחודש</td></tr>
-    <tr><th>חודש 6 · מנויים פעילים</th><td>6,000 · 179,400₪ לחודש</td></tr>
-    <tr><th>חודש 12 · מנויים פעילים</th><td>12,000 · 358,800₪ לחודש</td></tr>
-    <tr class="hl"><th>הכנסה בשנה הראשונה</th><td>כ-17.8 מיליון ₪</td></tr>
-    <tr><th>בסיס מנויים לשנה השנייה</th><td>כ-4.3 מיליון ₪ בשנה</td></tr>
-   </table>
+  <div class="cards c3 cards--dark">
+   <div class="card"><span class="n">המסר</span><b>"מכבים לגנב את המנוע מהטלפון"</b><p>פותחים כל מודעה ברגע של הגניבה: שתיים בלילה, הטרקטורון זז, התראה בטלפון, לחיצה, המנוע נכבה.</p></div>
+   <div class="card"><span class="n">ההצעה</span><b>1,290₪ כולל התקנה + 29.9₪ לחודש</b><p>המחיר המלא גלוי מהמודעה הראשונה, כולל המנוי. זה עדיין המנוי הכי זול בשוק (אצל המתחרים 35–45₪), אז אין מה להסתיר.</p></div>
+   <div class="card"><span class="n">הדחיפות</span><b>מבצע עם תאריך סיום</b><p>"במקום 1,490₪ עד סוף ינואר". אותו מחיר במודעה, בדף ובשיחה. תשלומים בלי ריבית.</p></div>
   </div>
-  <div class="note"><b>הרווח הוא במנוי, לא במכשיר.</b> הערכה עד שנקבל את העלויות: מחיר נטו כ-1,093₪, מכשיר 200–300₪, התקנה 150–250₪, הבאת לקוח 250–370₪. מהמכירה עצמה נשארים בערך 200–500₪. כל מנוי משאיר כ-15–20₪ נטו בחודש. הנתונים בלי נטישה, בפועל יהיו נמוכים יותר.</div>
+  <div class="note"><b>מה משתנה במודעות הקיימות:</b> "מערכת האיתור" במקום "מערכת האיתורן" (שם של מתחרה). הכותרת הופכת ל"מכבים לגנב את המנוע". המנוי מופיע במודעה. התמונה של Can-Am עם לוגו BRP מתחלפת בצילום אמיתי מיום הצילום.</div>
  </div>
 </section>
 
-<!-- MARKET -->
+<!-- 02 SHOOT -->
 <section class="room room--blue">
  <div class="in">
   <div class="sh">
-   <div class="eyebrow">02 · השוק והמתחרים</div>
-   <h2>אף אחד לא אומר <b>"מכבים לו את המנוע"</b></h2>
-   <p>לאיתוראן ולפוינטר אין מוצר ייעודי לטרקטורון. המתחרה הישיר יקר יותר במכשיר ובמנוי. אף מתחרה לא מדבר למגזר הערבי.</p>
+   <div class="eyebrow">02 · יום צילום</div>
+   <h2>יום אחד, <b>תוכן לחודשיים</b></h2>
+   <p>יוצר תוכן, דוגמן, טרקטורון אמיתי ומתקין של קיוטון. יום אחד בשטח ובחצר. כל סצנה מצולמת גם לאורך וגם לרוחב.</p>
+  </div>
+  <div class="cards c3">
+   <div class="card"><span class="n">סצנה 1</span><b>שתיים בלילה</b><p>טרקטורון בחצר, דמות בכובע מתקרבת, התראה בטלפון, הבעלים לוחץ, המנוע נכבה והגנב נתקע. הסרטון הראשי.</p></div>
+   <div class="card"><span class="n">סצנה 2</span><b>הלחיצה, בקלוז</b><p>מסך האפליקציה, אצבע, והמנוע שנדם. 6–10 שניות, לפתיחה של כל מודעה.</p></div>
+   <div class="card"><span class="n">סצנה 3</span><b>ההתקנה</b><p>המתקין מסתיר את המערכת בכלי. מראה שזה מקצועי, מהיר ומוסתר מהגנב.</p></div>
+   <div class="card"><span class="n">סצנה 4</span><b>המחיר מול המצלמה</b><p>יוצר התוכן אומר את ההצעה במילים פשוטות: 1,290₪ כולל התקנה, 29.9₪ לחודש, מכבים מהטלפון.</p></div>
+   <div class="card"><span class="n">סצנה 5</span><b>בשטח עם החבר'ה</b><p>רכיבה, נוף, משפחה. "נוסעים בשקט". לקהל שעוד לא חשב על גניבה.</p></div>
+   <div class="card"><span class="n">סצנה 6</span><b>סטילס</b><p>תמונות של הכלי, האפליקציה, המתקין והדוגמן, לדף הנחיתה, למודעות התמונה ולכתבות.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 03 PRESS + TV -->
+<section class="room room--dark">
+ <div class="in">
+  <div class="sh">
+   <div class="eyebrow">03 · רעש בתקשורת</div>
+   <h2>כתבות ותוכנית בוקר <b>שהופכות למודעות</b></h2>
+   <p>הכתבה לא צריכה למכור לבד. היא נותנת אמינות, ואת הלוגו של העיתון ואת קטע הטלוויזיה שמים במודעות ובדף.</p>
+  </div>
+  <div class="cards c3 cards--dark">
+   <div class="card"><span class="n">כתבות</span><b>מעריב, וואלה, ישראל היום</b><p>הזווית: גל גניבות הטרקטורונים (בת ים וחולון עם כופר של 3,000₪, כנופיות במושבים), ואיך עוצרים גנב מהטלפון. בעל קיוטון כמומחה, ותמונות מיום הצילום.</p></div>
+   <div class="card"><span class="n">טלוויזיה</span><b>תוכנית בוקר</b><p>הדגמה חיה באולפן: טרקטורון, טלפון, לחיצה, והמנוע נכבה מול המצלמה. קטע של כמה דקות שנחתך לסרטונים קצרים.</p></div>
+   <div class="card"><span class="n">שימוש חוזר</span><b>"כפי שפורסם ב…"</b><p>שורת לוגואים של העיתונים בראש הדף. מודעות עם צילום מסך מהכתבה, ומודעות "כפי שנראה בטלוויזיה" עם הקטע מהאולפן.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 04 ARABIC -->
+<section class="room room--blue">
+ <div class="in">
+  <div class="sh">
+   <div class="eyebrow">04 · המגזר הערבי</div>
+   <h2>שוק שאף מתחרה <b>לא מדבר אליו</b></h2>
+   <p>בערבית, טרקטורון הוא "דבאב" (دبّاب). אף חברת איתור לא מפרסמת בערבית, אז קיוטון נכנסת לבד.</p>
+  </div>
+  <div class="cards c3">
+   <div class="card"><span class="n">יוצרי תוכן</span><b>2–3 יוצרי תוכן מהמגזר</b><p>כולל הבלוגר שעופר מכיר. כל אחד מצלם את ההדגמה על הכלי שלו, בשפה שלו, ומעלה לעמוד שלו. הסרטונים עולים גם כמודעות.</p></div>
+   <div class="card"><span class="n">מודעות</span><b>קמפיין נפרד בערבית</b><p>מודעות בערבית בפייסבוק ובאינסטגרם, לקהל דובר ערבית. אותו מסר: מכבים לגנב את המנוע מהטלפון.</p></div>
+   <div class="card"><span class="n">מענה</span><b>דף ומענה בערבית</b><p>גרסה בערבית לדף הנחיתה, ומי שעונה ללידים בערבית בוואטסאפ ובטלפון. בלי זה הלידים בערבית נשרפים.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 05 FUNNEL -->
+<section class="room room--ink">
+ <div class="in">
+  <div class="sh">
+   <div class="eyebrow">05 · המשפך</div>
+   <h2>שני מסלולים, <b>אותו דף נחיתה</b></h2>
+   <p>מי שמוכן לקנות קונה בדף ובוחר התקנה. מי שיש לו שאלות משאיר פרטים ומקבל שיחה. כך איש המכירות מטפל רק במי שצריך אותו.</p>
+  </div>
+  <div class="flow flow--dark">
+   <div class="st"><span class="n">שלב 1</span><h3>מודעה</h3><p>סרטון מיום הצילום, קטע מהטלוויזיה או יוצר תוכן. המחיר המלא כבר במודעה.</p></div>
+   <div class="st"><span class="n">שלב 2</span><h3>דף נחיתה לטרקטורון</h3><p>הדגמה, איך זה עובד, מחיר מלא, ביקורות (5.0★ מ-79), "כפי שפורסם ב…", שאלות ותשובות, תשלומים.</p></div>
+   <div class="st"><span class="n">שלב 3א</span><h3>קנייה ותיאום התקנה</h3><p>תשלום בדף, בחירת נקודת התקנה ומועד, ואישור בוואטסאפ עם כל הפרטים.</p></div>
+   <div class="st"><span class="n">שלב 3ב</span><h3>ליד לאיש מכירות</h3><p>הודעת וואטסאפ מיידית עם סרטון ההדגמה, ושיחה תוך דקות. כל ליד נכנס ל-CRM עם המקור שלו.</p></div>
+  </div>
+  <div class="note"><b>איך מחליטים בין המסלולים:</b> שבועיים, אותו תקציב לכל מסלול. בכל אחד סופרים רק לקוח ששילם והותקן, ומחשבים עלות מלאה לעסקה (מדיה + איש מכירות). היום עסקה בטלפון עולה בערך 370₪, כולל המשכורת. המסלול הזול יותר מקבל את רוב תקציב הבליץ.</div>
+ </div>
+</section>
+
+<!-- 06 META -->
+<section class="room room--dark">
+ <div class="in">
+  <div class="sh">
+   <div class="eyebrow">06 · הקמפיינים ב-Meta</div>
+   <h2>מבנה הקמפיינים <b>בפייסבוק ובאינסטגרם</b></h2>
+   <p>כל התוכן מהשלבים הקודמים נכנס לכאן. מגדילים כל שבוע את מה שמביא עסקה בעלות הכי נמוכה.</p>
   </div>
   <div class="scroll">
   <table class="t t--wide">
-   <tr><th></th><th>מכשיר</th><th>מנוי</th><th>השבתה מרחוק</th><th>מוקד</th></tr>
-   <tr class="hl"><th>קיוטון Extrack</th><td>1,290₪ כולל התקנה</td><td>29.9₪</td><td>כן, מהאפליקציה</td><td>לא</td></tr>
-   <tr><th>הזעקה האחרונה Defender PRO</th><td>1,412₪ + 350₪ התקנה</td><td>45₪</td><td>חלקית</td><td>כן + סיור</td></tr>
-   <tr><th>איתוראן MOTO (אופנוע)</th><td>1,288–1,502₪</td><td>35₪</td><td>שלט קרבה</td><td>כן</td></tr>
-   <tr><th>iNet</th><td>לא מפורסם</td><td>לא מפורסם</td><td>כן</td><td>כן</td></tr>
-   <tr><th>טרקרים זולים</th><td>479–840₪</td><td>0₪</td><td>לא</td><td>לא</td></tr>
+   <tr><th>קמפיין</th><th>מטרה</th><th>קהל</th><th>מודעות</th></tr>
+   <tr><th>רכישה</th><td>קנייה בדף</td><td>בעלי טרקטורונים ורייזרים, חובבי שטח</td><td>סרטון הלילה, הלחיצה בקלוז, המחיר</td></tr>
+   <tr><th>לידים</th><td>טופס, ושיחה מאיש מכירות</td><td>אותו קהל, בדיקה מול הרכישה</td><td>סרטון הלילה, יוצר התוכן, הכתבה</td></tr>
+   <tr><th>ערבית</th><td>לידים ורכישה</td><td>דוברי ערבית, חובבי שטח</td><td>יוצרי התוכן בערבית</td></tr>
+   <tr><th>חוזרים</th><td>סגירה</td><td>צפו בסרטון, ביקרו בדף ולא קנו</td><td>הטלוויזיה, ביקורות, "המבצע נגמר ב…"</td></tr>
   </table>
   </div>
-  <div class="cards c3">
-   <div class="card"><b>כלי של 50–300 אלף ₪</b><p>CFORCE מ-50K₪, Outlander 130–155K₪, Maverick עד 300K₪. מערכת ב-1,290₪ היא פחות מ-3% מהכלי.</p></div>
-   <div class="card"><b>ביטוח מקיף 4,100–7,200₪ בשנה</b><p>רוב החברות דורשות מיגון לכלי יקר. מערכת מאושרת היא כרטיס כניסה. Extrack עוד לא ברשימות.</p></div>
-   <div class="card"><b>גניבה נדירה, אבל יקרה</b><p>כ-160 כלי שטח נגנבים בשנה. סיפורים בתקשורת: גל בבת ים וחולון עם כופר 3,000₪, כנופיה במושבים בנגב.</p></div>
-  </div>
  </div>
 </section>
 
-<!-- FIX FIRST -->
-<section class="room room--dark">
- <div class="in">
-  <div class="sh">
-   <div class="eyebrow">03 · לפני שמגדילים תקציב</div>
-   <h2>מה מתקנים <b>לפני השקל הראשון של הבליץ</b></h2>
-   <p>כל תקלה כאן מכפילה את עצמה כשמגדילים פי 20. החמישה הראשונים חוסמים.</p>
-  </div>
-  <ol class="fix">
-   <li class="stop"><b>דור 2.</b> בחוזה כתוב "דור 2 בלבד", ורשתות 2G/3G נסגרות מ-2026. לבדוק מה הדור של המלאי בקונטיינר לפני שמוכרים מנוי של שנים.</li>
-   <li class="stop"><b>חוזה מול מודעה.</b> במודעה "חודשי ללא התחייבות", בחוזה "אשראי שנה מראש" ועד 25% העלאה בשנה. מיישרים לנוסח אחד.</li>
-   <li class="stop"><b>מוקד.</b> Finder AI ו-Active מבטיחים מוקד 24/7, ובחוזה כתוב "אין מוקד". מיישרים.</li>
-   <li class="stop"><b>מחיר אחד.</b> 1,490₪ באתר, 1,290₪ במודעה. מי שלוחץ ורואה מחיר אחר מאבד אמון.</li>
-   <li class="stop"><b>קיבולת התקנות.</b> 1,000 בחודש הם כ-45 התקנות ביום. צריך לדעת כמה מתקינים יש ואיפה.</li>
-   <li><b>המודעה.</b> "מערכת האיתורן" מפרסם מתחרה, צריך "מערכת האיתור". הכותרת צריכה להיות "מכבים לגנב את המנוע מהטלפון". המנוי צריך להופיע במודעה. תמונה אמיתית במקום Can-Am עם לוגו BRP.</li>
-   <li><b>האתר.</b> אין דף לטרקטורון, אין וואטסאפ, אין תשלומים. ווידג'ט הביקורות שבור ומסתיר 5.0★ מ-79 ביקורות. Octopus מוצג ב-0₪. שנת הקמה סותרת.</li>
-   <li><b>נקודות התקנה.</b> אין רשימה באתר ואין תיאום התקנה אחרי רכישה.</li>
-   <li><b>רשתות.</b> פייסבוק בלי פוסט מאפריל, אינסטגרם 762 עוקבים, אין טיקטוק, אין תוכן בערבית.</li>
-   <li><b>מדידה.</b> איש מכירות אחד ואין CRM. אי אפשר לדעת כמה עולה עסקה מכל ערוץ.</li>
-  </ol>
- </div>
-</section>
-
-<!-- THE MOVE -->
+<!-- 07 TIMELINE -->
 <section class="room room--blue">
  <div class="in">
   <div class="sh">
-   <div class="eyebrow">04 · המהלך</div>
-   <h2>רעש בתקשורת, <b>ופרסום ממומן שמוכר אותו</b></h2>
-   <p>הכתבות ותוכנית הבוקר לא מוכרות לבד. הן נותנות אמינות ותוכן, והפרסום הממומן ב-Meta לוקח את התוכן הזה ומביא את הקונים.</p>
+   <div class="eyebrow">07 · לוח זמנים</div>
+   <h2>עולים לאוויר <b>לפני השיא של ינואר</b></h2>
+   <p>ינואר הוא החודש שבו נרשמים הכי הרבה כלי שטח חדשים (639–745 רישומים). פברואר ומרץ חזקים גם הם.</p>
   </div>
-  <div class="cards c3">
-   <div class="card"><span class="n">01</span><b>דף נחיתה שמוכר ומתאם התקנה</b><p>דף אחד לטרקטורון: הדגמת השבתת מנוע, מחיר מלא כולל מנוי, ביקורות, שאלות ותשובות, תשלומים. בסוף: קנייה אונליין ובחירת נקודת התקנה ומועד, או השארת פרטים לשיחה.</p></div>
-   <div class="card"><span class="n">02</span><b>יום צילום מקצועי</b><p>יוצר תוכן, דוגמן וטרקטורון אמיתי. "שתיים בלילה, הטרקטורון זז, מכבים מהטלפון". מכאן יוצאים כל הסרטונים והתמונות לחודשיים.</p></div>
-   <div class="card"><span class="n">03</span><b>כתבות במעריב, בוואלה ובישראל היום</b><p>כתבה על גל גניבות הטרקטורונים ועל הפתרון. משתמשים בלוגו של העיתון ובציטוט במודעות ובדף הנחיתה.</p></div>
-   <div class="card"><span class="n">04</span><b>תוכנית בוקר</b><p>הדגמה חיה: מכבים מנוע מהטלפון באולפן. הקטע נחתך לסרטונים ממומנים "כפי שנראה בטלוויזיה".</p></div>
-   <div class="card"><span class="n">05</span><b>יוצרי תוכן בערבית</b><p>טרקטורון בערבית הוא "דבאב". 2–3 יוצרי תוכן מהמגזר, כולל הבלוגר שעופר מכיר. מודעות בערבית ל-Panet, אינסטגרם ופייסבוק.</p></div>
-   <div class="card"><span class="n">06</span><b>Meta: לידים ורכישה</b><p>שני מסלולים במקביל: טופס לידים לאיש המכירות, ורכישה ישירה בדף. מודעות עם התוכן מיום הצילום, מהכתבות ומהטלוויזיה.</p></div>
+  <div class="flow">
+   <div class="st"><span class="n">שבוע 1 · 15–21.12</span><h3>הצעה ודף</h3><p>מחיר אחד בכל מקום. דף נחיתה עם רכישה ותיאום התקנה. וואטסאפ ו-CRM. תיקון המודעות הקיימות.</p></div>
+   <div class="st"><span class="n">שבוע 2 · 22–28.12</span><h3>צילום ותקשורת</h3><p>יום הצילום. הזמנת הכתבות. פנייה לתוכנית בוקר וליוצרי התוכן בערבית.</p></div>
+   <div class="st"><span class="n">שבועות 3–4 · 29.12–11.1</span><h3>מבחן</h3><p>רכישה מול לידים באותו תקציב. מודעות חדשות בעברית ובערבית. הכתבות עולות.</p></div>
+   <div class="st"><span class="n">מ-12.1</span><h3>בליץ</h3><p>רוב התקציב למסלול שניצח. קטע הטלוויזיה נכנס למודעות. מגדילים כל שבוע לפי העלות לעסקה.</p></div>
   </div>
  </div>
 </section>
 
-<!-- ONLINE VS PHONE -->
+<!-- 08 BUDGET -->
 <section class="room room--ink">
  <div class="in">
   <div class="sh">
-   <div class="eyebrow">05 · אונליין מול טלפון</div>
-   <h2>עסקה באונליין יכולה לעלות יותר <b>ועדיין להיות זולה יותר</b></h2>
-   <p>במכירה טלפונית משלמים גם על הליד וגם על איש המכירות. באונליין משלמים רק על המדיה ועל תיאום ההתקנה. לכן משווים את העלות המלאה לעסקה.</p>
-  </div>
-  <div class="two">
-   <table class="t">
-    <caption>מכירה בטלפון, היום</caption>
-    <tr><th>10 לידים × 13₪</th><td>130₪</td></tr>
-    <tr><th>חלק איש המכירות בעסקה (משכורת ÷ 50 עסקאות)</th><td>כ-240₪</td></tr>
-    <tr class="hl"><th>עלות אמיתית לעסקה</th><td>כ-370₪</td></tr>
-   </table>
-   <table class="t">
-    <caption>מכירה אונליין, לבדיקה</caption>
-    <tr><th>מדיה לרכישה</th><td>? (נמדד במבחן)</td></tr>
-    <tr><th>תמיכה ותיאום התקנה</th><td>כ-20–40₪</td></tr>
-    <tr class="hl"><th>משתלם אם המדיה לרכישה מתחת ל-</th><td>כ-330₪</td></tr>
-   </table>
-  </div>
-  <div class="note"><b>המבחן:</b> שבועיים, אותו תקציב לשני המסלולים. בכל אחד סופרים רק לקוח ששילם והותקן. המסלול הזול יותר מקבל את רוב תקציב הבליץ. הצפי: משפך משולב. האתר סוגר את מי שמוכן לקנות, ואיש המכירות מטפל במי שיש לו שאלות.</div>
- </div>
-</section>
-
-<!-- BUDGET -->
-<section class="room room--dark">
- <div class="in">
-  <div class="sh">
-   <div class="eyebrow">06 · תקציב</div>
+   <div class="eyebrow">08 · תקציב</div>
    <h2>הרעש זול. <b>המדיה היא רוב הכסף.</b></h2>
    <p>עלויות הרעש לפי הצעות שקיבלנו. תקציב המדיה הוא הערכה לפי המשפך של היום, ויתעדכן אחרי המבחן.</p>
   </div>
@@ -317,58 +322,18 @@ footer img { height: 24px; width: auto; }
     <tr class="hl"><th>סה"כ (בלי ישראל היום)</th><td>14,700–20,200₪</td></tr>
    </table>
    <table class="t">
-    <caption>המשפך ל-1,000 מכירות בחודש</caption>
+    <caption>מדיה ל-1,000 מכירות בחודש</caption>
     <tr><th>סגירה היום</th><td>1 מכל 10 לידים</td></tr>
     <tr><th>לידים בחודש</th><td>כ-10,000</td></tr>
-    <tr><th>מדיה בחודש (הערכה, הליד יתייקר בהיקף)</th><td>250–400 אלף ₪</td></tr>
-    <tr><th>אנשי מכירות בלי מסלול אונליין</th><td>6–8</td></tr>
+    <tr><th>מדיה בחודש (הערכה, הליד מתייקר בהיקף)</th><td>250–400 אלף ₪</td></tr>
     <tr class="hl"><th>הרעש מתוך כל התקציב</th><td>פחות מ-10%</td></tr>
    </table>
   </div>
-  <div class="note"><b>1,000 בחודש לא יגיעו רק מטרקטורונים חדשים.</b> בכל החודש נרשמים כ-380 כלים חדשים. רוב המכירות יגיעו מבעלים של כלים קיימים (40 אלף), מאופנועים (194 אלף פעילים, רוב הגניבות במרכז), ומשותפים: יבואנים וסוחרים שמוכרים את המערכת עם הכלי, וסוכני ביטוח.</div>
- </div>
-</section>
-
-<!-- TIMELINE -->
-<section class="room room--blue">
- <div class="in">
-  <div class="sh">
-   <div class="eyebrow">07 · לוח זמנים</div>
-   <h2>עולים לאוויר <b>לפני השיא של ינואר</b></h2>
-   <p>ינואר הוא חודש השיא ברישום כלי שטח חדשים (639–745 רישומים). פברואר ומרץ חזקים גם הם.</p>
-  </div>
-  <div class="flow">
-   <div class="st"><span class="n">שבוע 1 · 15–21.12</span><h3>תיקונים ודף נחיתה</h3><p>תשובות מעופר על החוזה, הדור והעלויות. מחיר אחד. דף נחיתה עם רכישה ותיאום התקנה. CRM ומדידה.</p></div>
-   <div class="st"><span class="n">שבוע 2 · 22–28.12</span><h3>צילום וכתבות</h3><p>יום צילום. הזמנת כתבות במעריב, בוואלה ובישראל היום. פנייה לתוכנית בוקר וליוצרי תוכן בערבית.</p></div>
-   <div class="st"><span class="n">שבועות 3–4 · 29.12–11.1</span><h3>מבחן</h3><p>אונליין מול טלפון באותו תקציב. מודעות חדשות בעברית ובערבית. הכתבות עולות.</p></div>
-   <div class="st"><span class="n">מ-12.1</span><h3>בליץ</h3><p>כל התקציב למסלול שניצח. תוכנית הבוקר נחתכת למודעות. מגדילים כל שבוע לפי עלות לעסקה.</p></div>
-  </div>
- </div>
-</section>
-
-<!-- NEED FROM CLIENT -->
-<section class="room room--ink">
- <div class="in">
-  <div class="sh">
-   <div class="eyebrow">08 · מה צריך מקיוטון</div>
-   <h2>כדי להפוך הערכות <b>למספרים</b></h2>
-  </div>
-  <ol class="fix fix--q">
-   <li>מאיזה דור המלאי בקונטיינר? כמה יחידות, מאילו דגמים, ומה עלות היחידה?</li>
-   <li>כמה עולה התקנה, וכמה מתקינים יש ובאילו אזורים?</li>
-   <li>מה תנאי המנוי בפועל: חודשי או שנה מראש?</li>
-   <li>כמה מנויים פעילים יש היום, וכמה עוזבים בחודש?</li>
-   <li>האם יש אישור ביטוח או אפשרות להשיג אחד? האם אפשר להוסיף מוקד?</li>
-   <li>מה המשכורת של איש המכירות, וכמה עסקאות הוא סוגר בחודש?</li>
-   <li>גישת צפייה ל-Ads Manager ולנתוני העסקאות לפי ערוץ.</li>
-   <li>מה התקציב הזמין לבליץ?</li>
-   <li>פרטי הבלוגר הערבי (הפרזנטור של Blu).</li>
-  </ol>
  </div>
 </section>
 
 <footer class="room room--dark">
- <div class="in"><img src="data:image/png;base64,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" alt="TripleBoost"><span>TripleBoost · תוכנית לקיוטון · טיוטה 14.12.2026</span></div>
+ <div class="in"><img src="data:image/png;base64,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" alt="TripleBoost"><span>TripleBoost · תוכנית שיווק לקיוטון · 14.12.2026</span></div>
 </footer>
 
 </body>
