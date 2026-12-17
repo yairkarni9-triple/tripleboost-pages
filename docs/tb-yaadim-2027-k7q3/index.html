@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תמהילי מחזור | TripleBoost</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#fafafa;--hover:#f2f2f2;--line:#eaeaea;--line2:#d4d4d4;--fg:#171717;--muted:#666;--faint:#8f8f8f;--inv:#fff;--blue:#0068d6;
+--okb:#e8f7ec;--okf:#0f7b35;--wb:#fff4dc;--wf:#9c5700;--bb:#ffebeb;--bf:#c62a2f;--ib:#e9f2ff;--if:#0058b8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0a0a;--bg2:#111;--hover:#1a1a1a;--line:#262626;--line2:#3a3a3a;--fg:#ededed;--muted:#a1a1a1;--faint:#7c7c7c;--inv:#0a0a0a;--blue:#52a8ff;--okb:#0f2a19;--okf:#5fd48a;--wb:#2e2108;--wf:#f5b444;--bb:#2e1012;--bf:#ff6b6f;--ib:#0c2240;--if:#6db3ff}}
+:root[data-theme=dark]{--bg:#0a0a0a;--bg2:#111;--hover:#1a1a1a;--line:#262626;--line2:#3a3a3a;--fg:#ededed;--muted:#a1a1a1;--faint:#7c7c7c;--inv:#0a0a0a;--blue:#52a8ff;--okb:#0f2a19;--okf:#5fd48a;--wb:#2e2108;--wf:#f5b444;--bb:#2e1012;--bf:#ff6b6f;--ib:#0c2240;--if:#6db3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg2);color:var(--fg);font:400 14px/1.5 Rubik,system-ui,sans-serif}
+.n{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 60px;display:flex;flex-direction:column;gap:20px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{font-size:26px;font-weight:600;margin:0}
+.sub{color:var(--muted);margin-top:4px}
+h2{font-size:15px;font-weight:500;margin:0}
+.btn{background:var(--bg);border:1px solid var(--line2);color:var(--fg);border-radius:6px;padding:6px 12px;font:500 13px Rubik;cursor:pointer}
+.btn:hover{background:var(--hover)}
+.btn.p{background:var(--fg);color:var(--inv);border-color:var(--fg)}
+.btn.sm{padding:3px 8px;font-size:12px}
+.btn.x{border:none;background:none;color:var(--bf);padding:2px 6px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.card .ch{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);gap:8px}
+.card .cb{padding:16px}
+.muted{color:var(--muted)} .faint{color:var(--faint);font-size:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.grid3,.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid3,.grid4{grid-template-columns:1fr}}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.stat .l{color:var(--muted);font-size:13px}
+.stat .v{font-family:"Geist Mono",monospace;font-size:26px;font-weight:500;text-align:right;direction:ltr;margin-top:4px}
+.stat .d{font-family:"Geist Mono",monospace;font-size:12px;margin-top:2px;direction:rtl;text-align:right}
+.up{color:var(--okf)} .down{color:var(--bf)}
+table{width:100%;border-collapse:collapse}
+th{background:var(--bg2);color:var(--muted);font-size:12.5px;font-weight:400;text-align:right;padding:8px 12px;border-bottom:1px solid var(--line)}
+td{padding:7px 12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--bg2)}
+input[type=number]{width:84px;background:var(--bg);border:1px solid var(--line2);border-radius:6px;padding:4px 8px;color:var(--fg);font-family:"Geist Mono",monospace;font-size:13px;direction:ltr;text-align:right}
+input[type=number]:focus{outline:2px solid var(--blue);outline-offset:1px}
+input.s{width:64px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
+.row+.row{border-top:1px solid var(--line)}
+.badge{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px}
+.b-ok{background:var(--okb);color:var(--okf)} .b-w{background:var(--wb);color:var(--wf)} .b-i{background:var(--ib);color:var(--if)} .b-b{background:var(--bb);color:var(--bf)}
+.cur td{background:var(--hover)!important;font-weight:500}
+.jump td{border-top:2px solid var(--fg)}
+.slider{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+input[type=range]{flex:1;min-width:200px;accent-color:var(--fg)}
+.big{font-family:"Geist Mono",monospace;font-size:22px;font-weight:500}
+.tw{overflow:auto;max-height:620px}
+.tw thead th{position:sticky;top:0}
+svg text{font-family:"Geist Mono",monospace;font-size:10px;fill:var(--faint)}
+.note{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:var(--muted)}
+.note b{color:var(--fg);font-weight:500}
+.note ul{margin:6px 0 0;padding-inline-start:18px}
+</style>
+<style>.kv{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line)}
+.kv:first-child{border-top:none}
+.kv .n{font-weight:500}</style>
+<style>
+.sc{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.sc{grid-template-columns:1fr 1fr}}
+.scn{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.scn.best{border:2px solid var(--fg)}
+.scn .t{font-family:"Geist Mono",monospace;font-size:28px;font-weight:500;direction:ltr;text-align:right}
+.scn .p{font-family:"Geist Mono",monospace;font-size:18px;direction:ltr;text-align:right}
+.cmp th:first-child,.cmp td:first-child{position:sticky;right:0;background:var(--bg);min-width:210px}
+.cmp thead th:first-child{background:var(--bg2)}
+.cmp td{text-align:left}
+.cmp td:first-child{text-align:right}
+.cmp tr.sec td{background:var(--bg2)!important;font-weight:500;color:var(--muted);font-size:12.5px}
+.cmp tr.tot td{font-weight:600;border-top:2px solid var(--fg)}
+.cmp .hl{background:var(--hover)}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:4px 0 2px}
+.bar div{height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-left:5px;vertical-align:-1px}
+.ins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:900px){.ins{grid-template-columns:1fr}}
+.ins .card .cb b{font-weight:500}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:900px){.tl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="head"><div><h1>תמהילי מחזור: 180K · 200K · 220K · 250K</h1>
+<div class="sub">מה כל יעד מחזור חודשי דורש: עסקאות, לידים, פרסום, אנשי מכירות, אנשי שירות, ומה נשאר לך ברווח · נכון ל-17.12.2026</div></div>
+<button class="btn" id="theme">מצב כהה/בהיר</button></div>
+
+<div class="sc" id="cards"></div>
+
+<div class="card"><div class="ch"><h2>רווח לך לפי יעד</h2><span class="legend"><span><i style="background:var(--fg)"></i>אם נגבה 100%</span><span><i style="background:var(--line2)"></i>אם נגבה 90%</span></span></div>
+<div class="cb"><svg id="chart" width="100%" height="240"></svg></div></div>
+
+<div class="card"><div class="ch"><h2>השוואה מלאה</h2><span class="faint">כל המספרים לחודש</span></div>
+<div style="overflow:auto"><table class="cmp" id="cmp"></table></div></div>
+
+<div class="card"><div class="ch"><h2>לאן הולך כל שקל</h2></div><div class="cb" id="split"></div></div>
+
+<div class="ins">
+ <div class="card"><div class="ch"><h2>1 · ₪200K הוא התרחיש הכי משתלם</h2></div><div class="cb muted">מ-180K ל-200K הרווח עולה בכ-₪8K, ומספיק לזה איש מכירות אחד. מעל 200K כמעט כל שקל חדש הולך לאנשי שירות, אנשי מכירות ופרסום. ב-250K מגלגלים ₪50K יותר, ומרוויחים רק כ-₪1K יותר.</div></div>
+ <div class="card"><div class="ch"><h2>2 · הצוות מגביל, לא הפרסום</h2></div><div class="cb muted">הפרסום הוא רק ₪7–17K בחודש. ההוצאה הגדולה היא אנשי שירות (₪13.2K כל אחד), כי כל 15 לקוחות צריכים איש שירות.</div></div>
+ <div class="card"><div class="ch"><h2>3 · איש מכירות חזק אחד עדיף על שניים חלשים</h2></div><div class="cb muted">ב-220K איש מכירות אחד עם 17 עסקאות חוסך בסיס של ₪6K לעומת שני אנשי מכירות עם 8–9 עסקאות, שנמצאים קרוב לקו האדום (8).</div></div>
+ <div class="card"><div class="ch"><h2>4 · הלקוחות שעוזבים: הדרך הכי זולה לגדול</h2></div><div class="cb muted">רק כדי לא לרדת צריך 11 עסקאות בחודש ב-180K, 12 ב-200K ו-16 ב-250K. 33% מהלקוחות עוזבים עד היום ה-45, ולכן כל לקוח שנשאר חודש נוסף שווה עסקה חדשה.</div></div>
+</div>
+
+<div class="card"><div class="ch"><h2>מה ריאלי ומתי</h2><span class="faint">גיוס איש מכירות או איש שירות לוקח 3–4 שבועות, כולל הכשרה</span></div>
+<div class="cb tl">
+ <div><span class="badge b-ok">ינואר</span><div class="big n" style="margin:6px 0">180–200K</div><div class="muted">מתחילים לגייס השבוע איש מכירות אחד ו-2 אנשי שירות.</div></div>
+ <div><span class="badge b-i">פברואר</span><div class="big n" style="margin:6px 0">220K</div><div class="muted">איש המכירות כבר אחרי חודש, ומגייסים איש שירות שלישי.</div></div>
+ <div><span class="badge b-w">מרץ</span><div class="big n" style="margin:6px 0">250K</div><div class="muted">רק אם העזיבה בחודש השני יורדת, ויש איש מכירות שני.</div></div>
+</div></div>
+
+<div class="note"><b>על מה החישוב מבוסס</b>
+<ul>
+<li>בסיס שנכנס לחודש: כ-₪155K (66 לקוחות פעילים × ₪2,350 בממוצע). אם מחזור דצמבר בעמוד התשלומים שונה, כל התרחישים זזים באותו סכום.</li>
+<li>עזיבה: 15% מהמחזור בחודש (כ-₪23K), לפי מה שקרה בספטמבר–דצמבר. רוב העזיבה בתשלום השני. עסקה ממוצעת: ₪2,415. מכל ליד נסגר 9.1%. פרסום: ₪350 לעסקה.</li>
+<li>שירות לפי מערכת הנקודות ב-CRM: יעד 15 נקודות לאיש שירות (תקרה 18). היום 5 אנשי שירות (סשה, ודים, אושרי, אביב, מעיין) שעולים כ-₪50K כולל עלות מעסיק, וכל גיוס חדש ₪13.2K (₪11K × 1.2). שכר הצוות (כמו בעמוד צוות וגדילה, בלי עמלות מכירה) לא אמור לעבור 45% מהמחזור.</li>
+<li>מכירות לפי המודל שנקבע: בנצי ₪3,000 + 30% עד 20 עסקאות, מעליהן ₪850 לעסקה, ועוד תשלום על כל עסקה של איש מכירות. איש מכירות: ₪6,000 + מדרגות לעסקה.</li>
+<li>קבועות: המשכורת שלך ₪7K, משרד, תוכנות ורואה חשבון ₪3.7K. עלות קמפיין הגיוס לא נכללת.</li>
+<li>"נגבה 90%": 10% מהמחזור לא נכנס בפועל, וכל ההוצאות נשארות. היום נגבים כ-74%.</li>
+</ul></div>
+</div>
+<script>
+const D=[{"T": 180000, "label": "בנצי לבד", "kept": 131750, "lost": 23250, "need": 48250, "deals": 20, "bz": 20, "sm": [], "leads": 220, "ads": 7000, "clients": 77, "svcp": 6, "hires": 1, "service": 63240, "bzOwn": 17500, "bzOv": 0, "smPay": [], "owner_sal": 7000, "overhead": 3700, "costs": 98440, "sasha": 0, "prof": 81560, "pct": 45.3, "prof90": 63560, "pct90": 39.2, "hold": 11, "payroll": 39.0}, {"T": 200000, "label": "בנצי + איש מכירות 1", "kept": 131750, "lost": 23250, "need": 68250, "deals": 29, "bz": 20, "sm": [9], "leads": 319, "ads": 10150, "clients": 85, "svcp": 6, "hires": 1, "service": 63240, "bzOwn": 17500, "bzOv": 900, "smPay": [8200], "owner_sal": 7000, "overhead": 3700, "costs": 110690, "sasha": 0, "prof": 89310, "pct": 44.7, "prof90": 69310, "pct90": 38.5, "hold": 12, "payroll": 35.1}, {"T": 220000, "label": "בנצי + איש מכירות 1 חזק", "kept": 131750, "lost": 23250, "need": 88250, "deals": 37, "bz": 20, "sm": [17], "leads": 407, "ads": 12950, "clients": 94, "svcp": 7, "hires": 2, "service": 76440, "bzOwn": 17500, "bzOv": 2350, "smPay": [12200], "owner_sal": 7000, "overhead": 3700, "costs": 132140, "sasha": 0, "prof": 87860, "pct": 39.9, "prof90": 65860, "pct90": 33.3, "hold": 14, "payroll": 37.9}, {"T": 250000, "label": "בנצי + 2 אנשי מכירות", "kept": 131750, "lost": 23250, "need": 118250, "deals": 49, "bz": 22, "sm": [14, 13], "leads": 538, "ads": 17150, "clients": 106, "svcp": 8, "hires": 3, "service": 89640, "bzOwn": 19200, "bzOv": 3050, "smPay": [10100, 9700], "owner_sal": 7000, "overhead": 3700, "costs": 159540, "sasha": 0, "prof": 90460, "pct": 36.2, "prof90": 65460, "pct90": 29.1, "hold": 16, "payroll": 38.7}];
+const f=n=>(n<0?'−':'')+'₪'+Math.abs(Math.round(n)).toLocaleString('en-US');
+const K=n=>'₪'+Math.round(n/1000)+'K';
+const $=id=>document.getElementById(id);
+const best=D.reduce((a,b)=>b.prof>a.prof*1.0&&b.pct>a.pct-6?b:a,D[0]);
+const bestT=200000;
+$('cards').innerHTML=D.map(d=>`<div class="scn ${d.T===bestT?'best':''}">
+ <div style="display:flex;justify-content:space-between;align-items:center"><span class="muted">יעד מחזור</span>${d.T===bestT?'<span class="badge b-ok">הכי משתלם</span>':''}</div>
+ <div class="t">${K(d.T)}</div>
+ <div class="kv"><span>רווח לך</span><span class="p">${f(d.prof)}</span></div>
+ <div class="kv"><span>אחוז רווח</span><span class="n">${d.pct}%</span></div>
+ <div class="kv"><span>עסקאות בחודש</span><span class="n">${d.deals}</span></div>
+ <div class="kv"><span>אנשי מכירות</span><span>${d.label}</span></div>
+ <div class="kv"><span>גיוסי שירות</span><span class="n">+${d.hires}</span></div>
+</div>`).join('');
+
+const rows=[
+ ['sec','מכירות'],
+ ['כסף חדש שצריך להביא',d=>f(d.need)],
+ ['עסקאות בחודש',d=>d.deals],
+ ['בנצי סוגר',d=>d.bz],
+ ['אנשי מכירות חדשים סוגרים',d=>d.sm.length?d.sm.join(' + '):'—'],
+ ['לידים בחודש',d=>d.leads.toLocaleString('en-US')],
+ ['עסקאות רק כדי לא לרדת',d=>d.hold],
+ ['sec','צוות'],
+ ['לקוחות פעילים',d=>d.clients],
+ ['אנשי שירות (היום 5)',d=>d.svcp],
+ ['כמה לקוחות יכילו (15 נקודות לאדם, תקרה 18)',d=>d.svcp*15+'–'+d.svcp*18],
+ ['גיוסי שירות',d=>'+'+d.hires],
+ ['אנשי מכירות (כולל בנצי)',d=>1+d.sm.length],
+ ['sec','הכנסות והוצאות בחודש'],
+ ['מחזור',d=>f(d.T)],
+ ['צוות שירות',d=>f(d.service)],
+ ['בנצי על עצמו',d=>f(d.bzOwn)],
+ ['בנצי על אנשי המכירות',d=>f(d.bzOv)],
+ ['אנשי מכירות חדשים',d=>f(d.smPay.reduce((a,b)=>a+b,0))],
+ ['פרסום',d=>f(d.ads)],
+ ['המשכורת שלך',d=>f(d.owner_sal)],
+ ['משרד, תוכנות, רואה חשבון',d=>f(d.overhead)],
+ ['סה"כ הוצאות',d=>f(d.costs)],
+ ['שכר צוות כאחוז מהמחזור (כמו בעמוד צוות וגדילה, תקרה 45%)',d=>d.payroll+'%'],
+ ['tot','רווח לך',d=>f(d.prof)],
+ ['tot','אחוז רווח',d=>d.pct+'%'],
+ ['','רווח לך אם נגבה 90%',d=>f(d.prof90)],
+ ['','אחוז רווח אם נגבה 90%',d=>d.pct90+'%'],
+];
+$('cmp').innerHTML='<thead><tr><th></th>'+D.map(d=>`<th style="text-align:left" class="${d.T===bestT?'hl':''}">${K(d.T)}</th>`).join('')+'</tr></thead><tbody>'+
+ rows.map(r=>{
+  if(r[0]==='sec')return `<tr class="sec"><td colspan="5">${r[1]}</td></tr>`;
+  let cls='',lab,fn; if(r.length===3){cls=r[0];lab=r[1];fn=r[2]}else{lab=r[0];fn=r[1]}
+  return `<tr class="${cls}"><td>${lab}</td>`+D.map(d=>`<td class="n ${d.T===bestT?'hl':''}">${fn(d)}</td>`).join('')+'</tr>';
+ }).join('')+'</tbody>';
+
+const parts=[['צוות שירות',d=>d.service,'#6b7280'],['מכירות',d=>d.bzOwn+d.bzOv+d.smPay.reduce((a,b)=>a+b,0),'#0058b8'],['פרסום',d=>d.ads,'#9c5700'],['שלך + קבועות',d=>d.owner_sal+d.overhead,'#a1a1a1'],['רווח לך',d=>d.prof,'#0f7b35']];
+$('split').innerHTML='<div class="legend" style="margin-bottom:10px">'+parts.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]}</span>`).join('')+'</div>'+
+ D.map(d=>`<div style="display:flex;align-items:center;gap:12px;margin:8px 0"><div class="n" style="width:60px">${K(d.T)}</div><div class="bar" style="flex:1">`+
+  parts.map(p=>`<div title="${p[0]}: ${f(p[1](d))}" style="width:${p[1](d)/d.T*100}%;background:${p[2]}"></div>`).join('')+
+  `</div><div class="n faint" style="width:110px">רווח ${Math.round(d.prof/d.T*100)}%</div></div>`).join('');
+
+function chart(){
+ const svg=$('chart'),W=svg.clientWidth||900,H=240,p=34,max=100000;
+ const gw=(W-p*2)/D.length; let h='';
+ [0,25000,50000,75000,100000].forEach(v=>{const y=H-p-v/max*(H-p*2);h+=`<line x1="${p}" x2="${W-p}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${W-2}" y="${y+3}" text-anchor="end">${v/1000}k</text>`});
+ D.forEach((d,i)=>{
+  const cx=W-p-(i+.5)*gw,bw=Math.min(46,gw/3);
+  const y1=H-p-d.prof/max*(H-p*2), y2=H-p-d.prof90/max*(H-p*2);
+  h+=`<rect x="${cx}" y="${y1}" width="${bw}" height="${H-p-y1}" rx="3" fill="var(--fg)"><title>${f(d.prof)}</title></rect>`;
+  h+=`<rect x="${cx-bw-4}" y="${y2}" width="${bw}" height="${H-p-y2}" rx="3" fill="var(--line2)"><title>${f(d.prof90)}</title></rect>`;
+  h+=`<text x="${cx+bw/2}" y="${y1-6}" text-anchor="middle" style="fill:var(--fg)">${Math.round(d.prof/1000)}k · ${d.pct}%</text>`;
+  h+=`<text x="${cx-bw/2-4}" y="${y2-6}" text-anchor="middle">${Math.round(d.prof90/1000)}k</text>`;
+  h+=`<text x="${cx-2}" y="${H-p+16}" text-anchor="middle" style="fill:var(--fg);font-size:12px">מחזור ${K(d.T)}</text>`;
+ });
+ svg.innerHTML=h;
+}
+chart();addEventListener('resize',chart);
+$('theme').onclick=()=>{const r=document.documentElement,dk=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=dk?'light':'dark'};
+</script></body></html>
