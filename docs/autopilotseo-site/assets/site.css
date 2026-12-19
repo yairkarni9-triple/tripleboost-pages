@@ -98,9 +98,9 @@ p{margin:0 0 1em}
 .stars svg{width:18px;height:18px}
 .hero-visual{position:relative}
 .hero-visual img{width:100%;height:auto}
-[data-enter]{animation:enter .7s cubic-bezier(.2,.7,.2,1) both}
+[data-enter]>.wrap{animation:enter .6s cubic-bezier(.2,.7,.2,1) both}
 [data-enter] .hero-visual{animation:none}
-@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes enter{from{transform:translateY(14px)}to{transform:none}}
 .phero{background:var(--lemon);border-bottom:var(--b)}
 .phero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(36px,5vw,72px)}
 .phero.solo .wrap{grid-template-columns:1fr}
