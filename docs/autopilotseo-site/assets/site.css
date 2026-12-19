@@ -156,8 +156,10 @@ a.card:hover,.card.link:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 
 a.card:hover .more svg{transform:translateX(4px)}
 .ic{width:48px;height:48px;border-radius:14px;background:var(--lemon);border:var(--b);display:grid;place-items:center;flex:none}
 .ic svg{width:24px;height:24px}
-.mega .ic{width:38px;height:38px;border-radius:11px}
-.mega .ic svg{width:19px;height:19px}
+.mega a .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;margin:0;flex:none}
+.mega a .ic svg{width:20px;height:20px;display:block}
+.mega .all{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.mega .all svg{width:18px;height:18px;flex:none}
 .grp{font:700 12px/1 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
 .split+.split{margin-top:clamp(64px,8vw,110px)}
