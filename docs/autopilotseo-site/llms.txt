@@ -1,0 +1,36 @@
+# AutopilotSEO
+
+> A Built for Shopify app with an AI blog agent that plans, writes and publishes SEO blog posts for Shopify stores. Install: https://apps.shopify.com/autopilotseo
+
+## Features
+- [AI blog agent](https://pages.tripleboost.net/autopilotseo-site/features/ai-blog-writer/): Set a schedule once. Your agent picks topics, writes full SEO posts and publishes them to your Shopify blog.
+- [Content calendar](https://pages.tripleboost.net/autopilotseo-site/features/blog-content-calendar/): A month of post titles planned ahead. Read them, change them, then let the agent write.
+- [Topics from Search Console](https://pages.tripleboost.net/autopilotseo-site/features/search-console-topics/): Connect Google Search Console and the agent writes about what people already search to find you.
+- [Shoppable blog posts](https://pages.tripleboost.net/autopilotseo-site/features/shoppable-blog-posts/): Product posts show your own product photos and an Add to cart card right inside the article.
+- [Internal links + broken link check](https://pages.tripleboost.net/autopilotseo-site/features/internal-links/): Every post links to your products and collections, and every link is checked before it goes live.
+- [AI blog images](https://pages.tripleboost.net/autopilotseo-site/features/ai-blog-images/): A header image and two in-article images for every post, each with alt text written for you.
+- [Meta tags + schema](https://pages.tripleboost.net/autopilotseo-site/features/seo-meta-schema/): SEO title, meta description and JSON-LD schema on every post, set in Shopify's own SEO fields.
+- [Brand voice + 60+ languages](https://pages.tripleboost.net/autopilotseo-site/features/brand-voice/): Your tone, what to say, what never to say, your keywords, in more than 60 languages.
+- [Authors + author box](https://pages.tripleboost.net/autopilotseo-site/features/blog-authors/): A real author with photo, job title and bio on every post, with author schema.
+- [Link Network](https://pages.tripleboost.net/autopilotseo-site/features/link-network/): Non-competing stores in your niche link to each other's posts, so readers discover your store.
+- [Social media auto-post](https://pages.tripleboost.net/autopilotseo-site/features/social-media-auto-post/): Every new post becomes a ready post for LinkedIn and X. Approve it or let it share itself.
+- [Refresh older posts](https://pages.tripleboost.net/autopilotseo-site/features/refresh-old-posts/): A weekly check finds posts that are slipping in Google and adds a fresh section, with your OK.
+- [Blog analytics](https://pages.tripleboost.net/autopilotseo-site/features/blog-analytics/): See how your posts do in Google and which orders started on a blog post.
+- [Several agents](https://pages.tripleboost.net/autopilotseo-site/features/multiple-agents/): Run separate agents for products, niche topics or languages, each with its own blog and schedule.
+
+## Pricing
+- Free: 5 blog posts to start. Starter $15/month (20 posts). Essential $45/month (60). Professional $69/month (100). Billed through Shopify. https://pages.tripleboost.net/autopilotseo-site/pricing/
+
+## Guides
+- [How to Get Backlinks for a Shopify Store (Without Buying Them)](https://pages.tripleboost.net/autopilotseo-site/blog/backlinks-for-shopify-stores/)
+- [Schema Markup for Shopify Blog Posts: What to Add and How to Test It](https://pages.tripleboost.net/autopilotseo-site/blog/schema-markup-shopify-blog/)
+- [Shopify Blog Post Ideas: Example Titles by Post Type and Niche](https://pages.tripleboost.net/autopilotseo-site/blog/shopify-blog-post-ideas/)
+- [How to Write a Meta Title and Description for a Shopify Blog Post](https://pages.tripleboost.net/autopilotseo-site/blog/meta-title-description-shopify-blog/)
+- [How to Add Products to a Shopify Blog Post: 5 Ways](https://pages.tripleboost.net/autopilotseo-site/blog/add-products-to-shopify-blog-posts/)
+- [How Often Should a Shopify Store Blog? A Realistic Posting Schedule](https://pages.tripleboost.net/autopilotseo-site/blog/how-often-to-blog-shopify/)
+- [How to Update Old Blog Posts for SEO (Without Losing Rankings)](https://pages.tripleboost.net/autopilotseo-site/blog/update-old-blog-posts/)
+- [Internal Linking for Shopify: How to Link Blog Posts to Products and Collections](https://pages.tripleboost.net/autopilotseo-site/blog/shopify-internal-linking/)
+- [Does Google Penalize AI Content? Are AI Blog Posts Good for SEO?](https://pages.tripleboost.net/autopilotseo-site/blog/ai-blog-posts-google-seo/)
+- [Shopify Blog SEO: A Complete Checklist for Ranking Your Posts](https://pages.tripleboost.net/autopilotseo-site/blog/shopify-blog-seo/)
+- [How to Find Blog Topics With Google Search Console](https://pages.tripleboost.net/autopilotseo-site/blog/google-search-console-blog-topics/)
+- [How to Start a Blog on Shopify: A Step-by-Step Guide for Store Owners](https://pages.tripleboost.net/autopilotseo-site/blog/how-to-start-a-blog-on-shopify/)
