@@ -31,3 +31,19 @@
     }, { once: true });
   });
 })();
+
+// blog: highlight the section being read in the sidebar contents
+(function () {
+  var links = document.querySelectorAll('.side-toc a');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.classList.remove('on'); });
+      var a = map[e.target.id]; if (a) { a.classList.add('on'); var box = a.closest('.side-toc'); if (box && box.scrollHeight > box.clientHeight) box.scrollTop = a.offsetTop - box.clientHeight / 2; }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('.prose h2[id]').forEach(function (h) { io.observe(h); });
+})();
