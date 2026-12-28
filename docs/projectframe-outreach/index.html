@@ -236,11 +236,12 @@ function campaign() {
   const n = o.emails.length, share = n === 1 ? "כל החברות" : n === 2 ? "חצי מהחברות" : `<span class="mono">${Math.round(100 / n)}%</span> מהחברות`;
   return `<div class="head"><div><h1>הקמפיין</h1><p class="sub">מה נשלח לחברות, מתי ומאילו תיבות.</p></div><div style="display:flex;gap:8px;align-items:center">${badge(STATUS, o.status)}${o.emails.length < 8 && o.emails.every((e) => e.id) && !S.edit ? `<button class="btn" data-edit="new">מייל חדש</button>` : ""}${canRun ? `<button class="btn" data-run="${o.status === "ACTIVE" ? 0 : 1}">${o.status === "ACTIVE" ? "השהיה" : "המשך שליחה"}</button>` : ""}</div></div>
   ${approvalCard(o)}
+  ${picker()}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px">
-    ${o.emails.map((e) => S.edit === String(e.id) ? editor(e) : `<div class="card"><div class="card-h"><h2>מייל ${esc(e.label)}</h2><div style="display:flex;gap:8px;align-items:center"><small style="color:var(--muted)">${share}</small>${e.id ? `<button class="btn" data-edit="${e.id}">עריכה</button>` : ""}</div></div><div style="padding:16px 16px 0"><small style="color:var(--muted)">נושא</small><p style="margin:2px 0 0;font-weight:500">${esc(e.subject)}</p></div><div class="mail">${esc(e.body)}</div></div>`).join("")}
+    ${o.emails.map((e) => S.edit === String(e.id) ? editor(e) : `<div class="card"><div class="card-h"><h2>מייל ${esc(e.label)}</h2><div style="display:flex;gap:8px;align-items:center"><small style="color:var(--muted)">${share}</small>${e.id ? `<button class="btn" data-edit="${e.id}">עריכה</button>` : ""}</div></div><div style="padding:16px 16px 0"><small style="color:var(--muted)">נושא</small><p style="margin:2px 0 0;font-weight:500">${esc(fill(e.subject))}</p></div><div class="mail">${esc(fill(e.body))}</div></div>`).join("")}
     ${S.edit === "new" ? editor({ label: "חדש", subject: "", body: "היי,\n\n\nסשה בן מויאל\nבשם ProjectFrame" }) : ""}
   </div>
-  <small style="color:var(--muted)">כל חברה מקבלת אחד מהמיילים, בחלוקה שווה. במקום <span class="mono">{{audience}}</span> נכנס סוג החברה, למשל "קבלנים" או "משרדי אדריכלים". שינוי במייל חל רק על חברות שעוד לא קיבלו מייל.</small>
+  <small style="color:var(--muted)">כל חברה מקבלת אחד מהמיילים, בחלוקה שווה, והפתיחה נכתבה לכל חברה בנפרד לפי הפרויקטים שלה. בעריכה, מה שבתוך <span class="mono">{{ }}</span> מתחלף לפי החברה. שינוי במייל חל רק על חברות שעוד לא קיבלו מייל.</small>
   <div class="card">
     <div class="frow"><div><h3>קצב</h3><p>כמה חברות חדשות מקבלות מייל בכל יום</p></div><div style="align-self:center"><span class="mono">${o.daily}</span> ביום</div></div>
     <div class="frow"><div><h3>ימים ושעות</h3><p>לפי שעון ישראל</p></div><div style="align-self:center">${esc(days)}, <span class="mono">${esc(sch.startHour)}–${esc(sch.endHour)}</span></div></div>
@@ -249,6 +250,15 @@ function campaign() {
   </div>`;
 }
 
+// Personal lines per company come with overview: client_outreach.labels.personal = [{name, fields}] (written by personal.py).
+const people = () => S.ov?.labels?.personal || [];
+function example() { return people()[S.ex || 0]; }
+function fill(t) { const h = example(); return h ? String(t).replace(/\{\{(\w+)\}\}/g, (m, k) => h.fields[k] ?? m) : t; }
+function picker() {
+  if (!people().length) return "";
+  return `<div class="card" style="padding:14px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label for="ex" style="font-weight:500">המייל כמו שיגיע אל</label><select class="input" id="ex" style="min-width:220px;max-width:100%">${people().map((x, i) => `<option value="${i}" ${i === (S.ex || 0) ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div>`;
+}
+document.addEventListener("change", (e) => { if (e.target.id === "ex") { S.ex = Number(e.target.value); render(); $("#ex").focus(); } });
 function approvalCard(o) {
   const a = o.approval || { status: "pending" };
   const when = a.at ? new Date(a.at).toLocaleString("he-IL", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
