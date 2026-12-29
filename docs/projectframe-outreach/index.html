@@ -230,19 +230,17 @@ function halls() {
 
 function campaign() {
   if (!S.ov) return `<div class="skel">טוען…</div>`;
-  abLoad();
+  sentLoad();
   const o = S.ov, canRun = ["ACTIVE", "PAUSED"].includes(o.status);
   const sch = o.schedule || {}, dayN = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
   const days = (sch.days || []).map((d) => dayN[d]).join(", ");
   const n = o.emails.length, share = n === 1 ? "כל החברות" : n === 2 ? "חצי מהחברות" : `<span class="mono">${Math.round(100 / n)}%</span> מהחברות`;
-  return `<div class="head"><div><h1>הקמפיין</h1><p class="sub">מה נשלח לחברות, מתי ומאילו תיבות.</p></div><div style="display:flex;gap:8px;align-items:center">${badge(STATUS, o.status)}${o.emails.length < 8 && o.emails.every((e) => e.id) && !S.edit ? `<button class="btn" data-edit="new">מייל חדש</button>` : ""}${canRun ? `<button class="btn" data-run="${o.status === "ACTIVE" ? 0 : 1}">${o.status === "ACTIVE" ? "השהיה" : "המשך שליחה"}</button>` : ""}</div></div>
+  return `<div class="head"><div><h1>הקמפיין</h1><p class="sub">מה נשלח לחברות, מתי ומאילו תיבות.</p></div><div style="display:flex;gap:8px;align-items:center">${badge(STATUS, o.status)}${canRun ? `<button class="btn" data-run="${o.status === "ACTIVE" ? 0 : 1}">${o.status === "ACTIVE" ? "השהיה" : "המשך שליחה"}</button>` : ""}</div></div>
   ${approvalCard(o)}
-  ${picker()}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px">
-    ${o.emails.map((e) => S.edit === String(e.id) ? editor(e) : `<div class="card"><div class="card-h"><h2>${esc(e.label)}${o.labels?.angles?.[e.label] ? " · " + esc(o.labels.angles[e.label]) : ""}</h2><div style="display:flex;gap:8px;align-items:center"><small style="color:var(--muted)">${share}</small>${e.id ? `<button class="btn" data-edit="${e.id}">עריכה</button>` : ""}</div></div>${abRow(e)}<div style="padding:16px 16px 0"><small style="color:var(--muted)">נושא</small><p style="margin:2px 0 0;font-weight:500">${esc(fill(e.subject))}</p></div><div class="mail">${esc(fill(e.body))}</div></div>`).join("")}
-    ${S.edit === "new" ? editor({ label: "חדש", subject: "", body: "היי,\n\n\nסשה בן מויאל\nבשם ProjectFrame" }) : ""}
+    ${groups()}
   </div>
-  <small style="color:var(--muted)">כל חברה מקבלת אחד מהמיילים, בחלוקה שווה, והפתיחה נכתבה לכל חברה בנפרד לפי הפרויקטים שלה. בעריכה, מה שבתוך <span class="mono">{{ }}</span> מתחלף לפי החברה. שינוי במייל חל רק על חברות שעוד לא קיבלו מייל.</small>
+  <small style="color:var(--muted)">כל חברה מקבלת את המייל של המקצוע שלה, והפתיחה נכתבה לכל חברה בנפרד. רוצים לשנות משהו? לחצו "לא מאשר" וכתבו מה ובאיזה מקצוע.</small>
   <div class="card">
     <div class="frow"><div><h3>קצב</h3><p>כמה חברות חדשות מקבלות מייל בכל יום</p></div><div style="align-self:center"><span class="mono">${o.daily}</span> ביום</div></div>
     <div class="frow"><div><h3>ימים ושעות</h3><p>לפי שעון ישראל</p></div><div style="align-self:center">${esc(days)}, <span class="mono">${esc(sch.startHour)}–${esc(sch.endHour)}</span></div></div>
@@ -251,33 +249,26 @@ function campaign() {
   </div>`;
 }
 
-// Personal lines per company come with overview: client_outreach.labels.personal = [{name, fields}] (written by personal.py).
-const people = () => S.ov?.labels?.personal || [];
-function example() { return people()[S.ex || 0]; }
-function fill(t) { const h = example(); return h ? String(t).replace(/\{\{(\w+)\}\}/g, (m, k) => h.fields[k] ?? m) : t; }
-// A/B: which email each reply answers, by the subject we sent. The split is equal, so sent per email = sent / number of emails.
-async function abLoad() {
-  if (S.ab || !S.ov) return; S.ab = {};
-  try {
-    if (!S.threads) S.threads = (await api("inbox")).threads;
-    const rx = S.ov.emails.map((e) => [e.label, new RegExp("^(?:re: *)?" + e.subject.split(/\{\{\w+\}\}/).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".+") + "$", "i")]);
-    for (const t of S.threads.filter((x) => !x.test && !x.awaiting)) {
-      const m = (await api("thread", { email: t.email })).messages.find((x) => x.dir === "out");
-      const hit = rx.find(([, r]) => r.test((m?.subject || "").trim())); if (!hit) continue;
-      const a = (S.ab[hit[0]] ||= { r: 0, i: 0 }); a.r++; if (t.category === "interested") a.i++;
-    }
-    if (S.view === "campaign" && !S.edit) render();
-  } catch { S.ab = null; }
+// One card per profession: labels.groups = [{cat, title, people:[{name, email, fields}]}]; the shared template is filled with the chosen company's fields.
+S.pick = {};
+function groups() {
+  const o = S.ov, t = o.emails[0], by = Object.fromEntries((S.halls || []).map((h) => [h.email, h.status]));
+  return (o.labels?.groups || []).map((g, i) => {
+    const p = g.people[S.pick[i] || 0], fill = (x) => esc(String(x).replace(/\{\{(\w+)\}\}/g, (m, k) => p.fields[k] ?? m));
+    const st = g.people.map((x) => by[x.email]).filter((x) => x && !["queued", "stopped", "blocked"].includes(x));
+    const num = (l, n) => `<small>${l} <span class="mono">${n}</span></small>`;
+    return `<div class="card"><div class="card-h"><h2>${esc(g.title)}</h2><small style="color:var(--muted)"><span class="mono">${g.people.length}</span> חברות</small></div>
+    <div style="display:flex;gap:16px;padding:10px 16px;border-bottom:1px solid var(--line);color:var(--muted)">${num("נשלחו", st.length)}${num("ענו", st.filter((x) => x !== "sent").length)}${num("מעוניינים", st.filter((x) => x === "interested").length)}</div>
+    <label style="display:flex;flex-direction:column;gap:4px;padding:14px 16px 0"><small style="color:var(--muted)">המייל כמו שיגיע אל</small><select class="input" id="pick${i}" data-pick="${i}" style="width:100%">${g.people.map((x, j) => `<option value="${j}" ${j === (S.pick[i] || 0) ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>
+    <div style="padding:14px 16px 0"><small style="color:var(--muted)">נושא</small><p style="margin:2px 0 0;font-weight:500">${fill(t.subject)}</p></div><div class="mail">${fill(t.body)}</div></div>`;
+  }).join("");
 }
-function abRow(e) {
-  const o = S.ov, sent = Math.round(o.stats.sent / o.emails.length), a = (S.ab || {})[e.label] || { r: 0, i: 0 };
-  return `<div style="display:flex;gap:16px;padding:10px 16px;border-bottom:1px solid var(--line);color:var(--muted)"><small>נשלחו <span class="mono">${sent ? "~" + sent : 0}</span></small><small>ענו <span class="mono">${a.r}</span></small><small>מעוניינים <span class="mono">${a.i}</span></small></div>`;
+let sentBusy = false;
+async function sentLoad() {
+  if (S.halls || sentBusy) return; sentBusy = true;
+  try { S.halls = (await api("halls")).halls; $("#cnt-halls").textContent = S.halls.length; if (S.view === "campaign" && !S.rejecting) render(); } catch {} finally { sentBusy = false; }
 }
-function picker() {
-  if (!people().length) return "";
-  return `<div class="card" style="padding:14px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label for="ex" style="font-weight:500">המייל כמו שיגיע אל</label><select class="input" id="ex" style="min-width:220px;max-width:100%">${people().map((x, i) => `<option value="${i}" ${i === (S.ex || 0) ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div>`;
-}
-document.addEventListener("change", (e) => { if (e.target.id === "ex") { S.ex = Number(e.target.value); render(); $("#ex").focus(); } });
+document.addEventListener("change", (e) => { const i = e.target.dataset?.pick; if (i !== undefined) { const n = $("#ap-note")?.value; S.pick[i] = Number(e.target.value); render(); if (n) $("#ap-note").value = n; $("#pick" + i).focus(); } });
 function approvalCard(o) {
   const a = o.approval || { status: "pending" };
   const when = a.at ? new Date(a.at).toLocaleString("he-IL", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
@@ -358,7 +349,7 @@ document.addEventListener("click", async (e) => {
   }
 });
 document.addEventListener("input", (e) => { if (e.target.id === "q") { S.q = e.target.value; S.page = 0; const pos = e.target.selectionStart; render(); const q = $("#q"); q.focus(); q.setSelectionRange(pos, pos); } });
-$("#refresh").onclick = () => { S.ov = S.threads = S.halls = S.ab = null; if (S.cur) openThread(S.cur); go(S.view); toast("עודכן"); };
+$("#refresh").onclick = () => { S.ov = S.threads = S.halls = null; if (S.cur) openThread(S.cur); go(S.view); toast("עודכן"); };
 $("#theme").onclick = () => { const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; r.dataset.theme = dark ? "light" : "dark"; };
 if (!KEY) $("#view").innerHTML = `<div class="empty"><b>חסר מפתח בקישור</b>פתחו את הקישור המלא שקיבלתם.</div>`;
 else go("overview");
