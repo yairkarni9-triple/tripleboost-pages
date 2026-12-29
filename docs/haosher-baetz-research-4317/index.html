@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head>
+<meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דוח מחקר האושר בעץ</title>
+<meta name="claude:search" content="Hebrew market research report for a handmade wood and epoxy studio. Shows competitor prices and offers, twelve active Meta ads with direct links and running time, ad concepts with opening lines, site fixes and gift dates. White cards on a light page with blue accents.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap">
+<style>
+
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --fg: #111a33;
+  --muted: #5b6480;
+  --line: #e0e5f0;
+  --accent: #1a3cff;
+  --accent-2: #12b8ea;
+  --accent-soft: #e8edff;
+  --good: #14804f;
+  --good-soft: #e3f4ec;
+  --warn: #b26a00;
+  --bar: #c9d1e6;
+  --f-display: "Rubik", "Heebo", "Arial Hebrew", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans Hebrew", "Arial Hebrew", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f-body); font-size: 15px; line-height: 1.6;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.25; }
+h1 { font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; }
+h2 { font-size: 21px; font-weight: 600; }
+p { margin: 0; }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.sub { color: var(--muted); max-width: 65ch; }
+section { display: flex; flex-direction: column; gap: 16px; }
+
+
+.top { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.top-band { height: 6px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+.top-in { padding: 24px 28px 26px; display: flex; flex-direction: column; gap: 14px; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.brand img { height: 34px; width: auto; mix-blend-mode: multiply; }
+.chip { font-size: 13px; font-weight: 500; color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 99px; }
+.eyebrow { font-size: 12.5px; letter-spacing: .06em; color: var(--muted); font-weight: 500; }
+
+
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.kpi .l { font-size: 13px; color: var(--muted); }
+.kpi .v { font-family: var(--f-display); font-size: 28px; font-weight: 700; }
+.kpi .s { font-size: 12.5px; color: var(--muted); }
+.kpi.hero { background: linear-gradient(135deg, var(--accent), #2a6cff 60%, var(--accent-2)); border-color: transparent; color: #fff; }
+.kpi.hero .l, .kpi.hero .s { color: rgba(255,255,255,.85); }
+.kpi.profit .v { color: var(--good); }
+.kpis.small .kpi { padding: 12px 16px; }
+.kpis.small .v { font-size: 21px; font-weight: 600; }
+
+
+.shekel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+.sbar { display: grid; grid-template-columns: 110px minmax(0, 1fr) 110px; gap: 12px; align-items: center; font-size: 14px; }
+.sbar .track { height: 26px; border-radius: 6px; background: var(--bg); overflow: hidden; }
+.sbar .fill { height: 100%; border-radius: 6px; }
+.sbar.spend .fill { background: var(--bar); }
+.sbar.rev .fill { background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+.sbar .val { font-weight: 600; text-align: end; }
+
+
+.plats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.plat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+.plat-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.plat-h h3 { font-size: 19px; font-weight: 600; }
+.roas-pill { font-family: var(--f-display); font-weight: 700; font-size: 15px; padding: 2px 12px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+.roas-pill.top { background: var(--good-soft); color: var(--good); }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+.stats div { display: flex; flex-direction: column; }
+.stats .v { font-family: var(--f-display); font-size: 20px; font-weight: 600; }
+.stats .l { font-size: 12.5px; color: var(--muted); }
+.share { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.share-row { display: grid; grid-template-columns: 82px minmax(0, 1fr) 46px; gap: 8px; align-items: center; }
+.share-track { height: 8px; border-radius: 99px; background: var(--bg); overflow: hidden; }
+.share-track span { display: block; height: 100%; border-radius: 99px; }
+.share-track .sp { background: var(--bar); }
+.share-track .rv { background: var(--accent); }
+.share-row b { color: var(--fg); font-weight: 600; text-align: end; }
+
+
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 11px 14px; text-align: start; white-space: nowrap; }
+thead th { font-size: 12.5px; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line); }
+tbody td { border-bottom: 1px solid var(--line); }
+td.n, th.n { text-align: end; font-variant-numeric: tabular-nums; }
+td.n span { direction: ltr; unicode-bidi: isolate; }
+.name { font-weight: 500; }
+.plat-tag { font-size: 12px; padding: 1px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+tr.total td { font-weight: 600; background: var(--accent-soft); border-bottom: 0; }
+.hi { color: var(--good); font-weight: 600; }
+.mid { color: var(--accent); font-weight: 600; }
+tfoot td { font-size: 12.5px; color: var(--muted); white-space: normal; padding-top: 10px; }
+
+
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+.row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 54px; gap: 12px; align-items: center; font-size: 14px; }
+.row .track { position: relative; height: 24px; }
+.row .fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 5px; background: var(--bar); }
+.row.best .fill { background: linear-gradient(270deg, var(--accent-2), var(--accent)); }
+.row.best .lbl { color: var(--accent); font-weight: 600; }
+.row .val { text-align: end; font-variant-numeric: tabular-nums; font-weight: 600; }
+.avg { position: absolute; inset-block: -6px; width: 0; border-inline-start: 2px dashed var(--good); }
+.legend { font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 14px; height: 0; border-top: 2px dashed var(--good); vertical-align: middle; margin-inline-end: 6px; }
+
+
+.takeaways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.takeaways li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.takeaways b { font-family: var(--f-display); font-weight: 600; font-size: 16px; }
+.takeaways p { color: var(--muted); font-size: 14px; }
+
+
+.notes { margin: 0; padding-inline-start: 18px; color: var(--muted); font-size: 13.5px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+
+@media (max-width: 820px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plats, .takeaways { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: 120px minmax(0, 1fr) 46px; font-size: 13px; }
+  .sbar { grid-template-columns: 70px minmax(0, 1fr) 92px; font-size: 13px; }
+  .top-in { padding: 20px; }
+}
+@media (max-width: 520px) {
+  .kpis { grid-template-columns: minmax(0, 1fr); }
+  .kpis.small { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis.small .v { font-size: 17px; }
+  .stats .v { font-size: 17px; }
+  .row { grid-template-columns: 92px minmax(0, 1fr) 40px; }
+  .sbar { grid-template-columns: 56px minmax(0, 1fr) 84px; }
+}
+@media (max-width: 420px) {
+  .kpi .v { font-size: 23px; }
+  .brand img { height: 28px; }
+}
+
+body{font-size:16px;overflow-x:clip}*{min-width:0}h3{font-size:17px;font-weight:600}a{color:var(--accent)}
+html{scroll-padding-top:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.g2,.g3{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.nav a{flex:none;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:9px 16px;text-decoration:none;font-size:14px;font-weight:500}
+.go{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:500;font-size:14.5px;margin-top:auto}
+a:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.say{font-family:var(--f-display);font-weight:600;font-size:17px;line-height:1.4;color:var(--accent)}
+.meta{font-size:13.5px;color:var(--muted)}.card p b{font-weight:600}
+.card.first{background:linear-gradient(135deg,var(--accent),#2a6cff 60%,#0e8fd0);color:#fff;border:0}.card.first .say{color:#fff}.card.first .meta{color:#fff}
+.dur{display:grid;grid-template-columns:210px minmax(0,1fr) 76px;gap:12px;align-items:center;font-size:14.5px}.dur i{display:block;height:20px;border-radius:5px;background:var(--bar)}.dur.b i{background:linear-gradient(270deg,var(--accent-2),var(--accent))}.dur b{font-weight:600}
+td{white-space:normal;vertical-align:top}ul.l{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:7px}
+.notes{font-size:14.5px}thead th{font-size:13.5px}footer{font-size:13px}.kpi .s,.kpi .l{font-size:13px}
+@media(max-width:820px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.dur{grid-template-columns:130px minmax(0,1fr) 66px;font-size:13.5px}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:12px 14px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--muted);font-size:13px}}
+</style></head><body><div class="wrap">
+<header class="top"><div class="top-band"></div><div class="top-in"><div class="brand"><img src="data:image/webp;base64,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" alt="TripleBoost"><span class="chip">29 בדצמבר 2026</span></div>
+<h1>האושר בעץ: מה עובד בשוק ומה לצלם קודם</h1>
+<p class="sub">להוביל עם קרש החלות ומגני ההוקרה, ולמכור אותם כמתנה אישית. במזוזות כמעט כולם מציעים את אותו מבצע, ולכן קשה לבלוט שם.</p></div></header>
+<nav class="nav" aria-label="חלקי הדוח"><a href="#first">מה לצלם קודם</a><a href="#ads">המודעות</a><a href="#concepts">קונספטים</a><a href="#market">מתחרים ומחירים</a><a href="#client">העסק והאתר</a><a href="#dates">תאריכים</a><a href="#limits">מה לא נבדק</a></nav>
+
+<section id="first"><h2>שלושה סרטונים להתחיל מהם</h2><div class="g3">
+<article class="card first"><p class="say">"סתם עוד קרש?"</p><p>קרש חלק, חריטה, שמן, אריזה ושולחן שבת.</p><span class="meta">לפי המבנה של MatanWood</span></article>
+<article class="card"><p class="say">ציטוט של לקוח</p><p>המשפט של הלקוח על המסך, והמוצר בבית שלו. צריך ביקורת אמיתית ואישור להשתמש בה.</p><span class="meta">לפי Zeevi Studio</span></article>
+<article class="card"><p class="say">"מחפשים מתנה ל…?"</p><p>אותו צילום של המוצר, עם פתיחה אחרת לכל מקבל: מארחים, הורים, מפקד.</p><span class="meta">לפי בי קאט לייזר</span></article></div>
+<p class="sub">התקציב הוא 50&nbsp;₪ ליום, ולכן כדאי להריץ שניים או שלושה סרטונים בכל פעם.</p></section>
+
+<section id="ads"><h2>12 מודעות פעילות, לפי זמן ריצה</h2>
+<p class="sub">מודעה שרצה חודשים היא סימן שהיא כנראה עובדת, לא הוכחה. Meta לא מראה מכירות. בכחול: חצי שנה ומעלה, נכון ל-29.12.2026.</p>
+<div class="chart"><div class="dur b"><a href="https://www.facebook.com/ads/library/?id=1073765628028485">Zeevi Studio, מזוזות</a><i style="width:100.0%"></i><b>428 יום</b></div><div class="dur b"><a href="https://www.facebook.com/ads/library/?id=848328401281522">בי קאט לייזר, תעודת לידה</a><i style="width:98.6%"></i><b>422 יום</b></div><div class="dur b"><a href="https://www.facebook.com/ads/library/?id=1573929290505472">פריאל, מתנות לשבת</a><i style="width:68.5%"></i><b>293 יום</b></div><div class="dur b"><a href="https://www.facebook.com/ads/library/?id=26844411148513007">Mima's Box, מארז לתינוק</a><i style="width:50.0%"></i><b>214 יום</b></div><div class="dur b"><a href="https://www.facebook.com/ads/library/?id=1666047984648256">Lew's, קרשים לסוכני נדל"ן</a><i style="width:49.1%"></i><b>210 יום</b></div><div class="dur b"><a href="https://www.facebook.com/ads/library/?id=840749875578098">Gifts To Engrave</a><i style="width:42.5%"></i><b>182 יום</b></div><div class="dur"><a href="https://www.facebook.com/ads/library/?id=1595128771779272">MatanWood, בוצ'ר וסכינים</a><i style="width:14.3%"></i><b>61 יום</b></div><div class="dur"><a href="https://www.facebook.com/ads/library/?id=5525298114362847">Callie, קרש לסבים</a><i style="width:14.0%"></i><b>60 יום</b></div><div class="dur"><a href="https://www.facebook.com/ads/library/?id=1154965987475593">Artywood, פתיחת משלוח</a><i style="width:13.3%"></i><b>57 יום</b></div><div class="dur"><a href="https://www.facebook.com/ads/library/?id=4641427136129393">עצי הגוש, מהגזע למוצר</a><i style="width:4.9%"></i><b>21 יום</b></div><div class="dur"><a href="https://www.facebook.com/ads/library/?id=1805158557222614">עצי הגוש, מגן הוקרה</a><i style="width:1.4%"></i><b>6 ימים</b></div><div class="dur"><a href="https://www.facebook.com/ads/library/?id=1381478874008772">Artywood, "כשאמרתי לבעלי"</a><i style="width:1.0%"></i><b>1 יום</b></div></div><div class="g2"><article class="card"><h3>Zeevi Studio, מזוזות</h3><span class="meta">רצה מ-27.10.2025</span><p><b>מה רואים:</b> הטקסט נפתח בציטוט של לקוחה שהזמינה סט 6+1. הטקסט הזה עלה שוב ביוני, ושם רואים מארז פתוח, מזוזה ביד והדבקה על הדלת.</p><p><b>לקחת לאושר:</b> ציטוט אמיתי של לקוח בשורה הראשונה, וסט באריזה.</p><a class="go" href="https://www.facebook.com/ads/library/?id=1073765628028485">לצפייה במודעה</a></article><article class="card"><h3>בי קאט לייזר, תעודת לידה</h3><span class="meta">רצה מ-2.11.2025</span><p><b>מה רואים:</b> מוצר אחד על שולחן, תקריבים של החריטה, ופתיחה "מחפשים מתנה מושלמת ליולדת?".</p><p><b>לקחת לאושר:</b> מוצר אחד, מקבל אחד, שאלה אחת. קל לצלם.</p><a class="go" href="https://www.facebook.com/ads/library/?id=848328401281522">לצפייה במודעה</a></article><article class="card"><h3>פריאל, מתנות לשבת</h3><span class="meta">רצה מ-11.3.2026</span><p><b>מה רואים:</b> 14 שניות ליד שולחן שבת: חלה על מגש, ואז כיסויי חלה. הטקסט שואל איזו מתנה מביאים.</p><p><b>לקחת לאושר:</b> שולחן שבת אמיתי, והקרש נכנס אליו.</p><a class="go" href="https://www.facebook.com/ads/library/?id=1573929290505472">לצפייה במודעה</a></article><article class="card"><h3>Mima's Box, מארז לתינוק</h3><span class="meta">רצה מ-29.5.2026</span><p><b>מה רואים:</b> השם חרוט על כל פריט במארז. הסיפור של היוצר, ששב ממילואים, מופיע רק בטקסט.</p><p><b>לקחת לאושר:</b> לספר את הסיפור של אושר גם בטקסט, לא רק בסרטון.</p><a class="go" href="https://www.facebook.com/ads/library/?id=26844411148513007">לצפייה במודעה</a></article><article class="card"><h3>Lew's, קרשים לסוכני נדל"ן</h3><span class="meta">רצה מ-2.6.2026</span><p><b>מה רואים:</b> 10 שניות: יד מסובבת קרש חרוט משני הצדדים. מתנה לקונים בסגירת עסקה, עם הדמיה חינם.</p><p><b>לקחת לאושר:</b> הזמנות בכמות ממתווכים ומקבלנים.</p><a class="go" href="https://www.facebook.com/ads/library/?id=1666047984648256">לצפייה במודעה</a></article><article class="card"><h3>Gifts To Engrave</h3><span class="meta">רצה מ-30.6.2026</span><p><b>מה רואים:</b> תמונה פשוטה של קרש חרוט. הטקסט נותן דירוג, זמן משלוח וזמן הזמנה.</p><p><b>לקחת לאושר:</b> לכתוב מראש כמה זמן לוקח עד שהמתנה מגיעה.</p><a class="go" href="https://www.facebook.com/ads/library/?id=840749875578098">לצפייה במודעה</a></article><article class="card"><h3>MatanWood, בוצ'ר וסכינים</h3><span class="meta">רצה מ-29.10.2026</span><p><b>מה רואים:</b> "סתם עוד קרש?", עיצוב באתר, מכונת הלייזר, התוצאה והאריזה.</p><p><b>לקחת לאושר:</b> את כל המבנה. הדוגמה הכי קרובה לקרש של אושר.</p><a class="go" href="https://www.facebook.com/ads/library/?id=1595128771779272">לצפייה במודעה</a></article><article class="card"><h3>Callie, קרש לסבים</h3><span class="meta">רצה מ-30.10.2026</span><p><b>מה רואים:</b> תמונה אחת של קרש לחג עם שמות הנכדים, עד 8 שמות.</p><p><b>לקחת לאושר:</b> קרש עם שמות הנכדים ליום המשפחה.</p><a class="go" href="https://www.facebook.com/ads/library/?id=5525298114362847">לצפייה במודעה</a></article><article class="card"><h3>Artywood, פתיחת משלוח</h3><span class="meta">רצה מ-2.11.2026</span><p><b>מה רואים:</b> "בשביל מה להחליף מזוזה?", פתיחת שקית, תלייה על הדלת ואישה שמדברת למצלמה.</p><p><b>לקחת לאושר:</b> מישהי שמקבלת את המשלוח ומגיבה.</p><a class="go" href="https://www.facebook.com/ads/library/?id=1154965987475593">לצפייה במודעה</a></article><article class="card"><h3>עצי הגוש, מהגזע למוצר</h3><span class="meta">רצה מ-8.12.2026</span><p><b>מה רואים:</b> "אתם רואים את העץ הזה?", ומשם לתהליך במנסרה.</p><p><b>לקחת לאושר:</b> לפתוח בחומר הגלם ביד, בתוך הסדנה.</p><a class="go" href="https://www.facebook.com/ads/library/?id=4641427136129393">לצפייה במודעה</a></article><article class="card"><h3>עצי הגוש, מגן הוקרה</h3><span class="meta">רצה מ-23.12.2026</span><p><b>מה רואים:</b> מגן בצורת מפת ישראל, עם חריטה, הקדשה וסמל יחידה.</p><p><b>לקחת לאושר:</b> מתחרה ישירות במגנים של אושר. צריך להראות מה שונה.</p><a class="go" href="https://www.facebook.com/ads/library/?id=1805158557222614">לצפייה במודעה</a></article><article class="card"><h3>Artywood, "כשאמרתי לבעלי"</h3><span class="meta">רצה מ-28.12.2026</span><p><b>מה רואים:</b> סיפור של לקוחה, תלייה על הדלת, ובסוף הדירוג והמחיר באתר.</p><p><b>לקחת לאושר:</b> סיום עם ביקורות ומחיר מתוך האתר.</p><a class="go" href="https://www.facebook.com/ads/library/?id=1381478874008772">לצפייה במודעה</a></article></div></section>
+
+<section id="concepts"><h2>קונספטים עם פתיחה מוכנה</h2><div class="g2"><article class="card"><h3>מה מביאים למארחים?</h3><span class="meta">קרש חלות</span><p class="say">"עוד יין? עוד עציץ? תביאו משהו שיעלה לשולחן כל שבת."</p><p><b>מצלמים:</b> מגיעים לדלת, פותחים אריזה, והקרש עובר לשולחן.</p><p><b>על מה זה נשען:</b> פריאל רצה עם השאלה הזאת מאז מרץ. אושר כבר מפרסם זווית דומה.</p></article><article class="card"><h3>כתב היד של סבתא</h3><span class="meta">קרש חיתוך</span><p class="say">"זה המתכון של סבתא. בכתב היד שלה."</p><p><b>מצלמים:</b> הדף הישן, המכונה חורטת, הנכדה מגישה.</p><p><b>על מה זה נשען:</b> מוצר מבוקש ב-<a href="https://www.etsy.com/listing/787634299/handwritten-recipe-cutting-board">Etsy</a>. התלונה שחוזרת שם: חריטה חלשה. צריך עץ בהיר וניסיון קודם.</p></article><article class="card"><h3>הידיים מאחורי הקרש</h3><span class="meta">כל המוצרים</span><p class="say">"אני אושר, בן 23. הקרש הזה התחיל במחסן שלי בגינה."</p><p><b>מצלמים:</b> אושר מדבר, ליטוש, ושמן ראשון שמוציא את הצבע.</p><p><b>על מה זה נשען:</b> רעיון לבדיקה. סרטוני תהליך של נגרים הצליחו ברשת, אבל לא מצאתי מודעה זהה שרצה הרבה זמן.</p></article><article class="card"><h3>השמות של הנכדים</h3><span class="meta">קרש או שלט</span><p class="say">"כל הנכדים סביב שולחן אחד."</p><p><b>מצלמים:</b> הקרש עם השמות, והסבים מגלים אותם.</p><p><b>על מה זה נשען:</b> Callie מפרסמת קרש כזה לסבים.</p></article><article class="card"><h3>הלקוחה מספרת</h3><span class="meta">בוצ'ר</span><p class="say">"לבעלי יש הכל. את זה לא היה לו."</p><p><b>מצלמים:</b> לקוחה אמיתית, במילים שלה.</p><p><b>על מה זה נשען:</b> Zeevi רצה עם ציטוט לקוחה מאוקטובר 2025.</p></article><article class="card"><h3>תודה למפקד</h3><span class="meta">מגן הוקרה</span><p class="say">"מה כותבים למפקד אחרי סבב כזה?"</p><p><b>מצלמים:</b> המילים נחרטות על עץ זית, ואז רגע המסירה.</p><p><b>על מה זה נשען:</b> הזווית כבר רצה אצל אושר מ-27.12. עוד אין מה להסיק.</p></article><article class="card"><h3>מתנה לקונה הדירה</h3><span class="meta">קרש או בוצ'ר בכמות</span><p class="say">"מסרתם מפתח? תשאירו גם משהו לבית."</p><p><b>מצלמים:</b> יד מסובבת קרש עם שם המשפחה, ליד צרור מפתחות.</p><p><b>על מה זה נשען:</b> Lew's רצה מיוני בארה"ב. בישראל זה עוד לא נבדק.</p></article></div>
+<div class="card"><h3>שלוש מודעות תמונה עם הומור</h3><p class="meta">רעיונות שלנו, עוד לא נבדקו. את המוצר מצלמים באמת.</p><ul class="l">
+<li><b>"הבאתם יין. גם הם הביאו יין."</b> שורת בקבוקים זהים, ולידם קרש אחד עם שם המשפחה.</li>
+<li><b>"מה להביא לשבת?" "כלום, רק תבואו."</b> ומתחת: "אל תבואו עם כלום."</li>
+<li><b>"הוא אומר לכולם שהוא שף. עכשיו זה גם חרוט."</b> בוצ'ר עם השם שלו.</li></ul></div></section>
+
+<section id="market"><h2>מתחרים ומחירים</h2><p class="sub">המחירים נלקחו מהאתרים ומהמודעות בסוף דצמבר. המידות והעצים שונים, ולכן זו השוואה כללית.</p><div class="tbl"><table class="stack"><thead><tr><th>מוצר</th><th>האושר בעץ</th><th>מתחרים</th></tr></thead><tbody><tr><td data-l="מוצר" class=name>קרש חלות</td><td data-l="האושר בעץ">390&nbsp;₪<br>עם חריטה 490&nbsp;₪<br>עם סכין 550&nbsp;₪</td><td data-l="מתחרים">שרף 750–850&nbsp;₪<br>עצי הגוש אלון 280&nbsp;₪, זית 850–1,200&nbsp;₪<br>Juju קרש וסכין 279&nbsp;₪</td></tr><tr><td data-l="מוצר" class=name>בוצ'ר</td><td data-l="האושר בעץ">350&nbsp;₪<br>עם אפוקסי 440&nbsp;₪</td><td data-l="מתחרים">Artywood זית 599–719&nbsp;₪<br>שיפה וויצה עם אפוקסי כ-300–600&nbsp;₪</td></tr><tr><td data-l="מוצר" class=name>מזוזה</td><td data-l="האושר בעץ">160–230&nbsp;₪<br>מפת ישראל 220–295&nbsp;₪</td><td data-l="מתחרים">עץ השדה 179&nbsp;₪<br>Artywood מ-159&nbsp;₪<br>שרף 90–180&nbsp;₪<br>עצי הגוש 150–280&nbsp;₪</td></tr><tr><td data-l="מוצר" class=name>סטנדר שולחני</td><td data-l="האושר בעץ">500–590&nbsp;₪</td><td data-l="מתחרים">KEVA 399&nbsp;₪ כולל משלוח<br>שרף 1,200–1,450&nbsp;₪</td></tr><tr><td data-l="מוצר" class=name>מגן הוקרה</td><td data-l="האושר בעץ">מ-350&nbsp;₪<br>מפת ישראל 390&nbsp;₪</td><td data-l="מתחרים">עצי הגוש מפרסמים מגן דומה, בלי מחיר במודעה</td></tr></tbody></table></div><h3>מה המתחרים מציעים במודעות</h3><div class="tbl"><table class="stack"><thead><tr><th>מתחרה</th><th>מה מפרסם</th></tr></thead><tbody><tr><td data-l="מתחרה" class=name>Artywood</td><td data-l="מה מפרסם">הכי קרוב לאושר. הרבה סרטונים, 3+1 על מזוזות, שלט ומזוזה תואמים</td></tr><tr><td data-l="מתחרה" class=name>Zeevi Studio</td><td data-l="מה מפרסם">ציטוטי לקוחות, סטים גדולים, מחיר כולל משלוח</td></tr><tr><td data-l="מתחרה" class=name>העץ של דביר, SHAYA</td><td data-l="מה מפרסם">3+1 ו-4+1 על מזוזות</td></tr><tr><td data-l="מתחרה" class=name>DARYA</td><td data-l="מה מפרסם">הנחה שגדלה עם הכמות: 10%, 15%, 20%</td></tr><tr><td data-l="מתחרה" class=name>Yaron Epoxy</td><td data-l="מה מפרסם">מזוזות עם סמלי יחידות צה"ל</td></tr><tr><td data-l="מתחרה" class=name>KEVA</td><td data-l="מה מפרסם">סטנדר כמתנה לחתן, לאבא ולסבא, וגם הקדשה לעילוי נשמה</td></tr><tr><td data-l="מתחרה" class=name>Juju Blocks</td><td data-l="מה מפרסם">בוצ'ר לפי מקבל: סבתא, חובב בשרים</td></tr><tr><td data-l="מתחרה" class=name>MatanWood</td><td data-l="מה מפרסם">מארזי בוצ'ר וסכינים שמעצבים באתר</td></tr><tr><td data-l="מתחרה" class=name>פריאל, נגינת יהונתן</td><td data-l="מה מפרסם">סטים לשולחן שבת, כולל מגשים לחלה</td></tr></tbody></table></div></section>
+
+<section id="client"><h2>העסק והאתר</h2><div class="g2">
+<article class="card"><h3>מה יש לאושר ביד</h3><ul class="l"><li>המטרה: מכירות ישירות באתר.</li><li>21 מוצרים באתר, ומכונת חריטה בלייזר בסטודיו.</li><li>לדבריו, סרטון קרש החלות הגיע לכ-32 אלף צפיות.</li><li>הבידול שלו: רמת גימור גבוהה.</li><li>סיפור אישי: בן 23, מילואימניק, עובד ממחסן קטן בגינה.</li><li>סדנאות לא על הפרק עד שיהיה מקום גדול יותר.</li></ul></article>
+<article class="card"><h3>מה כבר רץ אצלו</h3><ul class="l"><li>מתנה לשבת או לחג, שמשתמשים בה כל שבוע.</li><li>תודה למפקד בסוף סבב מילואים.</li><li>מעבר דירה או סוף שיפוץ, עם סט מזוזות.</li><li>בוצ'ר בוואטסאפ ב-395&nbsp;₪. באתר מופיע בוצ'ר ב-350&nbsp;₪, וכדאי ליישר את המחירים.</li></ul></article>
+<article class="card"><h3>מה חסר באתר</h3><ul class="l"><li>ביקורות. באינסטגרם יש "לקוחות מפרגנים", ובאתר אין.</li><li>הפנים והסיפור של אושר, וסרטון מהסדנה.</li><li>משלוח (40&nbsp;₪) וזמן הכנה (עד 10 ימי עסקים) בעמוד המוצר.</li><li>עוד תמונות אמיתיות בעמוד קרש החלות. יש שם רק אחת.</li><li>דומיין משלו במקום כתובת workers.dev.</li></ul></article>
+<article class="card"><h3>מה כדאי להוסיף להצעה</h3><ul class="l"><li>הדמיה: מקלידים שם ורואים אותו על הקרש.</li><li>"טעינו בחריטה? מכינים חדש." דורש אישור של אושר.</li><li>אריזת מתנה וכרטיס ברכה.</li><li>תאריך אחרון להזמנה לפני כל חג.</li></ul></article></div></section>
+
+<section id="dates"><h2>תאריכים למתנות ב-2027</h2><div class="tbl"><table class="stack"><thead><tr><th>מועד</th><th>תאריך</th><th>מה לקדם</th></tr></thead><tbody><tr><td data-l="מועד" class=name>ט"ו בשבט</td><td data-l="תאריך">23.1</td><td data-l="מה לקדם">הסיפור של העץ והסדנה</td></tr><tr><td data-l="מועד" class=name>יום המשפחה</td><td data-l="תאריך">7.2</td><td data-l="מה לקדם">קרש עם שמות הנכדים. להזמין עד 20.1 בערך</td></tr><tr><td data-l="מועד" class=name>פורים</td><td data-l="תאריך">23.3</td><td data-l="מה לקדם">מתנה אישית למשפחה</td></tr><tr><td data-l="מועד" class=name>ליל הסדר</td><td data-l="תאריך">21.4</td><td data-l="מה לקדם">מתנה למארחים</td></tr><tr><td data-l="מועד" class=name>יום העצמאות</td><td data-l="תאריך">12.5</td><td data-l="מה לקדם">מוצרים בצורת מפת ישראל</td></tr><tr><td data-l="מועד" class=name>שבועות</td><td data-l="תאריך">11.6</td><td data-l="מה לקדם">בוצ'ר וקרש הגשה</td></tr></tbody></table></div></section>
+
+<section id="limits"><h2>מה לא נבדק</h2><ul class="notes"><li>התוצאות של הקמפיינים של אושר בחשבון המודעות.</li><li>עלות הייצור והרווח בכל מוצר. צריך אותם לפני שקובעים מבצע.</li><li>הקול בסרטונים. עברנו על פריימים מתוך הסרטונים ועל הטקסטים.</li><li>מכירות של המתחרים. המידע הזה לא פתוח.</li><li>החיפוש בספריית המודעות הוא לפי מילים, ולכן ייתכן שיש עוד מפרסמים.</li></ul></section>
+<footer><span>הוכן על ידי TripleBoost</span><span>מקורות: ספריית המודעות של Meta, אתרי המתחרים, שיחת ההיכרות מ-17.12.2026</span></footer>
+</div></body></html>
